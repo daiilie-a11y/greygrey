@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>小灰的小窩 — 掌上型電子雞</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --shell-top: #F5F0E8;
+      --shell-mid: #E6DDD0;
+      --shell-bot: #D6C8B6;
+      --shell-shadow: #B5A38E;
+      --ink-main: #5E4E42;
+      --ink-soft: #8A7768;
+      --day-bg: #E2F0EF;
+      --night-bg: #2B3347;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at 25% 18%, #FAF7F2 0%, #EFE9DF 58%, #E2D8C8 100%);
+      color: var(--ink-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px 24px;
+      overflow-x: hidden;
+    }
+
+    /* 頂部吊飾掛環 */
+    .charm-loop {
+      width: 54px;
+      height: 20px;
+      margin-bottom: -9px;
+      border-radius: 9999px 9999px 0 0;
+      border: 5px solid #DDD2C3;
+      border-bottom: none;
+      background: transparent;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.8),
+        0 -2px 6px rgba(102, 84, 70, 0.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 掌上型電子雞外殼 */
+    .pet-shell {
+      width: 100%;
+      max-width: 416px;
+      background: linear-gradient(155deg, var(--shell-top) 0%, var(--shell-mid) 56%, var(--shell-bot) 100%);
+      border-radius: 46px;
+      padding: 16px 16px 20px;
+      border: 3px solid #FBF9F5;
+      box-shadow:
+        0 24px 44px rgba(94, 78, 66, 0.18),
+        0 8px 16px rgba(94, 78, 66, 0.10),
+        inset 0 4px 12px rgba(255, 255, 255, 0.92),
+        inset 0 -8px 14px rgba(181, 163, 142, 0.34);
+      position: relative;
+      z-index: 2;
+    }
+
+    .pet-shell::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 38px;
+      border: 1.5px dashed rgba(173, 152, 130, 0.52);
+      pointer-events: none;
+    }
+
+    /* 螢幕凹框 */
+    .screen-bezel {
+      position: relative;
+      background: linear-gradient(180deg, #C3B29E 0%, #D7C8B5 100%);
+      border-radius: 28px;
+      padding: 8px;
+      box-shadow:
+        inset 0 4px 10px rgba(84, 68, 54, 0.24),
+        0 2px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    /* 繪本畫紙螢幕 */
+    .game-screen {
+      position: relative;
+      height: 382px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: var(--day-bg);
+      background-image:
+        radial-gradient(rgba(120, 112, 104, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px);
+      background-size: 16px 16px, 28px 28px;
+      background-position: 0 0, 8px 10px;
+      transition: background-color 0.55s ease;
+      touch-action: none;
+    }
+
+    /* 夜晚星夜模式 */
+    .game-screen.night-mode {
+      background-color: var(--night-bg);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.82) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255, 240, 194, 0.72) 1.6px, transparent 1.6px);
+      background-size: 46px 46px, 76px 76px;
+      background-position: 0 0, 22px 18px;
+    }
+
+    /* 柔和繪本地墊 */
+    .room-ground {
+      position: absolute;
+      bottom: -14px;
+      left: -10%;
+      width: 120%;
+      height: 94px;
+      border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+      background: linear-gradient(180deg, #F3EDE2 0%, #E6DBCA 100%);
+      border-top: 2px solid rgba(255, 255, 255, 0.7);
+      transition: background 0.55s ease, border-color 0.55s ease;
+    }
+
+    .game-screen.night-mode .room-ground {
+      background: linear-gradient(180deg, #3A435C 0%, #2D344A 100%);
+      border-top-color: rgba(176, 190, 230, 0.24);
+    }
+
+    /* 狀態條 */
+    .stat-track {
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(94, 78, 66, 0.14);
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 對話氣泡 */
+    .speech-bubble {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 253, 249, 0.95);
+      color: var(--ink-main);
+      border: 2px solid #DDD0BE;
+      border-radius: 18px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      max-width: 88%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 10px rgba(94, 78, 66, 0.09);
+      z-index: 20;
+      transition: all 0.25s ease;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 9px;
+      height: 9px;
+      background: rgba(255, 253, 249, 0.95);
+      border-right: 2px solid #DDD0BE;
+      border-bottom: 2px solid #DDD0BE;
+    }
+
+    .night-mode .speech-bubble {
+      background: rgba(48, 56, 78, 0.94);
+      color: #F0EFFA;
+      border-color: #6B779E;
+    }
+
+    .night-mode .speech-bubble::after {
+      background: rgba(48, 56, 78, 0.94);
+      border-color: #6B779E;
+    }
+
+    /* 角色舞台與動畫 */
+    .pet-stage {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 222px;
+      height: 244px;
+      cursor: pointer;
+      z-index: 12;
+      transition: left 0.08s linear;
+      touch-action: none;
+    }
+
+    .pet-anim-wrap {
+      width: 100%;
+      height: 100%;
+      transform-origin: center bottom;
+      animation: softBreath 3.4s ease-in-out infinite;
+    }
+
+    @keyframes softBreath {
+      0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+      50% { transform: scaleY(1.022) scaleX(0.99) translateY(-2px); }
+    }
+
+    /* 高位立折小耳朵微動與開心晃動 */
+    #ear-left {
+      transform-origin: 104px 66px;
+      animation: earIdleL 5.6s ease-in-out infinite;
+    }
+    #ear-right {
+      transform-origin: 156px 66px;
+      animation: earIdleR 5.6s ease-in-out infinite;
+    }
+    .anim-happy #ear-left, .anim-hop #ear-left {
+      animation: earHappyL 0.28s ease-in-out infinite;
+    }
+    .anim-happy #ear-right, .anim-hop #ear-right {
+      animation: earHappyR 0.28s ease-in-out infinite;
+    }
+
+    @keyframes earIdleL {
+      0%, 84%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(-5deg); }
+      95% { transform: rotate(2deg); }
+    }
+    @keyframes earIdleR {
+      0%, 84%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(5deg); }
+      95% { transform: rotate(-2deg); }
+    }
+    @keyframes earHappyL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-12deg); }
+    }
+    @keyframes earHappyR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    .pet-anim-wrap.anim-happy {
+      animation: happyJump 0.42s ease-in-out 2;
+    }
+    @keyframes happyJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-16px) scale(1.04, 0.96); }
+      78% { transform: translateY(-3px) scale(0.98, 1.02); }
+    }
+
+    .pet-anim-wrap.anim-hop {
+      animation: runHop 0.26s ease-in-out infinite;
+    }
+    @keyframes runHop {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-10px) scaleY(1.04); }
+    }
+
+    .pet-anim-wrap.anim-eat {
+      animation: munchSoft 0.3s ease-in-out 4;
+    }
+    @keyframes munchSoft {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      35% { transform: rotate(-2.5deg) scaleY(0.96); }
+      70% { transform: rotate(2.5deg) scaleY(1.03); }
+    }
+
+    .pet-anim-wrap.anim-scrub {
+      animation: scrubSoft 0.26s ease-in-out 5;
+    }
+    @keyframes scrubSoft {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-5px) rotate(-2.2deg); }
+      75% { transform: translateX(5px) rotate(2.2deg); }
+    }
+
+    .pet-anim-wrap.anim-sleep {
+      animation: sleepDrift 4.4s ease-in-out infinite;
+    }
+    @keyframes sleepDrift {
+      0%, 100% { transform: scaleY(0.98) translateY(4px) rotate(-1deg); }
+      50% { transform: scaleY(1.01) translateY(2px) rotate(1deg); }
+    }
+
+    .pet-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 8px 12px rgba(94, 78, 66, 0.2));
+      pointer-events: none;
+      transition: filter 0.5s ease;
+    }
+
+    .anim-sleep .pet-photo {
+      filter: brightness(0.72) saturate(0.8) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
+    }
+
+    /* 手繪星芒淡入 */
+    #layer-happy-doodles {
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    #layer-happy-doodles.show {
+      opacity: 1;
+    }
+
+    /* 飄浮特效 */
+    .fx-float {
+      position: absolute;
+      pointer-events: none;
+      z-index: 25;
+      font-size: 19px;
+      font-weight: 700;
+      animation: floatUp 1.45s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -82px) scale(0.92); }
+    }
+
+    .fx-food-fly {
+      position: absolute;
+      left: 50%;
+      top: 90px;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 26;
+      animation: foodDrop 0.65s cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+    }
+    @keyframes foodDrop {
+      0% { opacity: 0; transform: translate(-50%, -20px) scale(1.1); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, 96px) scale(0.45); }
+    }
+
+    .fx-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.95), rgba(196,238,255,0.5) 55%, rgba(245,200,235,0.34));
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      pointer-events: none;
+      z-index: 24;
+      animation: bubbleRise 2.1s ease-out forwards;
+    }
+    @keyframes bubbleRise {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      20% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-190px) scale(1.18); }
+    }
+
+    .fx-zzz {
+      position: absolute;
+      color: #DCE3FC;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 24;
+      animation: zzzFloat 2.6s ease-in-out forwards;
+    }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.75); }
+      25% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(26px, -74px) scale(1.22); }
+    }
+
+    .fx-dust {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(214, 200, 182, 0.75);
+      pointer-events: none;
+      z-index: 15;
+      animation: dustPuff 0.55s ease-out forwards;
+    }
+    @keyframes dustPuff {
+      0% { opacity: 0.9; transform: translate(-50%, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -14px) scale(1.7); }
+    }
+
+    /* 丟接球專屬樣式 */
+    .fetch-ball {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #F4F9A5 0%, #CEE56D 60%, #A9C748 100%);
+      border: 2px solid #88A338;
+      box-shadow: 0 4px 8px rgba(94, 78, 66, 0.25), inset -3px -3px 5px rgba(136, 163, 56, 0.35);
+      z-index: 22;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      touch-action: none;
+    }
+    .fetch-ball::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(28deg);
+    }
+    .fetch-ball:active {
+      cursor: grabbing;
+    }
+    .ball-trail-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(169, 199, 72, 0.6);
+      pointer-events: none;
+      z-index: 18;
+      transform: translate(-50%, -50%);
+      animation: trailFade 0.55s ease-out forwards;
+    }
+    @keyframes trailFade {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+    }
+
+    /* 功能鍵與底部實體圓鈕 */
+    .action-btn {
+      background: linear-gradient(180deg, #FEFDFB 0%, #F2EAE0 100%);
+      border: 1.5px solid #DCCEB9;
+      border-radius: 15px;
+      box-shadow: 0 3px 0 #CBBBA5;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .action-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBBBA5;
+    }
+
+    .shell-round-btn {
+      background: linear-gradient(160deg, #FCF9F4 0%, #E5D7C6 100%);
+      border: 2px solid #FCF9F4;
+      border-radius: 9999px;
+      color: var(--ink-main);
+      font-weight: 700;
+      box-shadow:
+        0 6px 0 var(--shell-shadow),
+        0 10px 16px rgba(94, 78, 66, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .shell-round-btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 var(--shell-shadow),
+        0 4px 8px rgba(94, 78, 66, 0.18),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    /* 小遊戲掉落物 */
+    .mg-drop {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 26;
+      filter: drop-shadow(0 2px 4px rgba(94, 78, 66, 0.15));
+    }
+
+    /* 抽屜滾動條美化 */
+    .panel-scroll {
+      max-height: 224px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .panel-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .panel-scroll::-webkit-scrollbar-thumb {
+      background: #D5C6B3;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部吊飾掛環 -->
+  <div class="charm-loop" aria-hidden="true"></div>
+
+  <main class="pet-shell">
+    <!-- 外殼頂部列 -->
+    <header class="relative z-10 flex items-center justify-between px-1.5 mb-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#DF8C97] shadow-inner"></span>
+        <h1 class="text-[15px] font-bold tracking-wide text-[#5E4E42]">小灰</h1>
+        <span id="headerLevelBadge" class="text-[10.5px] font-bold bg-[#FCF9F3] text-[#C66E7A] px-2 py-0.5 rounded-full border border-[#DFD2C0]">Lv.1</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#5E4E42]">
+        <button id="soundToggleBtn" class="bg-[#FCF9F3] hover:bg-[#F1E8DA] px-2 py-1 rounded-full border border-[#DACBB8] transition cursor-pointer" title="音效開關">🔊</button>
+        <button id="topPhotoBtn" class="bg-[#FCF9F3] hover:bg-[#F1E8DA] px-2.5 py-1 rounded-full border border-[#DACBB8] transition cursor-pointer" title="上傳真實照片或切回插畫">📷 照片</button>
+      </div>
+    </header>
+
+    <!-- 隱藏的照片上傳輸入 -->
+    <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+
+    <!-- 螢幕凹框 -->
+    <div class="screen-bezel">
+      <div id="gameScreen" class="game-screen">
+
+        <!-- 頂部好感度經驗與 4 項狀態條 -->
+        <div class="absolute top-1.5 left-2 right-2 z-20 space-y-1 pointer-events-none">
+          <div class="flex items-center justify-between text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDFA]/90 border border-[#E2D6C6]">
+            <span id="bondLevelText" class="text-[#5E4E42]">💕 好感度 Lv.1</span>
+            <span id="bondExpText" class="text-[#8A7768]">EXP 0 / 100</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1 text-[9.5px] font-bold">
+            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+              <div class="flex justify-between"><span>🍚飽食</span><span id="hungerVal">82</span></div>
+              <div class="stat-track mt-0.5"><div id="hungerBar" class="stat-fill bg-[#E0A779]" style="width:82%"></div></div>
+            </div>
+            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+              <div class="flex justify-between"><span>💗心情</span><span id="moodVal">86</span></div>
+              <div class="stat-track mt-0.5"><div id="moodBar" class="stat-fill bg-[#DF939F]" style="width:86%"></div></div>
+            </div>
+            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+              <div class="flex justify-between"><span>🫧清潔</span><span id="cleanVal">90</span></div>
+              <div class="stat-track mt-0.5"><div id="cleanBar" class="stat-fill bg-[#88BAC7]" style="width:90%"></div></div>
+            </div>
+            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+              <div class="flex justify-between"><span>💤體力</span><span id="energyVal">86</span></div>
+              <div class="stat-track mt-0.5"><div id="energyBar" class="stat-fill bg-[#99C18D]" style="width:86%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 夜晚彎月 -->
+        <div id="nightMoon" class="hidden absolute top-16 right-5 text-2xl opacity-90 pointer-events-none">🌙</div>
+
+        <!-- 柔和地墊 -->
+        <div class="room-ground"></div>
+
+        <!-- 對話氣泡 -->
+        <div id="speechBubble" class="speech-bubble">今天也要軟綿綿開開心心喔！</div>
+
+        <!-- 特效與小遊戲掉落物圖層 -->
+        <div id="fxLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+
+        <!-- 接愛心大作戰 HUD -->
+        <div id="miniGameHud" class="hidden absolute top-16 left-3 right-3 z-30 flex items-center justify-between bg-[#FFFDFA]/95 border-2 border-[#D9CBB9] rounded-full px-3 py-1 text-xs font-bold shadow">
+          <span>💖 分數：<strong id="mgScore">0</strong></span>
+          <span>⏱️ <strong id="mgTime">20</strong>s</span>
+          <button id="mgQuitBtn" class="text-[#C16B73] hover:underline cursor-pointer">結束</button>
+        </div>
+
+        <!-- 丟接球 HUD -->
+        <div id="fetchHud" class="hidden absolute top-16 left-3 right-3 z-30 flex items-center justify-between bg-[#FFFDFA]/95 border-2 border-[#D9CBB9] rounded-full px-3 py-1 text-xs font-bold shadow">
+          <span>🎾 接住次數：<strong id="fetchCount">0</strong></span>
+          <div class="flex items-center gap-2">
+            <button id="fetchThrowBtn" class="bg-[#CEE56D] hover:bg-[#bdd65a] text-[#4C5C1C] px-2.5 py-0.5 rounded-full cursor-pointer">丟球！</button>
+            <button id="fetchQuitBtn" class="text-[#C16B73] hover:underline cursor-pointer">結束丟球</button>
+          </div>
+        </div>
+
+        <!-- 丟接球互動球 -->
+        <div id="fetchBall" class="fetch-ball hidden" title="點螢幕或拖曳丟出球！"></div>
+
+        <!-- 小灰角色舞台 -->
+        <div id="petStage" class="pet-stage" title="點點小灰摸摸頭">
+          <div id="petAnimWrap" class="pet-anim-wrap">
+            <!-- 真實照片模式 -->
+            <img id="pet-photo" class="pet-photo hidden" alt="小灰真實照片" />
+
+            <!-- 絨毛繪本粉彩風小灰 SVG（加大 viewBox 260x285 與寬鬆濾鏡區域，確保睡帽/帽子/耳朵絕不裁切） -->
+            <svg id="pet-svg" viewBox="0 0 260 285" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- 柔和毛絨毛邊濾鏡 -->
+                <filter id="fluffyFur" x="-30%" y="-30%" width="160%" height="160%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="7" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+
+                <!-- 輕柔蠟筆邊緣濾鏡 -->
+                <filter id="crayonSoft" x="-30%" y="-30%" width="160%" height="160%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+
+                <!-- 柔和羽化濾鏡（用於象牙米白吻部） -->
+                <filter id="softFeather" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="1.7" result="blur" />
+                  <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="11" result="noise" />
+                  <feDisplacementMap in="blur" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+
+                <!-- 粉紅腮紅暈染 -->
+                <filter id="blushBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4.2" />
+                </filter>
+
+                <!-- 草莓格紋圖案 -->
+                <pattern id="ginghamPink" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#F6DADF" />
+                  <rect width="6" height="12" fill="#EBBBC4" opacity="0.55" />
+                  <rect width="12" height="6" fill="#EBBBC4" opacity="0.55" />
+                </pattern>
+
+                <!-- 溫暖淺中灰毛絨漸層 -->
+                <radialGradient id="furGray" cx="42%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#BEB8B1" />
+                  <stop offset="55%" stop-color="#ABA59E" />
+                  <stop offset="100%" stop-color="#979088" />
+                </radialGradient>
+
+                <!-- 統一象牙米白漸層（眉毛與吻部完全一致） -->
+                <radialGradient id="ivoryCream" cx="50%" cy="40%" r="68%">
+                  <stop offset="0%" stop-color="#EFEAD9" />
+                  <stop offset="100%" stop-color="#E5DEC9" />
+                </radialGradient>
+
+                <!-- 米白色百褶洋裝漸層 -->
+                <linearGradient id="dressCream" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F6F1E6" />
+                  <stop offset="100%" stop-color="#EAE1CE" />
+                </linearGradient>
+
+                <!-- 焦糖小熊針織背心漸層 -->
+                <linearGradient id="vestCaramel" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#E3A962" />
+                  <stop offset="100%" stop-color="#D99A55" />
+                </linearGradient>
+
+                <!-- 星空睡帽 / 睡衣粉藍漸層 -->
+                <linearGradient id="pajamaBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#B9D0EC" />
+                  <stop offset="100%" stop-color="#9BB7DC" />
+                </linearGradient>
+
+                <!-- 丹寧吊帶裙漸層 -->
+                <linearGradient id="denimSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#8FA9C4" />
+                  <stop offset="100%" stop-color="#7692B0" />
+                </linearGradient>
+              </defs>
+
+              <!-- 0. 快樂時浮現的暗粉紅手繪小星芒 (✳ 〃) -->
+              <g id="layer-happy-doodles" stroke="#C96F7B" stroke-width="2.4" stroke-linecap="round" fill="none">
+                <g transform="translate(42, 114)">
+                  <path d="M-7 0 L7 0 M0 -7 L0 7 M-5 -5 L5 5 M-5 5 L5 -5" />
+                  <path d="M10 12 Q14 17 12 22 M17 9 Q21 14 19 19" stroke-width="2.2" />
+                </g>
+                <g transform="translate(218, 102)">
+                  <path d="M-7 0 L7 0 M0 -7 L0 7 M-5 -5 L5 5 M-5 5 L5 -5" />
+                  <path d="M-12 -14 Q-15 -19 -11 -24 M-18 -10 Q-21 -15 -17 -20" stroke-width="2.2" />
+                </g>
+              </g>
+
+              <!-- 1. 身後展開披風絲巾（披風模式） -->
+              <g id="layer-neck-cape" class="hidden" filter="url(#crayonSoft)">
+                <path d="M112 168 L36 232 L76 238 L118 192 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="3.4" stroke-linejoin="round" />
+                <path d="M148 168 L224 232 L184 238 L142 192 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="3.4" stroke-linejoin="round" />
+              </g>
+
+              <!-- 2. 圓短毛絨小腳與脖子 -->
+              <g id="layer-body-base" filter="url(#fluffyFur)">
+                <rect x="116" y="148" width="28" height="24" rx="10" fill="url(#furGray)" />
+                <ellipse cx="110" cy="260" rx="18" ry="15" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.4" />
+                <ellipse cx="150" cy="260" rx="18" ry="15" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.4" />
+              </g>
+
+              <!-- 3. 蓬鬆灰色絨毛長臂（位於上衣底層） -->
+              <g id="layer-arms" filter="url(#fluffyFur)">
+                <path d="M100 172 C71 178, 51 196, 56 212 C60 226, 79 224, 94 208 L108 192 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M160 172 C189 178, 209 196, 204 212 C200 226, 181 224, 166 208 L152 192 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M68 198 Q73 193 76 200 Q80 196 83 202 M64 210 Q69 206 73 212" fill="none" stroke="#807870" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
+                <path d="M192 198 Q187 193 184 200 Q180 196 177 202 M196 210 Q191 206 187 212" fill="none" stroke="#807870" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
+              </g>
+
+              <!-- 4. 服裝圖層（7 套可切換服裝） -->
+              <g id="layer-outfits" filter="url(#crayonSoft)">
+                <!-- Outfit 1 & 2 基底：經典米白百褶洋裝 -->
+                <g id="outfit-cream-dress">
+                  <path d="M102 164 L158 164 L163 200 L97 200 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" />
+                  <path d="M114 164 Q130 174 146 164" fill="none" stroke="#D2C5AC" stroke-width="1.6" />
+                  <path d="M97 200 Q78 234 74 252 Q100 261 130 258 Q160 261 186 252 Q182 234 163 200 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="M108 202 L96 256 M121 202 L116 258 M139 202 L144 258 M152 202 L164 256" stroke="#DDD3BE" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+                  <!-- 裙襬左下角招牌小粉紅愛心貼布 -->
+                  <path d="M102 238 C102 235, 98 234, 97.5 237.5 C97 241, 102 244.5, 102 244.5 C102 244.5, 107 241, 106.5 237.5 C106 234, 102 235, 102 238 Z" fill="#F09AA4" stroke="#DB818C" stroke-width="0.9" />
+                </g>
+
+                <!-- Outfit 1 疊加：🧸 焦糖小熊針織背心 -->
+                <g id="outfit-bear-vest">
+                  <path d="M98 163 L116 163 L130 189 L144 163 L162 163 L167 218 Q148 222 130 218 Q112 222 93 218 Z" fill="url(#vestCaramel)" stroke="#B67A36" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M116 163 L130 189 L144 163" fill="none" stroke="#B67A36" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="130" y1="189" x2="130" y2="218" stroke="#B67A36" stroke-width="1.6" />
+                  <path d="M103 169 L101 213 M110 169 L109 214 M150 169 L151 214 M157 169 L159 213" stroke="#B67A36" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.65" />
+                  <!-- 木頭鈕扣 -->
+                  <circle cx="130" cy="196" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
+                  <circle cx="128.6" cy="196" r="0.8" fill="#5D3B19" />
+                  <circle cx="131.4" cy="196" r="0.8" fill="#5D3B19" />
+                  <circle cx="130" cy="210" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
+                  <circle cx="128.6" cy="210" r="0.8" fill="#5D3B19" />
+                  <circle cx="131.4" cy="210" r="0.8" fill="#5D3B19" />
+                  <!-- 兩側棕色小熊貼布 -->
+                  <g transform="translate(107, 201)">
+                    <circle cx="-4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                    <circle cx="4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                    <ellipse cx="0" cy="-1" rx="6" ry="5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                    <ellipse cx="0" cy="7" rx="5.5" ry="5.5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                    <path d="M0 3.5 L-5 1 L-4.5 6 Z M0 3.5 L5 1 L4.5 6 Z" fill="#6E4629" />
+                    <circle cx="0" cy="3.5" r="1.4" fill="#4E2F1A" />
+                  </g>
+                  <g transform="translate(153, 201)">
+                    <circle cx="-4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                    <circle cx="4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                    <ellipse cx="0" cy="-1" rx="6" ry="5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                    <ellipse cx="0" cy="7" rx="5.5" ry="5.5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                    <path d="M0 3.5 L-5 1 L-4.5 6 Z M0 3.5 L5 1 L4.5 6 Z" fill="#6E4629" />
+                    <circle cx="0" cy="3.5" r="1.4" fill="#4E2F1A" />
+                  </g>
+                </g>
+
+                <!-- Outfit 3：🌙 星空雲朵睡衣 -->
+                <g id="outfit-pajamas" class="hidden">
+                  <!-- 睡衣小短褲 -->
+                  <path d="M94 222 L166 222 L171 255 L136 255 L130 238 L124 255 L89 255 Z" fill="#A5C1E4" stroke="#7E9EC4" stroke-width="1.5" stroke-linejoin="round" />
+                  <!-- 睡衣上衣 -->
+                  <path d="M95 166 L165 166 L172 232 Q130 238 88 232 Z" fill="url(#pajamaBlue)" stroke="#7E9EC4" stroke-width="1.5" stroke-linejoin="round" />
+                  <!-- 柔白彼得潘圓領 -->
+                  <path d="M110 165 Q118 182 130 174 Q142 182 150 165 Z" fill="#FAF6EE" stroke="#D7CEBE" stroke-width="1.3" />
+                  <!-- 門襟與小鈕扣 -->
+                  <line x1="130" y1="174" x2="130" y2="233" stroke="#85A4C9" stroke-width="1.5" />
+                  <circle cx="130" cy="188" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
+                  <circle cx="130" cy="204" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
+                  <circle cx="130" cy="220" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
+                  <!-- 星星月亮雲朵印花 -->
+                  <path d="M107 195 A5 5 0 1 0 113 201 A3.8 3.8 0 1 1 107 195 Z" fill="#F9E38B" />
+                  <circle cx="149" cy="193" r="2.4" fill="#F9E38B" />
+                  <path d="M142 212 Q145 206 150 208 Q154 205 157 210 Q161 212 158 216 L142 216 Z" fill="#FAF6EE" opacity="0.92" />
+                  <circle cx="110" cy="218" r="2" fill="#F9E38B" />
+                  <circle cx="105" cy="242" r="2" fill="#F9E38B" />
+                  <circle cx="154" cy="244" r="2.2" fill="#FAF6EE" opacity="0.9" />
+                </g>
+
+                <!-- Outfit 4：🍓 草莓格紋洋裝 -->
+                <g id="outfit-strawberry" class="hidden">
+                  <path d="M100 164 L160 164 L165 202 L95 202 Z" fill="url(#ginghamPink)" stroke="#D49BA6" stroke-width="1.5" />
+                  <path d="M95 202 Q76 235 73 253 Q130 262 187 253 Q184 235 165 202 Z" fill="url(#ginghamPink)" stroke="#D49BA6" stroke-width="1.5" stroke-linejoin="round" />
+                  <!-- 蕾絲領口與裙襬 -->
+                  <path d="M106 164 Q118 179 130 172 Q142 179 154 164 Z" fill="#FFFDF8" stroke="#E5D9C8" stroke-width="1.3" />
+                  <path d="M75 250 Q88 258 102 252 Q116 260 130 254 Q144 260 158 252 Q172 258 185 250" fill="none" stroke="#FFFDF8" stroke-width="3.6" stroke-linecap="round" />
+                  <!-- 可愛小草莓鈕扣 -->
+                  <g transform="translate(130, 188)">
+                    <path d="M0 -4 C5 -4, 6 2, 0 7 C-6 2, -5 -4, 0 -4 Z" fill="#E36E7A" stroke="#BA4F5A" stroke-width="0.9" />
+                    <path d="M-3 -4 L0 -2 L3 -4 L0 -6 Z" fill="#78A86C" />
+                    <circle cx="-1.5" cy="0.5" r="0.6" fill="#FCE5B3" />
+                    <circle cx="1.6" cy="1.2" r="0.6" fill="#FCE5B3" />
+                  </g>
+                </g>
+
+                <!-- Outfit 5：⚓ 學院水手服 -->
+                <g id="outfit-sailor" class="hidden">
+                  <!-- 深藍百褶裙 -->
+                  <path d="M96 206 L164 206 L184 253 Q130 260 76 253 Z" fill="#4E607D" stroke="#394861" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M108 208 L96 254 M122 208 L118 256 M138 208 L142 256 M152 208 L164 254" stroke="#394861" stroke-width="1.6" opacity="0.7" />
+                  <!-- 米白水手上衣 -->
+                  <path d="M98 164 L162 164 L165 210 L95 210 Z" fill="#FAF6EE" stroke="#DDD3C0" stroke-width="1.4" />
+                  <!-- 水手領片與白滾邊 -->
+                  <path d="M99 164 L130 194 L161 164 L154 164 L130 185 L106 164 Z" fill="#4E607D" stroke="#394861" stroke-width="1.2" />
+                  <path d="M103 166 L130 190 L157 166" fill="none" stroke="#FAF6EE" stroke-width="1.4" />
+                  <!-- 莫蘭迪紅領結 -->
+                  <path d="M130 190 L118 184 L120 196 Z M130 190 L142 184 L140 196 Z" fill="#C9646E" stroke="#A14750" stroke-width="1" />
+                  <path d="M128 192 L123 207 M132 192 L137 207" stroke="#C9646E" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="130" cy="190" r="3" fill="#B5525C" />
+                </g>
+
+                <!-- Outfit 6：🐥 小黃鴨雨衣 -->
+                <g id="outfit-raincoat" class="hidden">
+                  <path d="M96 165 L164 165 L182 246 Q130 256 78 246 Z" fill="#F4D77B" stroke="#D1B04D" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M108 165 Q130 180 152 165" fill="none" stroke="#D1B04D" stroke-width="2" />
+                  <line x1="130" y1="173" x2="130" y2="251" stroke="#D1B04D" stroke-width="1.6" />
+                  <!-- 米白鈕扣 -->
+                  <circle cx="130" cy="188" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
+                  <circle cx="130" cy="206" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
+                  <circle cx="130" cy="224" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
+                  <!-- 小鴨鴨口袋 -->
+                  <path d="M142 214 L165 214 L164 233 Q153 238 143 233 Z" fill="#FCE59B" stroke="#D1B04D" stroke-width="1.2" />
+                  <circle cx="153.5" cy="222" r="5" fill="#F7C948" />
+                  <circle cx="152" cy="221" r="0.9" fill="#3B312B" />
+                  <circle cx="155" cy="221" r="0.9" fill="#3B312B" />
+                  <ellipse cx="153.5" cy="223.5" rx="2.4" ry="1.3" fill="#E68A3E" />
+                </g>
+
+                <!-- Outfit 7：🫐 丹寧吊帶裙 -->
+                <g id="outfit-denim" class="hidden">
+                  <!-- 米白內搭上衣 -->
+                  <path d="M96 165 L164 165 L166 206 L94 206 Z" fill="#FAF6EE" stroke="#DDD3C0" stroke-width="1.4" />
+                  <!-- 丹寧吊帶與胸前口袋 -->
+                  <rect x="106" y="165" width="9" height="32" rx="3" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.2" />
+                  <rect x="145" y="165" width="9" height="32" rx="3" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.2" />
+                  <path d="M101 188 L159 188 L164 208 L96 208 Z" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.4" />
+                  <!-- 丹寧裙襬 -->
+                  <path d="M96 208 L164 208 L180 253 Q130 260 80 253 Z" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.5" stroke-linejoin="round" />
+                  <!-- 古銅小圓扣與縫線 -->
+                  <circle cx="110.5" cy="193" r="2.8" fill="#D9A85B" stroke="#9A7032" stroke-width="0.9" />
+                  <circle cx="149.5" cy="193" r="2.8" fill="#D9A85B" stroke="#9A7032" stroke-width="0.9" />
+                  <rect x="119" y="198" width="22" height="16" rx="4" fill="#7D98B5" stroke="#5E7996" stroke-width="1.1" />
+                </g>
+              </g>
+
+              <!-- 5. 領飾層（前方垂墜 FOR LOVE 絲巾 / 蕾絲小領巾） -->
+              <g id="layer-neck-front" filter="url(#crayonSoft)">
+                <path d="M104 158 Q130 171 156 158 L159 171 Q130 184 101 171 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M117 170 L143 170 L148 256 L130 270 L112 256 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="2.4" stroke-linejoin="round" />
+                <text x="130" y="192" text-anchor="middle" fill="#332E2B" font-size="10.2" font-weight="700" letter-spacing="1.2" style="writing-mode: vertical-rl;">FOR LOVE</text>
+              </g>
+
+              <g id="layer-neck-lace" class="hidden" filter="url(#crayonSoft)">
+                <path d="M102 162 Q108 176 116 171 Q123 182 130 175 Q137 182 144 171 Q152 176 158 162 Q130 170 102 162 Z" fill="#FFFDF8" stroke="#DFD2BE" stroke-width="1.4" />
+                <path d="M130 174 L122 170 L124 179 Z M130 174 L138 170 L136 179 Z" fill="#F0A5B0" stroke="#D17B87" stroke-width="0.9" />
+                <circle cx="130" cy="174" r="2.6" fill="#FFFDF8" stroke="#D17B87" stroke-width="0.9" />
+              </g>
+
+              <!-- 6. 高位立折雪納瑞毛絨小耳朵 -->
+              <g id="layer-ears" filter="url(#fluffyFur)">
+                <g id="ear-left">
+                  <path d="M107 64 C96 46, 78 43, 70 57 C64 68, 72 86, 86 90 C94 86, 98 76, 107 64 Z" fill="#857E77" opacity="0.72" />
+                  <path d="M104 64 C94 44, 75 42, 66 56 C59 67, 56 83, 63 93 C70 100, 84 93, 91 80 C95 73, 100 69, 104 64 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M72 84 C79 86, 87 80, 93 71" fill="none" stroke="#6E6760" stroke-width="2.5" stroke-linecap="round" opacity="0.38" />
+                </g>
+                <g id="ear-right">
+                  <path d="M153 64 C164 46, 182 43, 190 57 C196 68, 188 86, 174 90 C166 86, 162 76, 153 64 Z" fill="#857E77" opacity="0.72" />
+                  <path d="M156 64 C166 44, 185 42, 194 56 C201 67, 204 83, 197 93 C190 100, 176 93, 169 80 C165 73, 160 69, 156 64 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M188 84 C181 86, 173 80, 167 71" fill="none" stroke="#6E6760" stroke-width="2.5" stroke-linecap="round" opacity="0.38" />
+                </g>
+              </g>
+
+              <!-- 7. 經典微長梨形毛絨布偶頭型 + 細碎捲毛筆觸 -->
+              <g id="layer-head">
+                <path d="M91 84 C91 53, 169 53, 169 84 C169 103, 171 121, 163 139 C156 154, 144 161, 130 161 C116 161, 104 154, 97 139 C89 121, 91 103, 91 84 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.6" filter="url(#fluffyFur)" />
+                <ellipse cx="124" cy="72" rx="26" ry="12" fill="#D2CCC5" opacity="0.42" filter="url(#blushBlur)" />
+                <g stroke="#7F776F" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.35">
+                  <path d="M108 64 Q112 60 116 64 Q120 61 123 65" />
+                  <path d="M138 63 Q142 60 146 65 Q150 62 153 66" />
+                  <path d="M96 96 Q100 92 102 98 M164 96 Q160 92 158 98" />
+                </g>
+              </g>
+
+              <!-- 8. 統一象牙米白色眉毛與圓潤吻部（顏色完全一致） -->
+              <g id="layer-muzzle-brows">
+                <path d="M102 132 C102 116, 158 116, 158 132 C159 147, 148 159, 130 159 C112 159, 101 147, 102 132 Z" fill="url(#ivoryCream)" filter="url(#softFeather)" />
+                <path d="M98 88 Q108 81 119 85 Q120 91 115 93 Q105 91 98 94 Z" fill="url(#ivoryCream)" filter="url(#fluffyFur)" />
+                <path d="M162 88 Q152 81 141 85 Q140 91 145 93 Q155 91 162 94 Z" fill="url(#ivoryCream)" filter="url(#fluffyFur)" />
+              </g>
+
+              <!-- 9. 五官與常駐柔和粉紅腮紅 -->
+              <g id="layer-face-features">
+                <g id="blush-group" opacity="0.62" style="transition: opacity 0.25s ease;" filter="url(#blushBlur)">
+                  <ellipse cx="100" cy="118" rx="11" ry="6.5" fill="#F2A8B2" />
+                  <ellipse cx="160" cy="118" rx="11" ry="6.5" fill="#F2A8B2" />
+                </g>
+
+                <!-- 一般睜眼 -->
+                <g id="eyes-normal">
+                  <circle cx="106" cy="106" r="5.8" fill="#262220" />
+                  <circle cx="104.2" cy="104" r="1.9" fill="#FFFDF9" opacity="0.92" />
+                  <circle cx="154" cy="106" r="5.8" fill="#262220" />
+                  <circle cx="152.2" cy="104" r="1.9" fill="#FFFDF9" opacity="0.92" />
+                </g>
+                <!-- 開心彎眼 (^ ^) -->
+                <g id="eyes-happy" class="hidden" stroke="#262220" stroke-width="2.6" stroke-linecap="round" fill="none">
+                  <path d="M99 108 Q106 99 113 108" />
+                  <path d="M147 108 Q154 99 161 108" />
+                </g>
+                <!-- 睡覺閉眼 (u u) -->
+                <g id="eyes-sleep" class="hidden" stroke="#262220" stroke-width="2.4" stroke-linecap="round" fill="none">
+                  <path d="M99 106 Q106 113 113 106" />
+                  <path d="M147 106 Q154 113 161 106" />
+                </g>
+
+                <!-- 小黑縫線鼻與淡笑小嘴 -->
+                <path d="M124.5 134 Q130 130 135.5 134 Q134 140 130 140 Q126 140 124.5 134 Z" fill="#262220" />
+                <circle cx="128.4" cy="133.6" r="1.2" fill="#FFFFFF" opacity="0.45" />
+                <path d="M127 145.5 Q130 147.8 133 145.5" stroke="#8C8275" stroke-width="1.4" stroke-linecap="round" fill="none" />
+
+                <!-- 丟接球叼球狀態 -->
+                <g id="mouth-ball" class="hidden" transform="translate(130, 151)">
+                  <circle cx="0" cy="0" r="11" fill="#CEE56D" stroke="#88A338" stroke-width="1.8" />
+                  <path d="M-7 -5 Q0 0 -7 5 M7 -5 Q0 0 7 5" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85" />
+                </g>
+              </g>
+
+              <!-- 10. 頭飾配件層（完整保留頂部空間，絕不裁切！） -->
+              <g id="layer-accessories" filter="url(#crayonSoft)">
+                <!-- 1. 🌙 完整修復版：星空睡帽 -->
+                <g id="acc-sleepcap" class="hidden">
+                  <!-- 彎彎垂向右側的粉藍尖帽本體 -->
+                  <path d="M94 64 C97 26, 134 10, 166 20 C184 26, 194 42, 193 58 C184 48, 174 44, 165 48 C163 54, 164 60, 166 64 Z" fill="url(#pajamaBlue)" stroke="#7A96BB" stroke-width="1.6" stroke-linejoin="round" />
+                  <!-- 帽身淡黃小星星印花 -->
+                  <circle cx="122" cy="36" r="2.6" fill="#FBE89B" />
+                  <circle cx="145" cy="27" r="2.2" fill="#FBE89B" />
+                  <circle cx="164" cy="34" r="2.5" fill="#FBE89B" />
+                  <circle cx="136" cy="46" r="1.8" fill="#FFFDF7" opacity="0.85" />
+                  <!-- 蓬鬆米白針織帽緣 -->
+                  <rect x="89" y="55" width="82" height="16" rx="8" fill="#FAF6EE" stroke="#DDD3C2" stroke-width="1.5" />
+                  <path d="M104 56 L104 70 M118 56 L118 70 M132 56 L132 70 M146 56 L146 70 M158 56 L158 70" stroke="#E5DCCB" stroke-width="1.4" />
+                  <!-- 垂墜毛絨白球 -->
+                  <circle cx="195" cy="60" r="8.5" fill="#FFFDF8" stroke="#DDD3C2" stroke-width="1.5" />
+                </g>
+
+                <!-- 2. 🎀 奶茶蝴蝶結 -->
+                <g id="acc-bow" class="hidden" transform="translate(158, 60) rotate(18)">
+                  <path d="M0 0 L-15 -10 L-12 10 Z" fill="#DFB89A" stroke="#BA8E6E" stroke-width="1.3" />
+                  <path d="M0 0 L15 -10 L12 10 Z" fill="#DFB89A" stroke="#BA8E6E" stroke-width="1.3" />
+                  <circle cx="0" cy="0" r="4.5" fill="#F2D9C4" stroke="#BA8E6E" stroke-width="1.2" />
+                </g>
+
+                <!-- 3. 🕶️ 愛心墨鏡 -->
+                <g id="acc-glasses" class="hidden">
+                  <path d="M92 104 C92 97, 103 97, 106 102 C109 97, 120 97, 120 104 C120 113, 106 120, 106 120 C106 120, 92 113, 92 104 Z" fill="#3D3234" stroke="#F2B3BD" stroke-width="2.2" opacity="0.92" />
+                  <path d="M140 104 C140 97, 151 97, 154 102 C157 97, 168 97, 168 104 C168 113, 154 120, 154 120 C154 120, 140 113, 140 104 Z" fill="#3D3234" stroke="#F2B3BD" stroke-width="2.2" opacity="0.92" />
+                  <line x1="120" y1="105" x2="140" y2="105" stroke="#F2B3BD" stroke-width="2.5" />
+                </g>
+
+                <!-- 4. 🎨 焦糖貝雷帽 -->
+                <g id="acc-beret" class="hidden" transform="translate(130, 56) rotate(-7)">
+                  <path d="M-38 8 C-42 -12, -14 -22, 10 -20 C34 -18, 46 -4, 38 10 C18 14, -18 14, -38 8 Z" fill="#B67D52" stroke="#8C5B38" stroke-width="1.6" />
+                  <path d="M2 -20 Q6 -28 11 -27" stroke="#8C5B38" stroke-width="3" stroke-linecap="round" fill="none" />
+                  <path d="M-34 8 Q0 14 34 9" stroke="#8C5B38" stroke-width="2.2" fill="none" opacity="0.6" />
+                </g>
+
+                <!-- 5. 🌸 雛菊花環 -->
+                <g id="acc-flower" class="hidden">
+                  <path d="M96 63 Q130 53 164 63" fill="none" stroke="#8BB082" stroke-width="3.2" stroke-linecap="round" />
+                  <g transform="translate(106, 61)">
+                    <circle cx="0" cy="-4.5" r="3.2" fill="#FFFDF8" />
+                    <circle cx="4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                    <circle cx="0" cy="4.5" r="3.2" fill="#FFFDF8" />
+                    <circle cx="-4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                    <circle cx="0" cy="0" r="2.8" fill="#F6D068" />
+                  </g>
+                  <g transform="translate(130, 56)">
+                    <circle cx="0" cy="-5" r="3.5" fill="#FBE1E6" />
+                    <circle cx="5" cy="0" r="3.5" fill="#FBE1E6" />
+                    <circle cx="0" cy="5" r="3.5" fill="#FBE1E6" />
+                    <circle cx="-5" cy="0" r="3.5" fill="#FBE1E6" />
+                    <circle cx="0" cy="0" r="3" fill="#F6D068" />
+                  </g>
+                  <g transform="translate(154, 61)">
+                    <circle cx="0" cy="-4.5" r="3.2" fill="#FFFDF8" />
+                    <circle cx="4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                    <circle cx="0" cy="4.5" r="3.2" fill="#FFFDF8" />
+                    <circle cx="-4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                    <circle cx="0" cy="0" r="2.8" fill="#F6D068" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 螢幕內彈出選單（餵食 / 玩耍 / 換裝 / 重置確認） -->
+        <div id="overlayPanel" class="hidden absolute bottom-2 left-2 right-2 z-30 bg-[#FFFDFA]/97 border-2 border-[#D9CBB9] rounded-2xl p-3 shadow-xl">
+          <div class="flex items-center justify-between mb-2">
+            <span id="panelTitle" class="text-xs font-bold text-[#5E4E42]">選單</span>
+            <button id="panelCloseBtn" class="text-[11px] font-bold text-[#8A7768] bg-[#F1E8DA] px-2.5 py-0.5 rounded-full cursor-pointer">關閉</button>
+          </div>
+          <div id="panelBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 個主要功能鍵 -->
+    <section class="relative z-10 grid grid-cols-5 gap-1.5 mt-3.5 px-0.5">
+      <button data-act="feed" class="action-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold">
+        <span class="text-base leading-none mb-1">🍇</span><span>餵食</span>
+      </button>
+      <button data-act="bath" class="action-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold">
+        <span class="text-base leading-none mb-1">🛁</span><span>洗澡</span>
+      </button>
+      <button data-act="play" class="action-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold">
+        <span class="text-base leading-none mb-1">🎾</span><span>玩耍</span>
+      </button>
+      <button data-act="sleep" class="action-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold">
+        <span id="sleepBtnIcon" class="text-base leading-none mb-1">🌙</span><span id="sleepBtnText">睡覺</span>
+      </button>
+      <button data-act="dress" class="action-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold">
+        <span class="text-base leading-none mb-1">🧣</span><span>換裝</span>
+      </button>
+    </section>
+
+    <!-- 底部 3 顆實體感圓形按鈕 -->
+    <div class="relative z-10 flex items-center justify-center gap-7 mt-4">
+      <button id="btnLeft" class="shell-round-btn w-12 h-12 text-base flex items-center justify-center" title="向左移動 / 餵食">◀</button>
+      <button id="btnCenter" class="shell-round-btn w-14 h-14 text-sm flex items-center justify-center -mt-2 text-[#C96F7B]" title="摸摸小灰 / 丟球">摸</button>
+      <button id="btnRight" class="shell-round-btn w-12 h-12 text-base flex items-center justify-center" title="向右移動 / 換裝">▶</button>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'little_grey_tamagotchi_v7';
+
+      const defaultState = {
+        hunger: 82,
+        mood: 86,
+        clean: 90,
+        energy: 86,
+        bondLevel: 1,
+        bondExp: 0,
+        isSleeping: false,
+        outfit: 'bearVest',   // 'bearVest' | 'creamDress' | 'pajamas' | 'strawberry' | 'sailor' | 'raincoat' | 'denim'
+        neckwear: 'front',    // 'none' | 'front' | 'cape' | 'lace'
+        accessory: 'none',    // 'none' | 'sleepCap' | 'bow' | 'glasses' | 'beret' | 'flower'
+        customPhoto: null,
+        soundOn: true,
+        lastSaved: Date.now()
+      };
+
+      let state = loadState();
+      let eyeTimeout = null;
+      let doodleTimeout = null;
+      let activeWardrobeTab = 'outfits';
+
+      // 模式狀態：'idle' | 'hearts' | 'fetch'
+      let gameMode = 'idle';
+
+      // 接愛心小遊戲變數
+      let mgScore = 0;
+      let mgTime = 20;
+      let mgPetX = 50;
+      let mgLoopId = null;
+      let mgSpawnId = null;
+      let mgTimerId = null;
+      let mgDrops = [];
+
+      // 丟接球小遊戲變數
+      let fetchCount = 0;
+      let fetchLoopId = null;
+      let ball = {
+        phase: 'ready', // 'ready' | 'flying' | 'caught' | 'returning'
+        x: 185,
+        y: 332,
+        vx: 0,
+        vy: 0,
+        trailTick: 0,
+        dragging: false,
+        dragStartX: 0,
+        dragStartY: 0
+      };
+      let petXpx = 185;
+
+      // Web Audio Context
+      let audioCtx = null;
+
+      const el = {
+        gameScreen: document.getElementById('gameScreen'),
+        nightMoon: document.getElementById('nightMoon'),
+        speechBubble: document.getElementById('speechBubble'),
+        fxLayer: document.getElementById('fxLayer'),
+        petStage: document.getElementById('petStage'),
+        petAnimWrap: document.getElementById('petAnimWrap'),
+        petSvg: document.getElementById('pet-svg'),
+        petPhoto: document.getElementById('pet-photo'),
+        headerLevelBadge: document.getElementById('headerLevelBadge'),
+        topPhotoBtn: document.getElementById('topPhotoBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        photoInput: document.getElementById('photoInput'),
+        bondLevelText: document.getElementById('bondLevelText'),
+        bondExpText: document.getElementById('bondExpText'),
+        hungerVal: document.getElementById('hungerVal'),
+        moodVal: document.getElementById('moodVal'),
+        cleanVal: document.getElementById('cleanVal'),
+        energyVal: document.getElementById('energyVal'),
+        hungerBar: document.getElementById('hungerBar'),
+        moodBar: document.getElementById('moodBar'),
+        cleanBar: document.getElementById('cleanBar'),
+        energyBar: document.getElementById('energyBar'),
+        sleepBtnIcon: document.getElementById('sleepBtnIcon'),
+        sleepBtnText: document.getElementById('sleepBtnText'),
+        overlayPanel: document.getElementById('overlayPanel'),
+        panelTitle: document.getElementById('panelTitle'),
+        panelBody: document.getElementById('panelBody'),
+        panelCloseBtn: document.getElementById('panelCloseBtn'),
+        miniGameHud: document.getElementById('miniGameHud'),
+        mgScore: document.getElementById('mgScore'),
+        mgTime: document.getElementById('mgTime'),
+        mgQuitBtn: document.getElementById('mgQuitBtn'),
+        fetchHud: document.getElementById('fetchHud'),
+        fetchCount: document.getElementById('fetchCount'),
+        fetchThrowBtn: document.getElementById('fetchThrowBtn'),
+        fetchQuitBtn: document.getElementById('fetchQuitBtn'),
+        fetchBall: document.getElementById('fetchBall'),
+        mouthBall: document.getElementById('mouth-ball'),
+        layerHappyDoodles: document.getElementById('layer-happy-doodles'),
+        layerNeckCape: document.getElementById('layer-neck-cape'),
+        layerNeckFront: document.getElementById('layer-neck-front'),
+        layerNeckLace: document.getElementById('layer-neck-lace'),
+        outfitCreamDress: document.getElementById('outfit-cream-dress'),
+        outfitBearVest: document.getElementById('outfit-bear-vest'),
+        outfitPajamas: document.getElementById('outfit-pajamas'),
+        outfitStrawberry: document.getElementById('outfit-strawberry'),
+        outfitSailor: document.getElementById('outfit-sailor'),
+        outfitRaincoat: document.getElementById('outfit-raincoat'),
+        outfitDenim: document.getElementById('outfit-denim'),
+        eyesNormal: document.getElementById('eyes-normal'),
+        eyesHappy: document.getElementById('eyes-happy'),
+        eyesSleep: document.getElementById('eyes-sleep'),
+        blushGroup: document.getElementById('blush-group'),
+        accSleepCap: document.getElementById('acc-sleepcap'),
+        accBow: document.getElementById('acc-bow'),
+        accGlasses: document.getElementById('acc-glasses'),
+        accBeret: document.getElementById('acc-beret'),
+        accFlower: document.getElementById('acc-flower')
+      };
+
+      /* ================= 可愛小狗 Web Audio 合成音效 ================= */
+      function ensureAudio() {
+        if (!state.soundOn) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      // 可愛小狗「汪！」叫聲 (excited=true 時會「汪汪！」兩聲)
+      function playBark(excited = false) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const singleYip = (offset) => {
+          const t = ctx.currentTime + offset;
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(480, t);
+          osc.frequency.exponentialRampToValueAtTime(880, t + 0.045);
+          osc.frequency.exponentialRampToValueAtTime(370, t + 0.145);
+
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(980, t);
+          filter.Q.setValueAtTime(2.6, t);
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.16, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.155);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.165);
+        };
+
+        singleYip(0);
+        if (excited) singleYip(0.17);
+      }
+
+      // 被摸頭時撒嬌的小狗輕輕嚶嚶聲
+      function playHappyWhine() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.exponentialRampToValueAtTime(760, t + 0.11);
+        osc.frequency.exponentialRampToValueAtTime(640, t + 0.24);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.075, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.27);
+      }
+
+      // 跑跳聲
+      function playHop() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, t);
+        osc.frequency.exponentialRampToValueAtTime(560, t + 0.08);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.06, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.1);
+      }
+
+      // 丟球與彈跳聲
+      function playThrow() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, t);
+        osc.frequency.exponentialRampToValueAtTime(720, t + 0.12);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.065, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.14);
+      }
+
+      function playBounce() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, t);
+        osc.frequency.exponentialRampToValueAtTime(360, t + 0.07);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.07, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      }
+
+      // 吃零食聲
+      function playEat() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        [0, 0.12, 0.24].forEach((off, idx) => {
+          const t = ctx.currentTime + off;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420 + idx * 60, t);
+          osc.frequency.exponentialRampToValueAtTime(640 + idx * 60, t + 0.07);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.06, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.09);
+        });
+        setTimeout(() => playBark(false), 380);
+      }
+
+      // 洗澡泡泡啵啵聲
+      function playBubble() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        [0, 0.11, 0.23, 0.36].forEach((off, idx) => {
+          const t = ctx.currentTime + off;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(500 + idx * 110, t);
+          osc.frequency.exponentialRampToValueAtTime(980 + idx * 120, t + 0.065);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.055, t + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.08);
+        });
+      }
+
+      // 晚安音樂盒
+      function playSleep() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        [523.25, 440, 392].forEach((freq, idx) => {
+          const t = ctx.currentTime + idx * 0.16;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.055, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.3);
+        });
+      }
+
+      // 輕柔按鈕 / 換裝音效
+      function playClick(high = false) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(high ? 740 : 620, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.05, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.1);
+      }
+
+      /* ================= 狀態與存檔 ================= */
+      function clamp(n) {
+        return Math.max(0, Math.min(100, Math.round(n)));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaultState, ...parsed };
+          const elapsedMins = Math.min(180, Math.floor((Date.now() - (merged.lastSaved || Date.now())) / 60000));
+          if (elapsedMins > 10) {
+            const delta = Math.min(18, Math.floor(elapsedMins / 15));
+            if (merged.isSleeping) {
+              merged.energy = clamp(merged.energy + delta * 2);
+            } else {
+              merged.hunger = clamp(merged.hunger - delta);
+              merged.clean = clamp(merged.clean - Math.floor(delta * 0.7));
+              merged.energy = clamp(merged.energy - Math.floor(delta * 0.6));
+            }
+          }
+          return merged;
+        } catch {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          state.lastSaved = Date.now();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // 忽略儲存空間限制
+        }
+      }
+
+      function setEyes(mode) {
+        el.eyesNormal.classList.toggle('hidden', mode !== 'normal');
+        el.eyesHappy.classList.toggle('hidden', mode !== 'happy');
+        el.eyesSleep.classList.toggle('hidden', mode !== 'sleep');
+      }
+
+      function showHappyDoodles(ms = 1200) {
+        el.layerHappyDoodles.classList.add('show');
+        clearTimeout(doodleTimeout);
+        doodleTimeout = setTimeout(() => {
+          el.layerHappyDoodles.classList.remove('show');
+        }, ms);
+      }
+
+      function say(text) {
+        el.speechBubble.textContent = text;
+      }
+
+      function addExp(amount) {
+        state.bondExp += amount;
+        const need = state.bondLevel * 100;
+        if (state.bondExp >= need) {
+          state.bondExp -= need;
+          state.bondLevel += 1;
+          playBark(true);
+          say(`汪汪！好感度升到 Lv.${state.bondLevel} 囉！`);
+          spawnFloat('✨', 40, 115);
+          spawnFloat('💗', 60, 110);
+          showHappyDoodles(1800);
+        }
+      }
+
+      function updateUI() {
+        el.hungerVal.textContent = state.hunger;
+        el.moodVal.textContent = state.mood;
+        el.cleanVal.textContent = state.clean;
+        el.energyVal.textContent = state.energy;
+        el.hungerBar.style.width = `${state.hunger}%`;
+        el.moodBar.style.width = `${state.mood}%`;
+        el.cleanBar.style.width = `${state.clean}%`;
+        el.energyBar.style.width = `${state.energy}%`;
+
+        el.headerLevelBadge.textContent = `Lv.${state.bondLevel}`;
+        el.bondLevelText.textContent = `💕 好感度 Lv.${state.bondLevel}`;
+        el.bondExpText.textContent = `EXP ${state.bondExp} / ${state.bondLevel * 100}`;
+        el.soundToggleBtn.textContent = state.soundOn ? '🔊' : '🔇';
+
+        if (state.isSleeping) {
+          el.gameScreen.classList.add('night-mode');
+          el.nightMoon.classList.remove('hidden');
+          el.petAnimWrap.classList.add('anim-sleep');
+          el.sleepBtnIcon.textContent = '☀️';
+          el.sleepBtnText.textContent = '起床';
+          setEyes('sleep');
+        } else {
+          el.gameScreen.classList.remove('night-mode');
+          el.nightMoon.classList.add('hidden');
+          el.petAnimWrap.classList.remove('anim-sleep');
+          el.sleepBtnIcon.textContent = '🌙';
+          el.sleepBtnText.textContent = '睡覺';
+          if (!eyeTimeout && gameMode === 'idle') setEyes('normal');
+        }
+
+        if (state.customPhoto) {
+          el.petPhoto.src = state.customPhoto;
+          el.petPhoto.classList.remove('hidden');
+          el.petSvg.classList.add('hidden');
+          el.topPhotoBtn.textContent = '🎨 切回插畫';
+        } else {
+          el.petPhoto.classList.add('hidden');
+          el.petSvg.classList.remove('hidden');
+          el.topPhotoBtn.textContent = '📷 照片';
+        }
+
+        // 7 套服裝顯示控制
+        el.outfitCreamDress.classList.toggle('hidden', state.outfit !== 'bearVest' && state.outfit !== 'creamDress');
+        el.outfitBearVest.classList.toggle('hidden', state.outfit !== 'bearVest');
+        el.outfitPajamas.classList.toggle('hidden', state.outfit !== 'pajamas');
+        el.outfitStrawberry.classList.toggle('hidden', state.outfit !== 'strawberry');
+        el.outfitSailor.classList.toggle('hidden', state.outfit !== 'sailor');
+        el.outfitRaincoat.classList.toggle('hidden', state.outfit !== 'raincoat');
+        el.outfitDenim.classList.toggle('hidden', state.outfit !== 'denim');
+
+        // 4 種領飾顯示控制
+        el.layerNeckFront.classList.toggle('hidden', state.neckwear !== 'front');
+        el.layerNeckCape.classList.toggle('hidden', state.neckwear !== 'cape');
+        el.layerNeckLace.classList.toggle('hidden', state.neckwear !== 'lace');
+
+        // 6 種頭飾顯示控制
+        el.accSleepCap.classList.toggle('hidden', state.accessory !== 'sleepCap');
+        el.accBow.classList.toggle('hidden', state.accessory !== 'bow');
+        el.accGlasses.classList.toggle('hidden', state.accessory !== 'glasses');
+        el.accBeret.classList.toggle('hidden', state.accessory !== 'beret');
+        el.accFlower.classList.toggle('hidden', state.accessory !== 'flower');
+      }
+
+      /* ================= 動畫與粒子特效 ================= */
+      function triggerAnim(cls, ms = 950) {
+        el.petAnimWrap.classList.remove('anim-happy', 'anim-eat', 'anim-scrub');
+        void el.petAnimWrap.offsetWidth;
+        el.petAnimWrap.classList.add(cls);
+        setTimeout(() => el.petAnimWrap.classList.remove(cls), ms);
+      }
+
+      function spawnFloat(symbol, leftPct = 50, topPx = 125) {
+        const node = document.createElement('div');
+        node.className = 'fx-float';
+        node.textContent = symbol;
+        node.style.left = `${leftPct}%`;
+        node.style.top = `${topPx}px`;
+        el.fxLayer.appendChild(node);
+        setTimeout(() => node.remove(), 1500);
+      }
+
+      function spawnDust(leftPx) {
+        const d = document.createElement('div');
+        d.className = 'fx-dust';
+        d.style.left = `${leftPx}px`;
+        d.style.bottom = '24px';
+        el.fxLayer.appendChild(d);
+        setTimeout(() => d.remove(), 580);
+      }
+
+      function spawnFoodFly(icon) {
+        const node = document.createElement('div');
+        node.className = 'fx-food-fly';
+        node.textContent = icon;
+        el.fxLayer.appendChild(node);
+        setTimeout(() => node.remove(), 700);
+      }
+
+      function spawnBubbles() {
+        for (let i = 0; i < 16; i++) {
+          setTimeout(() => {
+            const b = document.createElement('div');
+            b.className = 'fx-bubble';
+            const size = 14 + Math.random() * 20;
+            b.style.width = `${size}px`;
+            b.style.height = `${size}px`;
+            b.style.left = `${18 + Math.random() * 64}%`;
+            b.style.bottom = `${24 + Math.random() * 70}px`;
+            el.fxLayer.appendChild(b);
+            setTimeout(() => b.remove(), 2150);
+          }, i * 85);
+        }
+      }
+
+      function spawnZzz() {
+        const z = document.createElement('div');
+        z.className = 'fx-zzz';
+        z.textContent = 'Zzz';
+        z.style.left = '63%';
+        z.style.top = '132px';
+        z.style.fontSize = `${14 + Math.random() * 6}px`;
+        el.fxLayer.appendChild(z);
+        setTimeout(() => z.remove(), 2650);
+      }
+
+      /* ================= 摸摸頭 ================= */
+      const petQuotes = [
+        '汪♪ 最喜歡你了～',
+        '摸摸頭好舒服♡',
+        '呼嚕嚕…耳朵開心地晃呀晃！',
+        '汪！再多摸一下嘛～',
+        '今天也要軟綿綿開開心心！'
+      ];
+
+      function petLittleGrey() {
+        if (gameMode !== 'idle') return;
+        if (state.isSleeping) {
+          say('呼嚕嚕…小灰正在睡香香喔…');
+          spawnZzz();
+          return;
+        }
+        if (Math.random() < 0.45) playBark(false);
+        else playHappyWhine();
+
+        state.mood = clamp(state.mood + 6);
+        addExp(6);
+        setEyes('happy');
+        el.blushGroup.setAttribute('opacity', '0.96');
+        showHappyDoodles(1250);
+        triggerAnim('anim-happy', 900);
+        spawnFloat('💗', 42 + Math.random() * 16, 118);
+        say(petQuotes[Math.floor(Math.random() * petQuotes.length)]);
+
+        clearTimeout(eyeTimeout);
+        eyeTimeout = setTimeout(() => {
+          eyeTimeout = null;
+          el.blushGroup.setAttribute('opacity', '0.62');
+          if (!state.isSleeping && gameMode === 'idle') setEyes('normal');
+        }, 1050);
+
+        updateUI();
+        saveState();
+      }
+
+      /* ================= 餵食選單 ================= */
+      function openFeedPanel() {
+        if (gameMode !== 'idle') return;
+        if (state.isSleeping) {
+          say('先叫我起床再吃點心嘛～');
+          return;
+        }
+        playClick();
+        el.panelTitle.textContent = '餵小灰吃點心';
+        el.panelBody.innerHTML = '';
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-2 text-[11px] font-bold';
+
+        const treats = [
+          { icon: '🍇', name: '葡萄QQ糖', sub: '飽食+25 心情+15', hunger: 25, mood: 15, energy: 0, msg: '汪！QQ 甜甜好好吃！' },
+          { icon: '🍵', name: '多多綠茶', sub: '飽食+20 體力+10', hunger: 20, mood: 6, energy: 10, msg: '咕嚕咕嚕，好清爽～' },
+          { icon: '🍪', name: '奶油小餅乾', sub: '飽食+30 心情+8', hunger: 30, mood: 8, energy: 0, msg: '卡滋卡滋，好滿足！' },
+          { icon: '🦴', name: '牛奶小骨頭', sub: '飽食+28 心情+18', hunger: 28, mood: 18, energy: 5, msg: '汪汪！最愛牛奶骨頭了♡' }
+        ];
+
+        treats.forEach(t => {
+          const btn = document.createElement('button');
+          btn.className = 'action-btn py-2 px-1.5 flex items-center gap-2 text-left';
+          btn.innerHTML = `<span class="text-2xl">${t.icon}</span><div><div>${t.name}</div><div class="text-[9.5px] text-[#8A7768] font-normal">${t.sub}</div></div>`;
+          btn.addEventListener('click', () => {
+            playEat();
+            state.hunger = clamp(state.hunger + t.hunger);
+            state.mood = clamp(state.mood + t.mood);
+            state.energy = clamp(state.energy + t.energy);
+            state.clean = clamp(state.clean - 2);
+            addExp(8);
+            setEyes('happy');
+            showHappyDoodles(1300);
+            spawnFoodFly(t.icon);
+            triggerAnim('anim-eat', 1200);
+            setTimeout(() => spawnFloat('♪', 62, 112), 450);
+            say(t.msg);
+            el.overlayPanel.classList.add('hidden');
+            clearTimeout(eyeTimeout);
+            eyeTimeout = setTimeout(() => {
+              eyeTimeout = null;
+              if (!state.isSleeping && gameMode === 'idle') setEyes('normal');
+            }, 1250);
+            updateUI();
+            saveState();
+          });
+          grid.appendChild(btn);
+        });
+
+        el.panelBody.appendChild(grid);
+        el.overlayPanel.classList.remove('hidden');
+      }
+
+      /* ================= 洗澡 ================= */
+      function doBath() {
+        if (gameMode !== 'idle') return;
+        el.overlayPanel.classList.add('hidden');
+        if (state.isSleeping) {
+          say('睡醒再洗泡泡澡啦～');
+          return;
+        }
+        playBubble();
+        state.clean = 100;
+        state.mood = clamp(state.mood + 10);
+        state.energy = clamp(state.energy - 4);
+        addExp(10);
+        setEyes('happy');
+        showHappyDoodles(1400);
+        spawnBubbles();
+        triggerAnim('anim-scrub', 1250);
+        setTimeout(() => {
+          spawnFloat('✨', 44, 112);
+          spawnFloat('✨', 58, 122);
+        }, 700);
+        say('洗完香噴噴，絨毛更蓬鬆了！');
+        clearTimeout(eyeTimeout);
+        eyeTimeout = setTimeout(() => {
+          eyeTimeout = null;
+          if (!state.isSleeping && gameMode === 'idle') setEyes('normal');
+        }, 1350);
+        updateUI();
+        saveState();
+      }
+
+      /* ================= 睡覺切換 ================= */
+      function toggleSleep() {
+        if (gameMode !== 'idle') return;
+        el.overlayPanel.classList.add('hidden');
+        state.isSleeping = !state.isSleeping;
+        if (state.isSleeping) {
+          playSleep();
+          if (state.outfit !== 'pajamas') {
+            say('晚安～（換裝裡有星空睡衣喔♪）');
+          } else {
+            say('穿著星空睡衣，晚安 Zzz…');
+          }
+          spawnZzz();
+        } else {
+          playBark(false);
+          say('早安汪！今天也要軟綿綿開開心心喔～');
+          spawnFloat('☀️', 50, 105);
+        }
+        updateUI();
+        saveState();
+      }
+
+      /* ================= 玩耍選單（丟接球 / 接愛心） ================= */
+      function openPlayPanel() {
+        if (gameMode !== 'idle') return;
+        if (state.isSleeping) {
+          say('先讓我睡醒再玩嘛～');
+          return;
+        }
+        playClick();
+        el.panelTitle.textContent = '選擇要跟小灰玩什麼';
+        el.panelBody.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+            <button id="chooseFetchBtn" class="action-btn p-2.5 flex flex-col items-center text-center">
+              <span class="text-2xl mb-1">🎾</span>
+              <span>丟接球</span>
+              <span class="text-[9.5px] text-[#8A7768] font-normal mt-0.5">點擊或甩球讓小灰去追！</span>
+            </button>
+            <button id="chooseHeartsBtn" class="action-btn p-2.5 flex flex-col items-center text-center">
+              <span class="text-2xl mb-1">💖</span>
+              <span>接愛心大作戰</span>
+              <span class="text-[9.5px] text-[#8A7768] font-normal mt-0.5">限時 20 秒接愛心與軟糖</span>
+            </button>
+          </div>
+        `;
+        el.overlayPanel.classList.remove('hidden');
+        document.getElementById('chooseFetchBtn').addEventListener('click', () => {
+          el.overlayPanel.classList.add('hidden');
+          startFetchGame();
+        });
+        document.getElementById('chooseHeartsBtn').addEventListener('click', () => {
+          el.overlayPanel.classList.add('hidden');
+          startHeartsGame();
+        });
+      }
+
+      /* ================= 新遊戲：🎾 丟接球 (Fetch Ball) ================= */
+      function startFetchGame() {
+        if (state.energy < 8) {
+          say('有點累了，先讓我睡一下吧…');
+          return;
+        }
+        gameMode = 'fetch';
+        fetchCount = 0;
+        el.fetchCount.textContent = '0';
+        el.fetchHud.classList.remove('hidden');
+        el.fetchBall.classList.remove('hidden');
+        el.mouthBall.classList.add('hidden');
+        say('點螢幕或甩出球，我去幫你撿回來！');
+        playBark(false);
+
+        const rect = el.gameScreen.getBoundingClientRect();
+        petXpx = rect.width / 2;
+        resetBallReady();
+        fetchLoopId = requestAnimationFrame(updateFetchLoop);
+      }
+
+      function resetBallReady() {
+        const rect = el.gameScreen.getBoundingClientRect();
+        ball.phase = 'ready';
+        ball.x = rect.width / 2;
+        ball.y = rect.height - 34;
+        ball.vx = 0;
+        ball.vy = 0;
+        el.fetchBall.classList.remove('hidden');
+        el.fetchBall.style.left = `${ball.x}px`;
+        el.fetchBall.style.top = `${ball.y}px`;
+        el.mouthBall.classList.add('hidden');
+        el.petAnimWrap.classList.remove('anim-hop');
+      }
+
+      function throwBallToward(targetX, targetY) {
+        if (gameMode !== 'fetch' || ball.phase !== 'ready') return;
+        const rect = el.gameScreen.getBoundingClientRect();
+        const tx = targetX ?? (rect.width * (0.18 + Math.random() * 0.64));
+        const ty = targetY ?? (rect.height * (0.24 + Math.random() * 0.25));
+
+        ball.vx = Math.max(-7.5, Math.min(7.5, (tx - ball.x) * 0.048));
+        if (Math.abs(ball.vx) < 1.8) ball.vx = (Math.random() < 0.5 ? -1 : 1) * 2.6;
+        ball.vy = Math.max(-12.5, Math.min(-7.5, (ty - ball.y) * 0.048 - 4.2));
+        ball.phase = 'flying';
+        ball.trailTick = 0;
+
+        playThrow();
+        setTimeout(() => playBark(false), 120);
+        setEyes('happy');
+        say('汪！我來接球囉～');
+        el.petAnimWrap.classList.add('anim-hop');
+      }
+
+      function updateFetchLoop() {
+        if (gameMode !== 'fetch') return;
+        const rect = el.gameScreen.getBoundingClientRect();
+        const floorY = rect.height - 30;
+
+        if (ball.phase === 'flying') {
+          ball.vy += 0.36; // 重力
+          ball.x += ball.vx;
+          ball.y += ball.vy;
+
+          // 左右牆反彈
+          if (ball.x < 20) {
+            ball.x = 20;
+            ball.vx = Math.abs(ball.vx) * 0.78;
+            playBounce();
+          } else if (ball.x > rect.width - 20) {
+            ball.x = rect.width - 20;
+            ball.vx = -Math.abs(ball.vx) * 0.78;
+            playBounce();
+          }
+
+          // 地面反彈
+          if (ball.y > floorY) {
+            ball.y = floorY;
+            if (Math.abs(ball.vy) > 2.2) {
+              ball.vy = -ball.vy * 0.58;
+              ball.vx *= 0.86;
+              playBounce();
+            } else {
+              ball.vy = 0;
+              ball.vx *= 0.9;
+            }
+          }
+
+          // 飛行軌跡小點點
+          ball.trailTick += 1;
+          if (ball.trailTick % 3 === 0) {
+            const dot = document.createElement('div');
+            dot.className = 'ball-trail-dot';
+            dot.style.left = `${ball.x}px`;
+            dot.style.top = `${ball.y}px`;
+            el.fxLayer.appendChild(dot);
+            setTimeout(() => dot.remove(), 550);
+          }
+
+          el.fetchBall.style.left = `${ball.x}px`;
+          el.fetchBall.style.top = `${ball.y}px`;
+
+          // 小灰追球移動
+          const dx = ball.x - petXpx;
+          if (Math.abs(dx) > 6) {
+            petXpx += Math.sign(dx) * Math.min(Math.abs(dx), 4.6);
+            el.petStage.style.left = `${(petXpx / rect.width) * 100}%`;
+            if (ball.trailTick % 10 === 0) spawnDust(petXpx);
+          }
+
+          // 判定接住球
+          if (ball.y > rect.height - 135 && Math.abs(ball.x - petXpx) < 42) {
+            ball.phase = 'caught';
+            fetchCount += 1;
+            el.fetchCount.textContent = fetchCount;
+            el.fetchBall.classList.add('hidden');
+            el.mouthBall.classList.remove('hidden');
+            el.petAnimWrap.classList.remove('anim-hop');
+
+            playBark(true);
+            triggerAnim('anim-happy', 850);
+            showHappyDoodles(1400);
+            spawnFloat('🎾', (petXpx / rect.width) * 100, 125);
+            say('汪汪！我接到了！還給你～');
+
+            state.mood = clamp(state.mood + 6);
+            state.energy = clamp(state.energy - 3);
+            addExp(8);
+            updateUI();
+            saveState();
+
+            setTimeout(() => {
+              if (gameMode === 'fetch') {
+                ball.phase = 'returning';
+                el.petAnimWrap.classList.add('anim-hop');
+                playHop();
+              }
+            }, 680);
+          }
+        } else if (ball.phase === 'returning') {
+          const centerX = rect.width / 2;
+          const dx = centerX - petXpx;
+          if (Math.abs(dx) > 5) {
+            petXpx += Math.sign(dx) * Math.min(Math.abs(dx), 4.2);
+            el.petStage.style.left = `${(petXpx / rect.width) * 100}%`;
+          } else {
+            petXpx = centerX;
+            el.petStage.style.left = '50%';
+            resetBallReady();
+            say('再丟一次嘛汪！');
+          }
+        }
+
+        fetchLoopId = requestAnimationFrame(updateFetchLoop);
+      }
+
+      function endFetchGame() {
+        gameMode = 'idle';
+        cancelAnimationFrame(fetchLoopId);
+        el.fetchHud.classList.add('hidden');
+        el.fetchBall.classList.add('hidden');
+        el.mouthBall.classList.add('hidden');
+        el.petAnimWrap.classList.remove('anim-hop');
+        el.petStage.style.left = '50%';
+        setEyes('normal');
+        say(fetchCount > 0 ? `剛剛接了 ${fetchCount} 顆球，超好玩！` : '下次再一起玩丟接球喔～');
+      }
+
+      /* ================= 接愛心大作戰 (20 秒) ================= */
+      function startHeartsGame() {
+        if (state.energy < 10) {
+          say('有點累了，先讓我睡一下吧…');
+          return;
+        }
+        playBark(false);
+        gameMode = 'hearts';
+        mgScore = 0;
+        mgTime = 20;
+        mgPetX = 50;
+        mgDrops = [];
+        el.mgScore.textContent = '0';
+        el.mgTime.textContent = '20';
+        el.miniGameHud.classList.remove('hidden');
+        el.speechBubble.classList.add('hidden');
+        el.petStage.style.left = '50%';
+        setEyes('happy');
+
+        mgSpawnId = setInterval(() => {
+          const r = Math.random();
+          let icon = '❤️';
+          let pts = 10;
+          if (r < 0.22) { icon = '🌧️'; pts = -10; }
+          else if (r < 0.36) { icon = '⭐'; pts = 20; }
+          else if (r < 0.58) { icon = '🍇'; pts = 15; }
+
+          const node = document.createElement('div');
+          node.className = 'mg-drop';
+          node.textContent = icon;
+          const xPct = 14 + Math.random() * 72;
+          node.style.left = `${xPct}%`;
+          node.style.top = '58px';
+          el.fxLayer.appendChild(node);
+          mgDrops.push({ node, x: xPct, y: 58, speed: 2.3 + Math.random() * 1.6, pts });
+        }, 560);
+
+        mgTimerId = setInterval(() => {
+          mgTime -= 1;
+          el.mgTime.textContent = mgTime;
+          if (mgTime <= 0) endHeartsGame(true);
+        }, 1000);
+
+        const loop = () => {
+          if (gameMode !== 'hearts') return;
+          for (let i = mgDrops.length - 1; i >= 0; i--) {
+            const d = mgDrops[i];
+            d.y += d.speed;
+            d.node.style.top = `${d.y}px`;
+            if (d.y >= 205 && d.y <= 320 && Math.abs(d.x - mgPetX) < 17) {
+              mgScore = Math.max(0, mgScore + d.pts);
+              el.mgScore.textContent = mgScore;
+              if (d.pts > 0) playClick(true);
+              else playBounce();
+              spawnFloat(d.pts > 0 ? `+${d.pts}` : `${d.pts}`, d.x, d.y - 10);
+              d.node.remove();
+              mgDrops.splice(i, 1);
+              continue;
+            }
+            if (d.y > 360) {
+              d.node.remove();
+              mgDrops.splice(i, 1);
+            }
+          }
+          mgLoopId = requestAnimationFrame(loop);
+        };
+        mgLoopId = requestAnimationFrame(loop);
+      }
+
+      function moveHeartsPet(deltaPct) {
+        if (gameMode !== 'hearts') return;
+        mgPetX = Math.max(15, Math.min(85, mgPetX + deltaPct));
+        el.petStage.style.left = `${mgPetX}%`;
+      }
+
+      function endHeartsGame(completed) {
+        gameMode = 'idle';
+        clearInterval(mgSpawnId);
+        clearInterval(mgTimerId);
+        cancelAnimationFrame(mgLoopId);
+        mgDrops.forEach(d => d.node.remove());
+        mgDrops = [];
+        el.miniGameHud.classList.add('hidden');
+        el.speechBubble.classList.remove('hidden');
+        el.petStage.style.left = '50%';
+        setEyes('normal');
+
+        if (completed) {
+          const moodGain = Math.min(35, Math.floor(mgScore / 6) + 8);
+          const expGain = Math.min(50, Math.floor(mgScore / 4) + 10);
+          state.mood = clamp(state.mood + moodGain);
+          state.energy = clamp(state.energy - 10);
+          state.hunger = clamp(state.hunger - 6);
+          addExp(expGain);
+          playBark(true);
+          showHappyDoodles(1500);
+          triggerAnim('anim-happy', 950);
+          say(`接了 ${mgScore} 分！心情 +${moodGain}`);
+          updateUI();
+          saveState();
+        } else {
+          say('下次再一起玩接愛心吧～');
+        }
+      }
+
+      /* ================= 擴充版分頁大衣櫃 ================= */
+      const OUTFIT_LIST = [
+        { id: 'bearVest', icon: '🧸', label: '小熊背心', msg: '穿上焦糖小熊背心暖呼呼！' },
+        { id: 'creamDress', icon: '🤍', label: '米白洋裝', msg: '經典小白洋裝清爽又可愛～' },
+        { id: 'pajamas', icon: '🌙', label: '星空睡衣', msg: '換上星空雲朵睡衣，好想睡覺喔～' },
+        { id: 'strawberry', icon: '🍓', label: '草莓格紋', msg: '粉嫩草莓格紋裙轉圈圈♪' },
+        { id: 'sailor', icon: '⚓', label: '水手服', msg: '汪！今天是學院風小灰～' },
+        { id: 'raincoat', icon: '🐥', label: '小鴨雨衣', msg: '下雨天也不怕淋濕囉！' },
+        { id: 'denim', icon: '🫐', label: '丹寧吊帶', msg: '牛仔吊帶裙是不是很俏皮？' }
+      ];
+
+      const NECK_LIST = [
+        { id: 'none', icon: '✨', label: '無領飾', msg: '脖子輕鬆一下～' },
+        { id: 'front', icon: '🧣', label: 'FOR LOVE 垂墜', msg: '招牌長絲巾超有氣質！' },
+        { id: 'cape', icon: '🦸', label: 'FOR LOVE 披風', msg: '小灰超人披風展開！' },
+        { id: 'lace', icon: '🎀', label: '蕾絲小領巾', msg: '戴上蕾絲小領巾好溫柔♡' }
+      ];
+
+      const HAT_LIST = [
+        { id: 'none', icon: '✨', label: '無頭飾', msg: '露出小耳朵最可愛！' },
+        { id: 'sleepCap', icon: '🌙', label: '星空睡帽', msg: '戴上完整的星空睡帽囉～' },
+        { id: 'bow', icon: '🎀', label: '奶茶蝴蝶結', msg: '奶茶蝴蝶結跟毛色好搭！' },
+        { id: 'glasses', icon: '🕶️', label: '愛心墨鏡', msg: '戴上墨鏡酷酷的小灰！' },
+        { id: 'beret', icon: '🎨', label: '焦糖貝雷帽', msg: '今天是小畫家小灰♪' },
+        { id: 'flower', icon: '🌸', label: '雛菊花環', msg: '花環香香的，好春天喔！' }
+      ];
+
+      function openDressPanel() {
+        if (gameMode !== 'idle') return;
+        playClick();
+        el.panelTitle.textContent = '小灰的大衣櫃';
+        el.panelBody.innerHTML = '';
+
+        // 分頁列
+        const tabs = document.createElement('div');
+        tabs.className = 'grid grid-cols-4 gap-1 mb-2 text-[10.5px] font-bold';
+        [
+          { id: 'outfits', label: '👗 服裝' },
+          { id: 'neck', label: '🧣 領飾' },
+          { id: 'hats', label: '👒 頭飾' },
+          { id: 'photo', label: '📷 照片' }
+        ].forEach(t => {
+          const btn = document.createElement('button');
+          btn.className = `py-1 rounded-lg cursor-pointer transition ${activeWardrobeTab === t.id ? 'bg-[#8C735B] text-white' : 'bg-[#F1E8DA] text-[#5E4E42]'}`;
+          btn.textContent = t.label;
+          btn.addEventListener('click', () => {
+            activeWardrobeTab = t.id;
+            openDressPanel();
+          });
+          tabs.appendChild(btn);
+        });
+        el.panelBody.appendChild(tabs);
+
+        const content = document.createElement('div');
+        content.className = 'panel-scroll';
+
+        if (activeWardrobeTab === 'outfits') {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 gap-1.5 text-[11px] font-bold';
+          OUTFIT_LIST.forEach(item => {
+            const b = document.createElement('button');
+            const active = state.outfit === item.id;
+            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#D99A55] text-white border-[#B67A36]' : 'bg-[#FAF6EE] border-[#E0D4C2] text-[#5E4E42]'}`;
+            b.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+            b.addEventListener('click', () => {
+              playClick(true);
+              state.outfit = item.id;
+              state.customPhoto = null;
+              say(item.msg);
+              updateUI();
+              saveState();
+              openDressPanel();
+            });
+            grid.appendChild(b);
+          });
+          content.appendChild(grid);
+        } else if (activeWardrobeTab === 'neck') {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 gap-1.5 text-[11px] font-bold';
+          NECK_LIST.forEach(item => {
+            const b = document.createElement('button');
+            const active = state.neckwear === item.id;
+            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#8C735B] text-white border-[#6E5844]' : 'bg-[#FAF6EE] border-[#E0D4C2] text-[#5E4E42]'}`;
+            b.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+            b.addEventListener('click', () => {
+              playClick(true);
+              state.neckwear = item.id;
+              state.customPhoto = null;
+              say(item.msg);
+              updateUI();
+              saveState();
+              openDressPanel();
+            });
+            grid.appendChild(b);
+          });
+          content.appendChild(grid);
+        } else if (activeWardrobeTab === 'hats') {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 gap-1.5 text-[11px] font-bold';
+          HAT_LIST.forEach(item => {
+            const b = document.createElement('button');
+            const active = state.accessory === item.id;
+            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#DF939F] text-white border-[#C47482]' : 'bg-[#FAF6EE] border-[#E0D4C2] text-[#5E4E42]'}`;
+            b.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+            b.addEventListener('click', () => {
+              playClick(true);
+              state.accessory = item.id;
+              state.customPhoto = null;
+              say(item.msg);
+              updateUI();
+              saveState();
+              openDressPanel();
+            });
+            grid.appendChild(b);
+          });
+          content.appendChild(grid);
+        } else {
+          const box = document.createElement('div');
+          box.className = 'space-y-2 text-[11px] font-bold';
+          box.innerHTML = `<p class="text-[10.5px] text-[#8A7768] font-normal">上傳去背 PNG 或照片，讓小灰本尊進駐螢幕！</p>`;
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-2 gap-2';
+          const upBtn = document.createElement('button');
+          upBtn.className = 'action-btn py-2 text-center';
+          upBtn.textContent = '📷 上傳真實照片';
+          upBtn.addEventListener('click', () => el.photoInput.click());
+          const svgBtn = document.createElement('button');
+          svgBtn.className = `action-btn py-2 text-center ${!state.customPhoto ? 'opacity-50' : ''}`;
+          svgBtn.textContent = '🎨 切回插畫';
+          svgBtn.addEventListener('click', () => {
+            playClick();
+            state.customPhoto = null;
+            saveState();
+            updateUI();
+            say('切回絨毛繪本版小灰囉！');
+            openDressPanel();
+          });
+          row.appendChild(upBtn);
+          row.appendChild(svgBtn);
+          box.appendChild(row);
+
+          const resetRow = document.createElement('div');
+          resetRow.className = 'text-right pt-2 border-t border-[#EAE0D0]';
+          const rBtn = document.createElement('button');
+          rBtn.className = 'text-[10px] text-[#A28E7C] underline cursor-pointer';
+          rBtn.textContent = '重置存檔';
+          rBtn.addEventListener('click', openResetPanel);
+          resetRow.appendChild(rBtn);
+          box.appendChild(resetRow);
+
+          content.appendChild(box);
+        }
+
+        el.panelBody.appendChild(content);
+        el.overlayPanel.classList.remove('hidden');
+      }
+
+      /* 照片上傳壓縮並存入 localStorage */
+      function handlePhotoUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 480;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            state.customPhoto = canvas.toDataURL('image/png');
+            saveState();
+            updateUI();
+            playBark(true);
+            triggerAnim('anim-happy', 900);
+            spawnFloat('✨', 48, 110);
+            say('汪！小灰本尊登場！');
+            if (!el.overlayPanel.classList.contains('hidden')) openDressPanel();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      }
+
+      /* 重置確認面板 */
+      function openResetPanel() {
+        el.panelTitle.textContent = '重置存檔確認';
+        el.panelBody.innerHTML = `
+          <p class="text-xs text-[#5E4E42] mb-3">確定要將小灰的狀態與好感度重置回 Lv.1 嗎？</p>
+          <div class="flex gap-2 justify-end">
+            <button id="cancelResetBtn" class="action-btn px-3 py-1.5 text-xs font-bold">取消</button>
+            <button id="confirmResetBtn" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-[#D4838B] text-white cursor-pointer">確定重置</button>
+          </div>
+        `;
+        el.overlayPanel.classList.remove('hidden');
+        document.getElementById('cancelResetBtn').addEventListener('click', () => el.overlayPanel.classList.add('hidden'));
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          state = { ...defaultState, lastSaved: Date.now() };
+          saveState();
+          updateUI();
+          el.overlayPanel.classList.add('hidden');
+          say('重新開始陪伴軟綿綿的小灰囉！');
+        });
+      }
+
+      /* ================= 事件綁定 ================= */
+      el.petStage.addEventListener('click', petLittleGrey);
+      el.photoInput.addEventListener('change', handlePhotoUpload);
+      el.panelCloseBtn.addEventListener('click', () => el.overlayPanel.classList.add('hidden'));
+      el.mgQuitBtn.addEventListener('click', () => endHeartsGame(false));
+      el.fetchQuitBtn.addEventListener('click', endFetchGame);
+      el.fetchThrowBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        throwBallToward();
+      });
+
+      // 丟接球：點擊螢幕直接朝該處丟球 / 拖曳甩球
+      el.gameScreen.addEventListener('pointerdown', (e) => {
+        if (gameMode !== 'fetch' || ball.phase !== 'ready') return;
+        if (e.target.closest('button')) return;
+        const rect = el.gameScreen.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        if (e.target === el.fetchBall) {
+          ball.dragging = true;
+          ball.dragStartX = px;
+          ball.dragStartY = py;
+        } else {
+          throwBallToward(px, py);
+        }
+      });
+
+      el.gameScreen.addEventListener('pointerup', (e) => {
+        if (gameMode !== 'fetch' || !ball.dragging) return;
+        ball.dragging = false;
+        const rect = el.gameScreen.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        if (Math.hypot(px - ball.dragStartX, py - ball.dragStartY) > 12) {
+          throwBallToward(px, py);
+        } else {
+          throwBallToward();
+        }
+      });
+
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        if (state.soundOn) playBark(false);
+        updateUI();
+        saveState();
+      });
+
+      el.topPhotoBtn.addEventListener('click', () => {
+        if (state.customPhoto) {
+          state.customPhoto = null;
+          saveState();
+          updateUI();
+          say('切回絨毛繪本版小灰囉！');
+        } else {
+          el.photoInput.click();
+        }
+      });
+
+      document.querySelectorAll('[data-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.act;
+          if (act === 'feed') openFeedPanel();
+          if (act === 'bath') doBath();
+          if (act === 'play') openPlayPanel();
+          if (act === 'sleep') toggleSleep();
+          if (act === 'dress') openDressPanel();
+        });
+      });
+
+      document.getElementById('btnLeft').addEventListener('click', () => {
+        if (gameMode === 'hearts') moveHeartsPet(-14);
+        else if (gameMode === 'idle') openFeedPanel();
+      });
+      document.getElementById('btnCenter').addEventListener('click', () => {
+        if (gameMode === 'fetch') throwBallToward();
+        else if (gameMode === 'idle') petLittleGrey();
+      });
+      document.getElementById('btnRight').addEventListener('click', () => {
+        if (gameMode === 'hearts') moveHeartsPet(14);
+        else if (gameMode === 'idle') openDressPanel();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (gameMode === 'hearts') {
+          if (e.key === 'ArrowLeft') moveHeartsPet(-10);
+          if (e.key === 'ArrowRight') moveHeartsPet(10);
+        } else if (gameMode === 'fetch' && e.code === 'Space') {
+          e.preventDefault();
+          throwBallToward();
+        }
+      });
+
+      el.gameScreen.addEventListener('pointermove', (e) => {
+        if (gameMode !== 'hearts' || (e.buttons === 0 && e.pointerType === 'mouse')) return;
+        const rect = el.gameScreen.getBoundingClientRect();
+        const pct = ((e.clientX - rect.left) / rect.width) * 100;
+        mgPetX = Math.max(15, Math.min(85, pct));
+        el.petStage.style.left = `${mgPetX}%`;
+      });
+
+      // 自然眨眼
+      setInterval(() => {
+        if (!state.isSleeping && gameMode === 'idle' && !eyeTimeout) {
+          setEyes('sleep');
+          setTimeout(() => {
+            if (!state.isSleeping && gameMode === 'idle' && !eyeTimeout) setEyes('normal');
+          }, 150);
+        }
+      }, 4200);
+
+      // 隨機對話與睡覺 Zzz
+      const idleQuotes = [
+        '今天也要軟綿綿開開心心喔！',
+        '好想吃葡萄QQ糖喔…',
+        '要不要跟我玩丟接球？汪！',
+        '毛茸茸的抱起來最舒服了～',
+        '小灰最喜歡你了～'
+      ];
+      setInterval(() => {
+        if (gameMode !== 'idle') return;
+        if (state.isSleeping) {
+          spawnZzz();
+        } else if (Math.random() < 0.45) {
+          const msg = state.hunger < 25
+            ? '肚子咕嚕咕嚕叫了…'
+            : state.clean < 25
+              ? '好像有點想洗泡泡澡了…'
+              : idleQuotes[Math.floor(Math.random() * idleQuotes.length)];
+          say(msg);
+        }
+      }, 8500);
+
+      // 溫和數值變化
+      setInterval(() => {
+        if (state.isSleeping) {
+          state.energy = clamp(state.energy + 3);
+        } else {
+          state.hunger = clamp(state.hunger - 1);
+          state.clean = clamp(state.clean - 1);
+          state.energy = clamp(state.energy - 1);
+          if (state.hunger < 20 || state.clean < 20) {
+            state.mood = clamp(state.mood - 1);
+          }
+        }
+        updateUI();
+        saveState();
+      }, 24000);
+
+      updateUI();
+      saveState();
+    })();
+  </script>
+</body>
+</html>
