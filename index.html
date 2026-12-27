@@ -802,6 +802,28 @@
                   <stop offset="0%" stop-color="#E7D8F5" />
                   <stop offset="100%" stop-color="#CBB3E6" />
                 </linearGradient>
+
+                <!-- 新增服裝漸層：奶茶、檸檬、櫻花、薄荷、莓果紅 -->
+                <linearGradient id="milkTeaCardi" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#DFC4A6" />
+                  <stop offset="100%" stop-color="#CAA986" />
+                </linearGradient>
+                <linearGradient id="lemonDressGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FCF3C2" />
+                  <stop offset="100%" stop-color="#F5DF8C" />
+                </linearGradient>
+                <linearGradient id="sakuraKimonoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FCE4EC" />
+                  <stop offset="100%" stop-color="#F6C3D4" />
+                </linearGradient>
+                <linearGradient id="mintLolitaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#D5F2E6" />
+                  <stop offset="100%" stop-color="#B0E0CC" />
+                </linearGradient>
+                <linearGradient id="redRidingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#DC6774" />
+                  <stop offset="100%" stop-color="#BF4B58" />
+                </linearGradient>
               </defs>
 
               <!-- 0. 快樂時浮現的暗粉紅手繪小星芒 (✳ 〃) -->
@@ -841,7 +863,7 @@
                   <path d="M192 198 Q187 193 184 200 Q180 196 177 202 M196 210 Q191 206 187 212" fill="none" stroke="#807870" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
                 </g>
 
-                <!-- 12 套服裝圖層 -->
+                <!-- 20 套服裝圖層（全面去除任何虛線） -->
                 <g id="layer-outfits" filter="url(#crayonSoft)">
                   <!-- 1 & 2 基底：米白百褶洋裝 -->
                   <g id="outfit-creamDress">
@@ -852,12 +874,12 @@
                     <path d="M102 238 C102 235, 98 234, 97.5 237.5 C97 241, 102 244.5, 102 244.5 C102 244.5, 107 241, 106.5 237.5 C106 234, 102 235, 102 238 Z" fill="#F09AA4" stroke="#DB818C" stroke-width="0.9" />
                   </g>
 
-                  <!-- 1 疊加：🧸 焦糖小熊針織背心 -->
+                  <!-- 1 疊加：🧸 焦糖小熊針織背心（改為極淡細實線針織紋） -->
                   <g id="outfit-bearVest">
                     <path d="M98 163 L116 163 L130 189 L144 163 L162 163 L167 218 Q148 222 130 218 Q112 222 93 218 Z" fill="url(#vestCaramel)" stroke="#B67A36" stroke-width="1.5" stroke-linejoin="round" />
                     <path d="M116 163 L130 189 L144 163" fill="none" stroke="#B67A36" stroke-width="2.6" stroke-linecap="round" />
                     <line x1="130" y1="189" x2="130" y2="218" stroke="#B67A36" stroke-width="1.6" />
-                    <path d="M103 169 L101 213 M110 169 L109 214 M150 169 L151 214 M157 169 L159 213" stroke="#B67A36" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.65" />
+                    <path d="M103 169 L101 213 M110 169 L109 214 M150 169 L151 214 M157 169 L159 213" stroke="#B67A36" stroke-width="1.1" stroke-linecap="round" opacity="0.35" />
                     <circle cx="130" cy="196" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
                     <circle cx="130" cy="210" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
                     <g transform="translate(107, 201)">
@@ -957,12 +979,12 @@
                     <circle cx="149.5" cy="193" r="2.8" fill="#D9A85B" />
                   </g>
 
-                  <!-- 9：🍵 抹茶毛衣 -->
+                  <!-- 9：🍵 抹茶毛衣（改為極淡細實線針織紋） -->
                   <g id="outfit-matcha" class="hidden">
                     <path d="M96 212 L164 212 L182 254 Q130 261 78 254 Z" fill="url(#plaidMatcha)" stroke="#95A584" stroke-width="1.4" stroke-linejoin="round" />
                     <path d="M94 164 L166 164 L170 218 Q130 223 90 218 Z" fill="#A6BC92" stroke="#7E966A" stroke-width="1.5" stroke-linejoin="round" />
                     <path d="M110 164 Q130 176 150 164" fill="none" stroke="#FAF6EE" stroke-width="3.2" stroke-linecap="round" />
-                    <path d="M106 175 L105 212 M122 175 L122 214 M138 175 L138 214 M154 175 L155 212" stroke="#89A175" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+                    <path d="M106 175 L105 212 M122 175 L122 214 M138 175 L138 214 M154 175 L155 212" stroke="#7E966A" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
                   </g>
 
                   <!-- 10：💜 薰衣草澎裙 -->
@@ -992,12 +1014,147 @@
                       <circle cx="7" cy="5" r="5" fill="#D94B5B" stroke="#A62D3B" stroke-width="0.9" />
                     </g>
                   </g>
+
+                  <!-- 13：🖤 經典女僕裝 -->
+                  <g id="outfit-maid" class="hidden">
+                    <path d="M99 164 L161 164 L165 202 L95 202 Z" fill="#473E3B" stroke="#312A28" stroke-width="1.4" />
+                    <path d="M95 202 Q74 234 72 254 Q130 262 188 254 Q186 234 165 202 Z" fill="#473E3B" stroke="#312A28" stroke-width="1.4" stroke-linejoin="round" />
+                    <!-- 白色領子 -->
+                    <path d="M107 164 Q118 179 130 172 Q142 179 153 164 Z" fill="#FFFDF9" stroke="#DDD4C7" stroke-width="1.2" />
+                    <!-- 白色荷葉邊圍裙 -->
+                    <path d="M112 174 L148 174 L152 204 L108 204 Z" fill="#FFFDF9" stroke="#DDD4C7" stroke-width="1.2" />
+                    <path d="M106 204 Q94 232 94 248 Q112 256 130 253 Q148 256 166 248 Q166 232 154 204 Z" fill="#FFFDF9" stroke="#DDD4C7" stroke-width="1.2" stroke-linejoin="round" />
+                    <path d="M96 246 Q107 254 118 248 Q130 255 142 248 Q153 254 164 246" fill="none" stroke="#EFE6D8" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- 粉色腰間蝴蝶結 -->
+                    <g transform="translate(130, 203)">
+                      <path d="M0 0 L-13 -7 L-11 7 Z M0 0 L13 -7 L11 7 Z" fill="#F49AB8" stroke="#D47093" stroke-width="1.1" />
+                      <circle cx="0" cy="0" r="3.4" fill="#FCD6E3" stroke="#D47093" stroke-width="1" />
+                    </g>
+                  </g>
+
+                  <!-- 14：🐰 軟萌兔耳帽T -->
+                  <g id="outfit-hoodie" class="hidden">
+                    <!-- 柔和百褶短裙 -->
+                    <path d="M97 222 L163 222 L180 254 Q130 261 80 254 Z" fill="#E8D8C8" stroke="#CBB6A0" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M110 223 L100 254 M130 223 L130 256 M150 223 L160 254" stroke="#CBB6A0" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+                    <!-- 暖杏色寬鬆連帽上衣 -->
+                    <path d="M94 164 L166 164 L172 228 Q130 234 88 228 Z" fill="#F5DFC6" stroke="#D5B594" stroke-width="1.5" stroke-linejoin="round" />
+                    <!-- 連帽領口與抽繩 -->
+                    <path d="M108 164 Q130 179 152 164" fill="none" stroke="#E7C9A8" stroke-width="3.4" stroke-linecap="round" />
+                    <path d="M122 173 L121 190 M138 173 L139 190" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="121" cy="191" r="2" fill="#FFFDF9" />
+                    <circle cx="139" cy="191" r="2" fill="#FFFDF9" />
+                    <!-- 袋鼠口袋與小蘿蔔刺繡 -->
+                    <path d="M108 202 L152 202 L156 223 Q130 227 104 223 Z" fill="#EDD1B2" stroke="#D5B594" stroke-width="1.2" stroke-linejoin="round" />
+                    <g transform="translate(130, 213)">
+                      <path d="M-3 -3 L3 -3 L0 6 Z" fill="#EB8B57" />
+                      <path d="M-2 -4 L0 -7 L2 -4" fill="none" stroke="#78A86C" stroke-width="1.4" stroke-linecap="round" />
+                    </g>
+                  </g>
+
+                  <!-- 15：🧋 奶茶開襟裙 -->
+                  <g id="outfit-milkTea" class="hidden">
+                    <!-- 可可百褶裙 -->
+                    <path d="M97 206 L163 206 L183 254 Q130 261 77 254 Z" fill="#9E7E66" stroke="#7E614C" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M110 208 L99 254 M124 208 L120 256 M136 208 L140 256 M150 208 L161 254" stroke="#7E614C" stroke-width="1.6" stroke-linecap="round" opacity="0.6" />
+                    <!-- 內搭米白上衣 -->
+                    <path d="M100 164 L160 164 L163 210 L97 210 Z" fill="#FAF5EB" stroke="#DFD5C3" stroke-width="1.3" />
+                    <!-- 奶茶色針織開襟外套 -->
+                    <path d="M95 164 L118 164 L126 196 L126 214 L92 214 Z" fill="url(#milkTeaCardi)" stroke="#AE8B68" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M165 164 L142 164 L134 196 L134 214 L168 214 Z" fill="url(#milkTeaCardi)" stroke="#AE8B68" stroke-width="1.4" stroke-linejoin="round" />
+                    <!-- 小珍珠扣 -->
+                    <circle cx="130" cy="197" r="3" fill="#FFFDF9" stroke="#C9BCA8" stroke-width="0.9" />
+                    <circle cx="130" cy="208" r="3" fill="#FFFDF9" stroke="#C9BCA8" stroke-width="0.9" />
+                  </g>
+
+                  <!-- 16：🍋 檸檬碎花洋裝 -->
+                  <g id="outfit-lemon" class="hidden">
+                    <path d="M100 164 L160 164 L164 201 L96 201 Z" fill="url(#lemonDressGrad)" stroke="#DEC26A" stroke-width="1.4" />
+                    <path d="M96 201 Q76 234 73 253 Q130 262 187 253 Q184 234 164 201 Z" fill="url(#lemonDressGrad)" stroke="#DEC26A" stroke-width="1.4" stroke-linejoin="round" />
+                    <!-- 米白腰帶與波浪裙襬 -->
+                    <rect x="96" y="196" width="68" height="7" rx="3" fill="#FFFDF7" stroke="#E4D6B8" stroke-width="1.1" />
+                    <path d="M75 250 Q88 258 102 252 Q116 260 130 254 Q144 260 158 252 Q172 258 185 250" fill="none" stroke="#FFFDF7" stroke-width="3.4" stroke-linecap="round" />
+                    <!-- 小檸檬與小白花點綴 -->
+                    <g transform="translate(106, 224) rotate(-18)">
+                      <ellipse cx="0" cy="0" rx="5.5" ry="3.8" fill="#F2CA44" stroke="#D1A624" stroke-width="0.9" />
+                      <path d="M4 -2 L7 -4" stroke="#78A86C" stroke-width="1.4" stroke-linecap="round" />
+                    </g>
+                    <g transform="translate(152, 232) rotate(14)">
+                      <ellipse cx="0" cy="0" rx="5.5" ry="3.8" fill="#F2CA44" stroke="#D1A624" stroke-width="0.9" />
+                      <path d="M4 -2 L7 -4" stroke="#78A86C" stroke-width="1.4" stroke-linecap="round" />
+                    </g>
+                    <circle cx="132" cy="222" r="4" fill="#FFFDF9" /><circle cx="132" cy="222" r="1.6" fill="#F2CA44" />
+                    <circle cx="118" cy="240" r="3.6" fill="#FFFDF9" /><circle cx="118" cy="240" r="1.4" fill="#F2CA44" />
+                  </g>
+
+                  <!-- 17：🌸 櫻花浴衣 -->
+                  <g id="outfit-kimono" class="hidden">
+                    <path d="M97 164 L163 164 L177 254 Q130 261 83 254 Z" fill="url(#sakuraKimonoGrad)" stroke="#DF9FB6" stroke-width="1.4" stroke-linejoin="round" />
+                    <!-- 交叉領 -->
+                    <path d="M110 164 L138 198 M150 164 L126 192" stroke="#FFFDF9" stroke-width="4.5" stroke-linecap="round" />
+                    <path d="M110 164 L138 198 M150 164 L126 192" stroke="#E7A8BE" stroke-width="1.1" stroke-linecap="round" />
+                    <!-- 珊瑚粉寬腰帶與蝴蝶結 -->
+                    <rect x="93" y="198" width="74" height="17" rx="3" fill="#EC8B9B" stroke="#C96879" stroke-width="1.3" />
+                    <line x1="94" y1="206.5" x2="166" y2="206.5" stroke="#FCE8B2" stroke-width="2.2" />
+                    <g transform="translate(130, 206.5)">
+                      <path d="M0 0 L-11 -6 L-9 6 Z M0 0 L11 -6 L9 6 Z" fill="#F6B0BC" stroke="#C96879" stroke-width="1" />
+                      <circle cx="0" cy="0" r="3" fill="#FCE8B2" />
+                    </g>
+                    <!-- 裙襬櫻花瓣 -->
+                    <circle cx="105" cy="236" r="4.2" fill="#FFFDF9" opacity="0.88" />
+                    <circle cx="148" cy="230" r="4.6" fill="#FFFDF9" opacity="0.88" />
+                    <circle cx="128" cy="244" r="3.6" fill="#FFFDF9" opacity="0.88" />
+                  </g>
+
+                  <!-- 18：🐝 小蜜蜂洋裝 -->
+                  <g id="outfit-honeyBee" class="hidden">
+                    <!-- 肩後淡淡半透明小白翅膀 -->
+                    <ellipse cx="90" cy="176" rx="16" ry="10" transform="rotate(-24 90 176)" fill="#FFFFFF" opacity="0.72" stroke="#D5E4EC" stroke-width="1.2" />
+                    <ellipse cx="170" cy="176" rx="16" ry="10" transform="rotate(24 170 176)" fill="#FFFFFF" opacity="0.72" stroke="#D5E4EC" stroke-width="1.2" />
+                    <!-- 蜂蜜黃與暖棕色橫條紋洋裝 -->
+                    <path d="M100 164 L160 164 L164 202 L96 202 Z" fill="#F8D86A" stroke="#D4AD37" stroke-width="1.4" />
+                    <path d="M96 202 Q76 234 74 253 Q130 262 186 253 Q184 234 164 202 Z" fill="#F8D86A" stroke="#D4AD37" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M99 178 L161 178" stroke="#6E4E37" stroke-width="7.5" />
+                    <path d="M96 196 L164 196" stroke="#6E4E37" stroke-width="7.5" />
+                    <path d="M88 218 L172 218" stroke="#6E4E37" stroke-width="8" />
+                    <path d="M80 238 L180 238" stroke="#6E4E37" stroke-width="8" />
+                    <path d="M112 164 Q130 175 148 164" fill="none" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round" />
+                  </g>
+
+                  <!-- 19：🧁 薄荷奶油洋裝 -->
+                  <g id="outfit-mintLolita" class="hidden">
+                    <path d="M100 164 L160 164 L164 201 L96 201 Z" fill="url(#mintLolitaGrad)" stroke="#88BFA9" stroke-width="1.4" />
+                    <path d="M96 201 Q73 234 70 253 Q130 263 190 253 Q187 234 164 201 Z" fill="url(#mintLolitaGrad)" stroke="#88BFA9" stroke-width="1.4" stroke-linejoin="round" />
+                    <!-- 奶油白荷葉領 -->
+                    <path d="M104 164 Q112 180 121 175 Q130 184 139 175 Q148 180 156 164 Z" fill="#FFFDF8" stroke="#E2D8C8" stroke-width="1.2" />
+                    <!-- 雙層波浪蕾絲裙襬 -->
+                    <path d="M84 232 Q99 240 115 234 Q130 242 145 234 Q161 240 176 232" fill="none" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round" />
+                    <path d="M73 250 Q88 259 103 252 Q117 260 130 254 Q143 260 157 252 Q172 259 187 250" fill="none" stroke="#FFFDF8" stroke-width="3.8" stroke-linecap="round" />
+                    <!-- 胸前小蝴蝶結 -->
+                    <g transform="translate(130, 186)">
+                      <path d="M0 0 L-12 -6.5 L-10 6.5 Z M0 0 L12 -6.5 L10 6.5 Z" fill="#FFFDF8" stroke="#88BFA9" stroke-width="1.1" />
+                      <circle cx="0" cy="0" r="3" fill="#B0E0CC" stroke="#88BFA9" stroke-width="1" />
+                    </g>
+                  </g>
+
+                  <!-- 20：🍎 小紅帽斗篷裙 -->
+                  <g id="outfit-redRiding" class="hidden">
+                    <!-- 內搭米白鄉村小洋裝 -->
+                    <path d="M100 164 L160 164 L163 202 L97 202 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" />
+                    <path d="M97 202 Q77 234 74 253 Q130 262 186 253 Q183 234 163 202 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M97 202 L163 202" stroke="#C85562" stroke-width="3.5" />
+                    <!-- 莓果紅短斗篷 -->
+                    <path d="M98 163 L162 163 L178 216 Q130 226 82 216 Z" fill="url(#redRidingGrad)" stroke="#9B3844" stroke-width="1.5" stroke-linejoin="round" />
+                    <!-- 白色毛絨滾邊 -->
+                    <path d="M83 215 Q130 225 177 215" fill="none" stroke="#FFFDF9" stroke-width="5.2" stroke-linecap="round" />
+                    <!-- 領口小金扣 -->
+                    <circle cx="130" cy="174" r="4.2" fill="#F5D061" stroke="#B88E26" stroke-width="1.2" />
+                  </g>
                 </g>
 
-                <!-- 吃太飽圓滾滾小肚子弧線（僅變胖時顯示，跟隨身體縮放） -->
+                <!-- 吃太飽柔和微光暈（已徹底移除虛線，僅靠身體縮放與柔和光暈呈現圓滾滾體態） -->
                 <g id="layer-chubby-belly" class="hidden">
                   <ellipse cx="130" cy="218" rx="34" ry="20" fill="#FFFFFF" opacity="0.22" filter="url(#blushBlur)" />
-                  <path d="M104 218 Q130 236 156 218" fill="none" stroke="#8C7B6E" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" opacity="0.58" />
                 </g>
 
                 <!-- 身體髒污泥漬（clean <= 35 顯示） -->
@@ -1866,8 +2023,12 @@
           el.topPhotoBtn.textContent = '📷';
         }
 
-        // 12 套服裝顯示控制
-        const outfitIds = ['creamDress', 'bearVest', 'pinkBowDress', 'pajamas', 'strawberry', 'sailor', 'raincoat', 'denim', 'matcha', 'lavender', 'preppy', 'cherry'];
+        // 20 套服裝顯示控制
+        const outfitIds = [
+          'creamDress', 'bearVest', 'pinkBowDress', 'pajamas', 'strawberry', 'sailor',
+          'raincoat', 'denim', 'matcha', 'lavender', 'preppy', 'cherry',
+          'maid', 'hoodie', 'milkTea', 'lemon', 'kimono', 'honeyBee', 'mintLolita', 'redRiding'
+        ];
         outfitIds.forEach(id => {
           const node = document.getElementById(`outfit-${id}`);
           if (!node) return;
@@ -2001,10 +2162,10 @@
         saveState();
       }
 
-      /* ================= 10 種金幣食物選單 ================= */
+      /* ================= 20 種金幣食物與飲品選單 ================= */
       const FOOD_LIST = [
         { icon: '🍇', name: '葡萄QQ糖', cost: 15, sub: '飽食+25 心情+15', hunger: 25, mood: 15, energy: 0, clean: 0, msg: '汪！QQ 甜甜好好吃！' },
-        { icon: '🧋', name: '多多綠茶', cost: 12, sub: '飽食+18 體力+12', hunger: 18, mood: 6, energy: 12, clean: 0, msg: '咕嚕咕嚕，好清爽～' },
+        { icon: '🧃', name: '多多綠茶', cost: 12, sub: '飽食+18 體力+12', hunger: 18, mood: 6, energy: 12, clean: 0, msg: '吸一口多多綠茶，好清爽～' },
         { icon: '🍪', name: '奶油小餅乾', cost: 15, sub: '飽食+28 心情+8', hunger: 28, mood: 8, energy: 0, clean: 0, msg: '卡滋卡滋，好滿足！' },
         { icon: '🦴', name: '牛奶小骨頭', cost: 18, sub: '飽食+30 心情+18', hunger: 30, mood: 18, energy: 4, clean: 0, msg: '汪汪！最愛牛奶骨頭了♡' },
         { icon: '🍓', name: '草莓大福', cost: 20, sub: '飽食+24 心情+22', hunger: 24, mood: 22, energy: 4, clean: 0, msg: '軟糯草莓大福超幸福♡' },
@@ -2012,7 +2173,17 @@
         { icon: '🍮', name: '焦糖布丁', cost: 18, sub: '飽食+20 心情+24', hunger: 20, mood: 24, energy: 4, clean: 0, msg: '滑嫩焦糖布丁入口即化♪' },
         { icon: '🧀', name: '鮮奶起司條', cost: 16, sub: '飽食+26 體力+10', hunger: 26, mood: 10, energy: 10, clean: 0, msg: '奶香濃郁，體力滿滿！' },
         { icon: '🧁', name: '藍莓杯子蛋糕', cost: 24, sub: '飽食+28 心情+26', hunger: 28, mood: 26, energy: 6, clean: 0, msg: '酸甜藍莓蛋糕太美味了汪！' },
-        { icon: '🥗', name: '鮮蔬雞肉沙拉', cost: 15, sub: '輕食解膩：>=100降至90', hunger: 14, mood: 8, energy: 6, clean: 5, isSalad: true, msg: '清爽又健康，身體好輕盈♪' }
+        { icon: '🥗', name: '鮮蔬雞肉沙拉', cost: 15, sub: '輕食解膩：>=100降至90', hunger: 14, mood: 8, energy: 6, clean: 5, isSalad: true, msg: '清爽又健康，身體好輕盈♪' },
+        { icon: '🧋', name: '珍珠奶茶', cost: 20, sub: '飽食+24 心情+24 體力+8', hunger: 24, mood: 24, energy: 8, clean: 0, msg: 'Q彈珍珠配奶茶太幸福了♡' },
+        { icon: '🍰', name: '草莓鮮奶油蛋糕', cost: 26, sub: '飽食+30 心情+28', hunger: 30, mood: 28, energy: 0, clean: 0, msg: '綿密鮮奶油配大顆草莓超夢幻♪' },
+        { icon: '🍩', name: '糖霜甜甜圈', cost: 18, sub: '飽食+22 心情+20', hunger: 22, mood: 20, energy: 0, clean: 0, msg: '甜甜脆脆的糖霜甜甜圈汪！' },
+        { icon: '🍦', name: '香草霜淇淋', cost: 16, sub: '飽食+16 心情+22 體力+6', hunger: 16, mood: 22, energy: 6, clean: 0, msg: '冰冰涼涼的香草霜淇淋好消暑～' },
+        { icon: '🥐', name: '奶油可頌', cost: 18, sub: '飽食+28 體力+8', hunger: 28, mood: 6, energy: 8, clean: 0, msg: '酥酥脆脆的奶油可頌好香喔！' },
+        { icon: '🍙', name: '鮭魚烤飯糰', cost: 20, sub: '飽食+34 體力+10', hunger: 34, mood: 6, energy: 10, clean: 0, msg: '微焦香脆的鮭魚烤飯糰超飽足！' },
+        { icon: '🍣', name: '玉子燒壽司', cost: 22, sub: '飽食+30 心情+14 體力+8', hunger: 30, mood: 14, energy: 8, clean: 0, msg: '甜甜嫩嫩的玉子燒壽司好好吃♪' },
+        { icon: '🍑', name: '蜜桃果凍', cost: 16, sub: '飽食+18 心情+20 清潔+2', hunger: 18, mood: 20, energy: 0, clean: 2, msg: '水嫩香甜的蜜桃果凍咕溜咕溜♡' },
+        { icon: '🍎', name: '蜜糖蘋果派', cost: 22, sub: '飽食+28 心情+20 體力+6', hunger: 28, mood: 20, energy: 6, clean: 0, msg: '暖呼呼的蜜糖蘋果派太療癒了！' },
+        { icon: '🍵', name: '溫熱抹茶拿鐵', cost: 18, sub: '飽食+16 心情+18 體力+16', hunger: 16, mood: 18, energy: 16, clean: 0, msg: '溫潤抹茶拿鐵喝完精神滿滿♪' }
       ];
 
       function openFeedPanel() {
@@ -2030,16 +2201,16 @@
 
         FOOD_LIST.forEach(t => {
           const btn = document.createElement('button');
-          btn.className = 'action-btn py-1.5 px-2 flex items-center gap-1.5 text-left';
+          btn.className = 'action-btn py-1.5 px-2 flex flex-col gap-0.5 text-left';
           btn.innerHTML = `
-            <span class="text-xl shrink-0">${t.icon}</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="truncate">${t.name}</span>
-                <span class="text-[10px] text-[#A16E22] shrink-0">🪙${t.cost}</span>
+            <div class="flex items-start justify-between gap-1 w-full">
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="text-base leading-none shrink-0">${t.icon}</span>
+                <span class="text-[11px] leading-tight text-[#5E4E42] break-words">${t.name}</span>
               </div>
-              <div class="text-[9px] text-[#8A7768] font-normal truncate">${t.sub}</div>
+              <span class="text-[10px] text-[#A16E22] bg-[#FFF7DF] px-1.5 py-0.5 rounded-full border border-[#E5C98B] shrink-0">🪙${t.cost}</span>
             </div>
+            <div class="text-[9.5px] text-[#8A7768] font-normal leading-snug">${t.sub}</div>
           `;
           btn.addEventListener('click', () => {
             if (!spendCoins(t.cost)) return;
@@ -2568,7 +2739,7 @@
         }
       }
 
-      /* ================= 擴充版分頁大衣櫃 ================= */
+      /* ================= 擴充版分頁大衣櫃（20 套服裝） ================= */
       const OUTFIT_LIST = [
         { id: 'bearVest', icon: '🧸', label: '小熊背心', msg: '穿上焦糖小熊背心暖呼呼！' },
         { id: 'creamDress', icon: '🤍', label: '米白洋裝', msg: '經典小白洋裝清爽又可愛～' },
@@ -2581,7 +2752,15 @@
         { id: 'matcha', icon: '🍵', label: '抹茶毛衣', msg: '文青抹茶毛衣配格子裙♪' },
         { id: 'lavender', icon: '💜', label: '薰衣草澎裙', msg: '夢幻薰衣草澎裙轉圈圈✨' },
         { id: 'preppy', icon: '📚', label: '格子學院', msg: '穿上英倫格子學院風好有氣質！' },
-        { id: 'cherry', icon: '🍒', label: '櫻桃背心', msg: '可愛的小櫻桃針織背心♪' }
+        { id: 'cherry', icon: '🍒', label: '櫻桃背心', msg: '可愛的小櫻桃針織背心♪' },
+        { id: 'maid', icon: '🖤', label: '經典女僕裝', msg: '歡迎回家～今天是女僕小灰♡' },
+        { id: 'hoodie', icon: '🐰', label: '軟萌兔耳帽T', msg: '寬鬆暖杏帽T配小蘿蔔口袋超軟萌！' },
+        { id: 'milkTea', icon: '🧋', label: '奶茶開襟裙', msg: '溫柔奶茶開襟外套好有氣質♪' },
+        { id: 'lemon', icon: '🍋', label: '檸檬碎花洋裝', msg: '清爽奶油黃檸檬洋裝好夏天☀️' },
+        { id: 'kimono', icon: '🌸', label: '櫻花浴衣', msg: '穿上櫻花浴衣一起去看煙火吧✨' },
+        { id: 'honeyBee', icon: '🐝', label: '小蜜蜂洋裝', msg: '嗡嗡嗡～我是可愛的小蜜蜂汪！' },
+        { id: 'mintLolita', icon: '🧁', label: '薄荷奶油洋裝', msg: '粉嫩薄荷奶油雙層蕾絲裙超夢幻♡' },
+        { id: 'redRiding', icon: '🍎', label: '小紅帽斗篷裙', msg: '披上小紅帽斗篷去森林探險囉！' }
       ];
 
       const NECK_LIST = [
@@ -2616,7 +2795,7 @@
         const tabs = document.createElement('div');
         tabs.className = 'grid grid-cols-4 gap-1 mb-2 text-[10.5px] font-bold';
         [
-          { id: 'outfits', label: '👗 服裝' },
+          { id: 'outfits', label: '👗 服裝(20)' },
           { id: 'neck', label: '🧣 領飾' },
           { id: 'hats', label: '👒 頭飾' },
           { id: 'photo', label: '📷 照片' }
