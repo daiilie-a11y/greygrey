@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -18,6 +19,7 @@
       --ink-soft: #8A7768;
       --day-bg: #E2F0EF;
       --night-bg: #2B3347;
+      --panel-solid: #FDF9F3;
     }
 
     * {
@@ -36,7 +38,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px 10px 24px;
+      padding: 10px 10px 24px;
       overflow-x: hidden;
     }
 
@@ -59,10 +61,10 @@
     /* 掌上型電子雞外殼 */
     .pet-shell {
       width: 100%;
-      max-width: 416px;
+      max-width: 424px;
       background: linear-gradient(155deg, var(--shell-top) 0%, var(--shell-mid) 56%, var(--shell-bot) 100%);
       border-radius: 46px;
-      padding: 16px 16px 20px;
+      padding: 15px 15px 18px;
       border: 3px solid #FBF9F5;
       box-shadow:
         0 24px 44px rgba(94, 78, 66, 0.18),
@@ -96,20 +98,19 @@
     /* 繪本畫紙螢幕 */
     .game-screen {
       position: relative;
-      height: 382px;
+      height: 396px;
       border-radius: 20px;
       overflow: hidden;
       background-color: var(--day-bg);
       background-image:
         radial-gradient(rgba(120, 112, 104, 0.05) 1px, transparent 1px),
-        radial-gradient(rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px);
+        radial-gradient(rgba(255, 255, 255, 0.52) 1.5px, transparent 1.5px);
       background-size: 16px 16px, 28px 28px;
       background-position: 0 0, 8px 10px;
       transition: background-color 0.55s ease;
       touch-action: none;
     }
 
-    /* 夜晚星夜模式 */
     .game-screen.night-mode {
       background-color: var(--night-bg);
       background-image:
@@ -125,16 +126,60 @@
       bottom: -14px;
       left: -10%;
       width: 120%;
-      height: 94px;
-      border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+      height: 102px;
+      border-radius: 50% 50% 0 0 / 30px 30px 0 0;
       background: linear-gradient(180deg, #F3EDE2 0%, #E6DBCA 100%);
       border-top: 2px solid rgba(255, 255, 255, 0.7);
       transition: background 0.55s ease, border-color 0.55s ease;
+      z-index: 2;
     }
 
     .game-screen.night-mode .room-ground {
       background: linear-gradient(180deg, #3A435C 0%, #2D344A 100%);
       border-top-color: rgba(176, 190, 230, 0.24);
+    }
+
+    /* 背景地板收集小玩具層 */
+    .floor-toys-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .floor-toy-item {
+      position: absolute;
+      font-size: 21px;
+      line-height: 1;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 3px 2px rgba(94, 78, 66, 0.24));
+      transition: transform 0.2s ease;
+    }
+
+    .floor-toy-item:hover {
+      transform: translate(-50%, -58%) scale(1.22);
+    }
+
+    .floor-toy-item:active {
+      transform: translate(-50%, -46%) scale(0.95);
+    }
+
+    .active-play-toy {
+      position: absolute;
+      left: 73%;
+      bottom: 52px;
+      font-size: 32px;
+      z-index: 16;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 4px rgba(94, 78, 66, 0.22));
+      animation: toyBouncePlay 0.48s ease-in-out 4;
+    }
+
+    @keyframes toyBouncePlay {
+      0%, 100% { transform: translate(-50%, 0) rotate(-8deg) scale(1); }
+      50% { transform: translate(-50%, -22px) rotate(12deg) scale(1.16); }
     }
 
     /* 狀態條 */
@@ -157,15 +202,15 @@
       top: 64px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255, 253, 249, 0.95);
+      background: #FFFDF9;
       color: var(--ink-main);
       border: 2px solid #DDD0BE;
       border-radius: 18px;
-      padding: 5px 14px;
-      font-size: 12.5px;
+      padding: 4px 13px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
-      max-width: 88%;
+      max-width: 90%;
       overflow: hidden;
       text-overflow: ellipsis;
       box-shadow: 0 4px 10px rgba(94, 78, 66, 0.09);
@@ -181,26 +226,26 @@
       transform: translateX(-50%) rotate(45deg);
       width: 9px;
       height: 9px;
-      background: rgba(255, 253, 249, 0.95);
+      background: #FFFDF9;
       border-right: 2px solid #DDD0BE;
       border-bottom: 2px solid #DDD0BE;
     }
 
     .night-mode .speech-bubble {
-      background: rgba(48, 56, 78, 0.94);
+      background: #30384E;
       color: #F0EFFA;
       border-color: #6B779E;
     }
 
     .night-mode .speech-bubble::after {
-      background: rgba(48, 56, 78, 0.94);
+      background: #30384E;
       border-color: #6B779E;
     }
 
-    /* 角色舞台與動畫 */
+    /* 角色舞台與體型變化 */
     .pet-stage {
       position: absolute;
-      bottom: 12px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       width: 222px;
@@ -209,6 +254,25 @@
       z-index: 12;
       transition: left 0.08s linear;
       touch-action: none;
+    }
+
+    .pet-stage.fetch-passthrough {
+      pointer-events: none;
+    }
+
+    .pet-body-shape {
+      width: 100%;
+      height: 100%;
+      transform-origin: center bottom;
+      transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .pet-body-shape.body-chubby {
+      transform: scaleX(1.22) scaleY(0.94);
+    }
+
+    .pet-body-shape.body-skinny {
+      transform: scaleX(0.82) scaleY(1.04);
     }
 
     .pet-anim-wrap {
@@ -258,6 +322,33 @@
       50% { transform: rotate(12deg); }
     }
 
+    /* 嗡嗡飛舞的小蒼蠅動畫 */
+    .fly-orbit-1 {
+      animation: flyBuzz1 2.2s ease-in-out infinite;
+    }
+    .fly-orbit-2 {
+      animation: flyBuzz2 1.85s ease-in-out infinite;
+    }
+    .fly-orbit-3 {
+      animation: flyBuzz3 2.5s ease-in-out infinite;
+    }
+
+    @keyframes flyBuzz1 {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(12px, -9px); }
+      50% { transform: translate(4px, 6px); }
+      75% { transform: translate(-10px, -5px); }
+    }
+    @keyframes flyBuzz2 {
+      0%, 100% { transform: translate(0px, 0px); }
+      33% { transform: translate(-12px, -7px); }
+      66% { transform: translate(9px, 8px); }
+    }
+    @keyframes flyBuzz3 {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(10px, -11px); }
+    }
+
     .pet-anim-wrap.anim-happy {
       animation: happyJump 0.42s ease-in-out 2;
     }
@@ -268,7 +359,7 @@
     }
 
     .pet-anim-wrap.anim-hop {
-      animation: runHop 0.26s ease-in-out infinite;
+      animation: runHop 0.24s ease-in-out infinite;
     }
     @keyframes runHop {
       0%, 100% { transform: translateY(0) scaleY(1); }
@@ -328,8 +419,8 @@
     .fx-float {
       position: absolute;
       pointer-events: none;
-      z-index: 25;
-      font-size: 19px;
+      z-index: 28;
+      font-size: 18px;
       font-weight: 700;
       animation: floatUp 1.45s ease-out forwards;
     }
@@ -357,16 +448,16 @@
     .fx-bubble {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.95), rgba(196,238,255,0.5) 55%, rgba(245,200,235,0.34));
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.95), rgba(196,238,255,0.58) 55%, rgba(245,200,235,0.45));
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       pointer-events: none;
-      z-index: 24;
+      z-index: 27;
       animation: bubbleRise 2.1s ease-out forwards;
     }
     @keyframes bubbleRise {
       0% { opacity: 0; transform: translateY(0) scale(0.5); }
       20% { opacity: 0.95; }
-      100% { opacity: 0; transform: translateY(-190px) scale(1.18); }
+      100% { opacity: 0; transform: translateY(-210px) scale(1.22); }
     }
 
     .fx-zzz {
@@ -388,7 +479,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: rgba(214, 200, 182, 0.75);
+      background: rgba(214, 200, 182, 0.8);
       pointer-events: none;
       z-index: 15;
       animation: dustPuff 0.55s ease-out forwards;
@@ -406,40 +497,45 @@
       border-radius: 50%;
       background: radial-gradient(circle at 32% 30%, #F4F9A5 0%, #CEE56D 60%, #A9C748 100%);
       border: 2px solid #88A338;
-      box-shadow: 0 4px 8px rgba(94, 78, 66, 0.25), inset -3px -3px 5px rgba(136, 163, 56, 0.35);
-      z-index: 22;
+      box-shadow: 0 4px 8px rgba(94, 78, 66, 0.28), inset -3px -3px 5px rgba(136, 163, 56, 0.35);
+      z-index: 25;
       transform: translate(-50%, -50%);
-      cursor: grab;
-      touch-action: none;
+      pointer-events: none;
     }
     .fetch-ball::before {
       content: '';
       position: absolute;
       inset: 3px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.82);
       border-top-color: transparent;
       border-bottom-color: transparent;
       transform: rotate(28deg);
     }
-    .fetch-ball:active {
-      cursor: grabbing;
-    }
+
     .ball-trail-dot {
       position: absolute;
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(169, 199, 72, 0.6);
+      background: #FFFFFF;
+      border: 1px solid #A9C748;
       pointer-events: none;
-      z-index: 18;
+      z-index: 19;
       transform: translate(-50%, -50%);
-      animation: trailFade 0.55s ease-out forwards;
+      animation: trailFade 0.5s ease-out forwards;
     }
     @keyframes trailFade {
       0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
+    }
+
+    /* 100% 不透明實色彈出選單 */
+    .solid-panel {
+      background-color: var(--panel-solid);
+      opacity: 1;
+      border: 2.5px solid #D6C5B0;
+      box-shadow: 0 14px 28px rgba(72, 56, 44, 0.24), 0 4px 8px rgba(72, 56, 44, 0.12);
     }
 
     /* 功能鍵與底部實體圓鈕 */
@@ -488,12 +584,12 @@
 
     /* 抽屜滾動條美化 */
     .panel-scroll {
-      max-height: 224px;
+      max-height: 236px;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 3px;
     }
     .panel-scroll::-webkit-scrollbar {
-      width: 4px;
+      width: 5px;
     }
     .panel-scroll::-webkit-scrollbar-thumb {
       background: #D5C6B3;
@@ -507,16 +603,18 @@
   <div class="charm-loop" aria-hidden="true"></div>
 
   <main class="pet-shell">
-    <!-- 外殼頂部列 -->
-    <header class="relative z-10 flex items-center justify-between px-1.5 mb-2.5">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#DF8C97] shadow-inner"></span>
-        <h1 class="text-[15px] font-bold tracking-wide text-[#5E4E42]">小灰</h1>
-        <span id="headerLevelBadge" class="text-[10.5px] font-bold bg-[#FCF9F3] text-[#C66E7A] px-2 py-0.5 rounded-full border border-[#DFD2C0]">Lv.1</span>
+    <!-- 外殼頂部列：小灰、等級、金幣、音效、照片、角落重置鍵 -->
+    <header class="relative z-10 flex items-center justify-between gap-1 px-1 mb-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#DF8C97] shrink-0"></span>
+        <h1 class="text-[14px] font-bold tracking-wide text-[#5E4E42] shrink-0">小灰</h1>
+        <span id="headerLevelBadge" class="text-[10px] font-bold bg-[#FCF9F3] text-[#C66E7A] px-1.5 py-0.5 rounded-full border border-[#DFD2C0] shrink-0">Lv.1</span>
+        <span id="coinBadge" class="text-[10.5px] font-bold bg-[#FFF7DF] text-[#A16E22] px-2 py-0.5 rounded-full border border-[#E5C98B] shrink-0" title="目前擁有金幣">🪙 120</span>
       </div>
-      <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#5E4E42]">
-        <button id="soundToggleBtn" class="bg-[#FCF9F3] hover:bg-[#F1E8DA] px-2 py-1 rounded-full border border-[#DACBB8] transition cursor-pointer" title="音效開關">🔊</button>
-        <button id="topPhotoBtn" class="bg-[#FCF9F3] hover:bg-[#F1E8DA] px-2.5 py-1 rounded-full border border-[#DACBB8] transition cursor-pointer" title="上傳真實照片或切回插畫">📷 照片</button>
+      <div class="flex items-center gap-1 text-[10.5px] font-bold text-[#5E4E42] shrink-0">
+        <button id="soundToggleBtn" class="bg-[#FCF9F3] hover:bg-[#F1E8DA] px-1.5 py-1 rounded-full border border-[#DACBB8] transition cursor-pointer" title="音效開關">🔊</button>
+        <button id="topPhotoBtn" class="bg-[#FCF9F3] hover:bg-[#F1E8DA] px-2 py-1 rounded-full border border-[#DACBB8] transition cursor-pointer" title="上傳真實照片或切回插畫">📷</button>
+        <button id="cornerResetBtn" class="bg-[#FCF9F3] hover:bg-[#F8E2E4] text-[#B5626B] px-2 py-1 rounded-full border border-[#E3C4C7] transition cursor-pointer" title="重置好感度與存檔">↺ 重置</button>
       </div>
     </header>
 
@@ -527,26 +625,29 @@
     <div class="screen-bezel">
       <div id="gameScreen" class="game-screen">
 
-        <!-- 頂部好感度經驗與 4 項狀態條 -->
+        <!-- 頂部好感度、體態標籤與 4 項狀態條 -->
         <div class="absolute top-1.5 left-2 right-2 z-20 space-y-1 pointer-events-none">
-          <div class="flex items-center justify-between text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDFA]/90 border border-[#E2D6C6]">
-            <span id="bondLevelText" class="text-[#5E4E42]">💕 好感度 Lv.1</span>
+          <div class="flex items-center justify-between text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDFA] border border-[#E2D6C6]">
+            <div class="flex items-center gap-1.5">
+              <span id="bondLevelText" class="text-[#5E4E42]">💕 好感 Lv.1</span>
+              <span id="bodyStatusBadge" class="px-1.5 py-0 rounded-full text-[9px] bg-[#E8F3E5] text-[#4E7A45]">健康可愛</span>
+            </div>
             <span id="bondExpText" class="text-[#8A7768]">EXP 0 / 100</span>
           </div>
           <div class="grid grid-cols-4 gap-1 text-[9.5px] font-bold">
-            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
-              <div class="flex justify-between"><span>🍚飽食</span><span id="hungerVal">82</span></div>
-              <div class="stat-track mt-0.5"><div id="hungerBar" class="stat-fill bg-[#E0A779]" style="width:82%"></div></div>
+            <div class="bg-[#FFFDFA] rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+              <div class="flex justify-between"><span>🍚飽食</span><span id="hungerVal">80</span></div>
+              <div class="stat-track mt-0.5"><div id="hungerBar" class="stat-fill bg-[#E0A779]" style="width:80%"></div></div>
             </div>
-            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+            <div class="bg-[#FFFDFA] rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
               <div class="flex justify-between"><span>💗心情</span><span id="moodVal">86</span></div>
               <div class="stat-track mt-0.5"><div id="moodBar" class="stat-fill bg-[#DF939F]" style="width:86%"></div></div>
             </div>
-            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+            <div class="bg-[#FFFDFA] rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
               <div class="flex justify-between"><span>🫧清潔</span><span id="cleanVal">90</span></div>
               <div class="stat-track mt-0.5"><div id="cleanBar" class="stat-fill bg-[#88BAC7]" style="width:90%"></div></div>
             </div>
-            <div class="bg-[#FFFDFA]/90 rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
+            <div class="bg-[#FFFDFA] rounded-xl px-1.5 py-0.5 border border-[#E2D6C6]">
               <div class="flex justify-between"><span>💤體力</span><span id="energyVal">86</span></div>
               <div class="stat-track mt-0.5"><div id="energyBar" class="stat-fill bg-[#99C18D]" style="width:86%"></div></div>
             </div>
@@ -554,443 +655,568 @@
         </div>
 
         <!-- 夜晚彎月 -->
-        <div id="nightMoon" class="hidden absolute top-16 right-5 text-2xl opacity-90 pointer-events-none">🌙</div>
+        <div id="nightMoon" class="hidden absolute top-16 right-5 text-2xl opacity-90 pointer-events-none z-10">🌙</div>
 
         <!-- 柔和地墊 -->
         <div class="room-ground"></div>
+
+        <!-- 背景地板收集的小玩具（點擊可直接給小灰玩！） -->
+        <div id="floorToysLayer" class="floor-toys-layer"></div>
 
         <!-- 對話氣泡 -->
         <div id="speechBubble" class="speech-bubble">今天也要軟綿綿開開心心喔！</div>
 
         <!-- 特效與小遊戲掉落物圖層 -->
-        <div id="fxLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+        <div id="fxLayer" class="absolute inset-0 pointer-events-none z-24"></div>
 
         <!-- 接愛心大作戰 HUD -->
-        <div id="miniGameHud" class="hidden absolute top-16 left-3 right-3 z-30 flex items-center justify-between bg-[#FFFDFA]/95 border-2 border-[#D9CBB9] rounded-full px-3 py-1 text-xs font-bold shadow">
+        <div id="miniGameHud" class="hidden absolute top-16 left-2.5 right-2.5 z-30 flex items-center justify-between bg-[#FDF9F3] border-2 border-[#D9CBB9] rounded-full px-3 py-1 text-xs font-bold shadow">
           <span>💖 分數：<strong id="mgScore">0</strong></span>
           <span>⏱️ <strong id="mgTime">20</strong>s</span>
           <button id="mgQuitBtn" class="text-[#C16B73] hover:underline cursor-pointer">結束</button>
         </div>
 
         <!-- 丟接球 HUD -->
-        <div id="fetchHud" class="hidden absolute top-16 left-3 right-3 z-30 flex items-center justify-between bg-[#FFFDFA]/95 border-2 border-[#D9CBB9] rounded-full px-3 py-1 text-xs font-bold shadow">
-          <span>🎾 接住次數：<strong id="fetchCount">0</strong></span>
-          <div class="flex items-center gap-2">
-            <button id="fetchThrowBtn" class="bg-[#CEE56D] hover:bg-[#bdd65a] text-[#4C5C1C] px-2.5 py-0.5 rounded-full cursor-pointer">丟球！</button>
-            <button id="fetchQuitBtn" class="text-[#C16B73] hover:underline cursor-pointer">結束丟球</button>
-          </div>
+        <div id="fetchHud" class="hidden absolute top-16 left-2.5 right-2.5 z-30 flex items-center justify-between bg-[#FDF9F3] border-2 border-[#D9CBB9] rounded-full px-3 py-1 text-[11px] font-bold shadow">
+          <span>🎾 接住：<strong id="fetchCount">0</strong></span>
+          <span class="text-[#A16E22]">已賺：+<strong id="fetchCoins">0</strong> 🪙</span>
+          <button id="fetchQuitBtn" class="text-[#C16B73] hover:underline cursor-pointer">結束遊戲</button>
+        </div>
+
+        <!-- 丟接球底部超顯眼大按鈕 -->
+        <div id="fetchActionWrap" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-35">
+          <button id="fetchThrowBtn" class="px-5 py-2 rounded-full bg-[#CEE56D] hover:bg-[#c1da58] active:scale-95 text-[#435414] font-bold text-sm border-2 border-[#88A338] shadow-lg cursor-pointer transition">
+            🎾 丟出網球！
+          </button>
         </div>
 
         <!-- 丟接球互動球 -->
-        <div id="fetchBall" class="fetch-ball hidden" title="點螢幕或拖曳丟出球！"></div>
+        <div id="fetchBall" class="fetch-ball hidden"></div>
 
         <!-- 小灰角色舞台 -->
         <div id="petStage" class="pet-stage" title="點點小灰摸摸頭">
-          <div id="petAnimWrap" class="pet-anim-wrap">
-            <!-- 真實照片模式 -->
-            <img id="pet-photo" class="pet-photo hidden" alt="小灰真實照片" />
+          <div id="petBodyShape" class="pet-body-shape">
+            <div id="petAnimWrap" class="pet-anim-wrap">
+              <!-- 真實照片模式 -->
+              <img id="pet-photo" class="pet-photo hidden" alt="小灰真實照片" />
 
-            <!-- 絨毛繪本粉彩風小灰 SVG（加大 viewBox 260x285 與寬鬆濾鏡區域，確保睡帽/帽子/耳朵絕不裁切） -->
-            <svg id="pet-svg" viewBox="0 0 260 285" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <!-- 柔和毛絨毛邊濾鏡 -->
-                <filter id="fluffyFur" x="-30%" y="-30%" width="160%" height="160%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="7" result="noise" />
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
+              <!-- 絨毛繪本粉彩風小灰 SVG -->
+              <svg id="pet-svg" viewBox="0 0 260 285" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="fluffyFur" x="-30%" y="-30%" width="160%" height="160%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="7" result="noise" />
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
 
-                <!-- 輕柔蠟筆邊緣濾鏡 -->
-                <filter id="crayonSoft" x="-30%" y="-30%" width="160%" height="160%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="noise" />
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
+                  <filter id="crayonSoft" x="-30%" y="-30%" width="160%" height="160%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="noise" />
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
 
-                <!-- 柔和羽化濾鏡（用於象牙米白吻部） -->
-                <filter id="softFeather" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="1.7" result="blur" />
-                  <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="11" result="noise" />
-                  <feDisplacementMap in="blur" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
+                  <filter id="softFeather" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="1.7" result="blur" />
+                    <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="11" result="noise" />
+                    <feDisplacementMap in="blur" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
 
-                <!-- 粉紅腮紅暈染 -->
-                <filter id="blushBlur" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="4.2" />
-                </filter>
+                  <filter id="blushBlur" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="4.2" />
+                  </filter>
 
-                <!-- 草莓格紋圖案 -->
-                <pattern id="ginghamPink" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <rect width="12" height="12" fill="#F6DADF" />
-                  <rect width="6" height="12" fill="#EBBBC4" opacity="0.55" />
-                  <rect width="12" height="6" fill="#EBBBC4" opacity="0.55" />
-                </pattern>
+                  <!-- 草莓格紋 -->
+                  <pattern id="ginghamPink" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <rect width="12" height="12" fill="#F6DADF" />
+                    <rect width="6" height="12" fill="#EBBBC4" opacity="0.55" />
+                    <rect width="12" height="6" fill="#EBBBC4" opacity="0.55" />
+                  </pattern>
 
-                <!-- 溫暖淺中灰毛絨漸層 -->
-                <radialGradient id="furGray" cx="42%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#BEB8B1" />
-                  <stop offset="55%" stop-color="#ABA59E" />
-                  <stop offset="100%" stop-color="#979088" />
-                </radialGradient>
+                  <!-- 抹茶格紋裙 -->
+                  <pattern id="plaidMatcha" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <rect width="12" height="12" fill="#E9DFC9" />
+                    <rect width="4" height="12" fill="#8FA882" opacity="0.55" />
+                    <rect width="12" height="4" fill="#8FA882" opacity="0.55" />
+                  </pattern>
 
-                <!-- 統一象牙米白漸層（眉毛與吻部完全一致） -->
-                <radialGradient id="ivoryCream" cx="50%" cy="40%" r="68%">
-                  <stop offset="0%" stop-color="#EFEAD9" />
-                  <stop offset="100%" stop-color="#E5DEC9" />
-                </radialGradient>
+                  <!-- 溫暖淺中灰毛絨漸層 -->
+                  <radialGradient id="furGray" cx="42%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#BEB8B1" />
+                    <stop offset="55%" stop-color="#ABA59E" />
+                    <stop offset="100%" stop-color="#979088" />
+                  </radialGradient>
 
-                <!-- 米白色百褶洋裝漸層 -->
-                <linearGradient id="dressCream" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#F6F1E6" />
-                  <stop offset="100%" stop-color="#EAE1CE" />
-                </linearGradient>
+                  <!-- 統一象牙米白漸層（眉毛與吻部完全一致） -->
+                  <radialGradient id="ivoryCream" cx="50%" cy="40%" r="68%">
+                    <stop offset="0%" stop-color="#F2ECE0" />
+                    <stop offset="100%" stop-color="#EAE3D2" />
+                  </radialGradient>
 
-                <!-- 焦糖小熊針織背心漸層 -->
-                <linearGradient id="vestCaramel" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#E3A962" />
-                  <stop offset="100%" stop-color="#D99A55" />
-                </linearGradient>
+                  <!-- 米白色百褶洋裝漸層 -->
+                  <linearGradient id="dressCream" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#F6F1E6" />
+                    <stop offset="100%" stop-color="#EAE1CE" />
+                  </linearGradient>
 
-                <!-- 星空睡帽 / 睡衣粉藍漸層 -->
-                <linearGradient id="pajamaBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#B9D0EC" />
-                  <stop offset="100%" stop-color="#9BB7DC" />
-                </linearGradient>
+                  <!-- 焦糖小熊針織背心漸層 -->
+                  <linearGradient id="vestCaramel" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#E3A962" />
+                    <stop offset="100%" stop-color="#D99A55" />
+                  </linearGradient>
 
-                <!-- 丹寧吊帶裙漸層 -->
-                <linearGradient id="denimSoft" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#8FA9C4" />
-                  <stop offset="100%" stop-color="#7692B0" />
-                </linearGradient>
-              </defs>
+                  <!-- 星空睡帽 / 睡衣粉藍漸層 -->
+                  <linearGradient id="pajamaBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#B9D0EC" />
+                    <stop offset="100%" stop-color="#9BB7DC" />
+                  </linearGradient>
 
-              <!-- 0. 快樂時浮現的暗粉紅手繪小星芒 (✳ 〃) -->
-              <g id="layer-happy-doodles" stroke="#C96F7B" stroke-width="2.4" stroke-linecap="round" fill="none">
-                <g transform="translate(42, 114)">
-                  <path d="M-7 0 L7 0 M0 -7 L0 7 M-5 -5 L5 5 M-5 5 L5 -5" />
-                  <path d="M10 12 Q14 17 12 22 M17 9 Q21 14 19 19" stroke-width="2.2" />
-                </g>
-                <g transform="translate(218, 102)">
-                  <path d="M-7 0 L7 0 M0 -7 L0 7 M-5 -5 L5 5 M-5 5 L5 -5" />
-                  <path d="M-12 -14 Q-15 -19 -11 -24 M-18 -10 Q-21 -15 -17 -20" stroke-width="2.2" />
-                </g>
-              </g>
+                  <!-- 丹寧吊帶裙漸層 -->
+                  <linearGradient id="denimSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#8FA9C4" />
+                    <stop offset="100%" stop-color="#7692B0" />
+                  </linearGradient>
 
-              <!-- 1. 身後展開披風絲巾（披風模式） -->
-              <g id="layer-neck-cape" class="hidden" filter="url(#crayonSoft)">
-                <path d="M112 168 L36 232 L76 238 L118 192 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="3.4" stroke-linejoin="round" />
-                <path d="M148 168 L224 232 L184 238 L142 192 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="3.4" stroke-linejoin="round" />
-              </g>
+                  <!-- 粉紅蝴蝶結洋裝漸層 -->
+                  <linearGradient id="pinkBowDressGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FAD4E0" />
+                    <stop offset="100%" stop-color="#F3B7CB" />
+                  </linearGradient>
 
-              <!-- 2. 圓短毛絨小腳與脖子 -->
-              <g id="layer-body-base" filter="url(#fluffyFur)">
-                <rect x="116" y="148" width="28" height="24" rx="10" fill="url(#furGray)" />
-                <ellipse cx="110" cy="260" rx="18" ry="15" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.4" />
-                <ellipse cx="150" cy="260" rx="18" ry="15" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.4" />
-              </g>
+                  <!-- 芭蕾粉紫紗裙漸層 -->
+                  <linearGradient id="balletGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#F3D6EC" />
+                    <stop offset="100%" stop-color="#DFB8DE" />
+                  </linearGradient>
+                </defs>
 
-              <!-- 3. 蓬鬆灰色絨毛長臂（位於上衣底層） -->
-              <g id="layer-arms" filter="url(#fluffyFur)">
-                <path d="M100 172 C71 178, 51 196, 56 212 C60 226, 79 224, 94 208 L108 192 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
-                <path d="M160 172 C189 178, 209 196, 204 212 C200 226, 181 224, 166 208 L152 192 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
-                <path d="M68 198 Q73 193 76 200 Q80 196 83 202 M64 210 Q69 206 73 212" fill="none" stroke="#807870" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
-                <path d="M192 198 Q187 193 184 200 Q180 196 177 202 M196 210 Q191 206 187 212" fill="none" stroke="#807870" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
-              </g>
-
-              <!-- 4. 服裝圖層（7 套可切換服裝） -->
-              <g id="layer-outfits" filter="url(#crayonSoft)">
-                <!-- Outfit 1 & 2 基底：經典米白百褶洋裝 -->
-                <g id="outfit-cream-dress">
-                  <path d="M102 164 L158 164 L163 200 L97 200 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" />
-                  <path d="M114 164 Q130 174 146 164" fill="none" stroke="#D2C5AC" stroke-width="1.6" />
-                  <path d="M97 200 Q78 234 74 252 Q100 261 130 258 Q160 261 186 252 Q182 234 163 200 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" stroke-linejoin="round" />
-                  <path d="M108 202 L96 256 M121 202 L116 258 M139 202 L144 258 M152 202 L164 256" stroke="#DDD3BE" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-                  <!-- 裙襬左下角招牌小粉紅愛心貼布 -->
-                  <path d="M102 238 C102 235, 98 234, 97.5 237.5 C97 241, 102 244.5, 102 244.5 C102 244.5, 107 241, 106.5 237.5 C106 234, 102 235, 102 238 Z" fill="#F09AA4" stroke="#DB818C" stroke-width="0.9" />
-                </g>
-
-                <!-- Outfit 1 疊加：🧸 焦糖小熊針織背心 -->
-                <g id="outfit-bear-vest">
-                  <path d="M98 163 L116 163 L130 189 L144 163 L162 163 L167 218 Q148 222 130 218 Q112 222 93 218 Z" fill="url(#vestCaramel)" stroke="#B67A36" stroke-width="1.5" stroke-linejoin="round" />
-                  <path d="M116 163 L130 189 L144 163" fill="none" stroke="#B67A36" stroke-width="2.6" stroke-linecap="round" />
-                  <line x1="130" y1="189" x2="130" y2="218" stroke="#B67A36" stroke-width="1.6" />
-                  <path d="M103 169 L101 213 M110 169 L109 214 M150 169 L151 214 M157 169 L159 213" stroke="#B67A36" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.65" />
-                  <!-- 木頭鈕扣 -->
-                  <circle cx="130" cy="196" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
-                  <circle cx="128.6" cy="196" r="0.8" fill="#5D3B19" />
-                  <circle cx="131.4" cy="196" r="0.8" fill="#5D3B19" />
-                  <circle cx="130" cy="210" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
-                  <circle cx="128.6" cy="210" r="0.8" fill="#5D3B19" />
-                  <circle cx="131.4" cy="210" r="0.8" fill="#5D3B19" />
-                  <!-- 兩側棕色小熊貼布 -->
-                  <g transform="translate(107, 201)">
-                    <circle cx="-4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
-                    <circle cx="4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
-                    <ellipse cx="0" cy="-1" rx="6" ry="5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
-                    <ellipse cx="0" cy="7" rx="5.5" ry="5.5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
-                    <path d="M0 3.5 L-5 1 L-4.5 6 Z M0 3.5 L5 1 L4.5 6 Z" fill="#6E4629" />
-                    <circle cx="0" cy="3.5" r="1.4" fill="#4E2F1A" />
+                <!-- 0. 快樂時浮現的暗粉紅手繪小星芒 (✳ 〃) -->
+                <g id="layer-happy-doodles" stroke="#C96F7B" stroke-width="2.4" stroke-linecap="round" fill="none">
+                  <g transform="translate(42, 114)">
+                    <path d="M-7 0 L7 0 M0 -7 L0 7 M-5 -5 L5 5 M-5 5 L5 -5" />
+                    <path d="M10 12 Q14 17 12 22 M17 9 Q21 14 19 19" stroke-width="2.2" />
                   </g>
-                  <g transform="translate(153, 201)">
-                    <circle cx="-4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
-                    <circle cx="4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
-                    <ellipse cx="0" cy="-1" rx="6" ry="5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
-                    <ellipse cx="0" cy="7" rx="5.5" ry="5.5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
-                    <path d="M0 3.5 L-5 1 L-4.5 6 Z M0 3.5 L5 1 L4.5 6 Z" fill="#6E4629" />
-                    <circle cx="0" cy="3.5" r="1.4" fill="#4E2F1A" />
+                  <g transform="translate(218, 102)">
+                    <path d="M-7 0 L7 0 M0 -7 L0 7 M-5 -5 L5 5 M-5 5 L5 -5" />
+                    <path d="M-12 -14 Q-15 -19 -11 -24 M-18 -10 Q-21 -15 -17 -20" stroke-width="2.2" />
                   </g>
                 </g>
 
-                <!-- Outfit 3：🌙 星空雲朵睡衣 -->
-                <g id="outfit-pajamas" class="hidden">
-                  <!-- 睡衣小短褲 -->
-                  <path d="M94 222 L166 222 L171 255 L136 255 L130 238 L124 255 L89 255 Z" fill="#A5C1E4" stroke="#7E9EC4" stroke-width="1.5" stroke-linejoin="round" />
-                  <!-- 睡衣上衣 -->
-                  <path d="M95 166 L165 166 L172 232 Q130 238 88 232 Z" fill="url(#pajamaBlue)" stroke="#7E9EC4" stroke-width="1.5" stroke-linejoin="round" />
-                  <!-- 柔白彼得潘圓領 -->
-                  <path d="M110 165 Q118 182 130 174 Q142 182 150 165 Z" fill="#FAF6EE" stroke="#D7CEBE" stroke-width="1.3" />
-                  <!-- 門襟與小鈕扣 -->
-                  <line x1="130" y1="174" x2="130" y2="233" stroke="#85A4C9" stroke-width="1.5" />
-                  <circle cx="130" cy="188" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
-                  <circle cx="130" cy="204" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
-                  <circle cx="130" cy="220" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
-                  <!-- 星星月亮雲朵印花 -->
-                  <path d="M107 195 A5 5 0 1 0 113 201 A3.8 3.8 0 1 1 107 195 Z" fill="#F9E38B" />
-                  <circle cx="149" cy="193" r="2.4" fill="#F9E38B" />
-                  <path d="M142 212 Q145 206 150 208 Q154 205 157 210 Q161 212 158 216 L142 216 Z" fill="#FAF6EE" opacity="0.92" />
-                  <circle cx="110" cy="218" r="2" fill="#F9E38B" />
-                  <circle cx="105" cy="242" r="2" fill="#F9E38B" />
-                  <circle cx="154" cy="244" r="2.2" fill="#FAF6EE" opacity="0.9" />
+                <!-- 1. 身後展開披風絲巾 -->
+                <g id="layer-neck-cape" class="hidden" filter="url(#crayonSoft)">
+                  <path d="M112 168 L36 232 L76 238 L118 192 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="3.4" stroke-linejoin="round" />
+                  <path d="M148 168 L224 232 L184 238 L142 192 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="3.4" stroke-linejoin="round" />
                 </g>
 
-                <!-- Outfit 4：🍓 草莓格紋洋裝 -->
-                <g id="outfit-strawberry" class="hidden">
-                  <path d="M100 164 L160 164 L165 202 L95 202 Z" fill="url(#ginghamPink)" stroke="#D49BA6" stroke-width="1.5" />
-                  <path d="M95 202 Q76 235 73 253 Q130 262 187 253 Q184 235 165 202 Z" fill="url(#ginghamPink)" stroke="#D49BA6" stroke-width="1.5" stroke-linejoin="round" />
-                  <!-- 蕾絲領口與裙襬 -->
-                  <path d="M106 164 Q118 179 130 172 Q142 179 154 164 Z" fill="#FFFDF8" stroke="#E5D9C8" stroke-width="1.3" />
-                  <path d="M75 250 Q88 258 102 252 Q116 260 130 254 Q144 260 158 252 Q172 258 185 250" fill="none" stroke="#FFFDF8" stroke-width="3.6" stroke-linecap="round" />
-                  <!-- 可愛小草莓鈕扣 -->
-                  <g transform="translate(130, 188)">
-                    <path d="M0 -4 C5 -4, 6 2, 0 7 C-6 2, -5 -4, 0 -4 Z" fill="#E36E7A" stroke="#BA4F5A" stroke-width="0.9" />
-                    <path d="M-3 -4 L0 -2 L3 -4 L0 -6 Z" fill="#78A86C" />
-                    <circle cx="-1.5" cy="0.5" r="0.6" fill="#FCE5B3" />
-                    <circle cx="1.6" cy="1.2" r="0.6" fill="#FCE5B3" />
+                <!-- 2. 圓短毛絨小腳與脖子 -->
+                <g id="layer-body-base" filter="url(#fluffyFur)">
+                  <rect x="116" y="148" width="28" height="24" rx="10" fill="url(#furGray)" />
+                  <ellipse cx="110" cy="260" rx="18" ry="15" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.4" />
+                  <ellipse cx="150" cy="260" rx="18" ry="15" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.4" />
+                </g>
+
+                <!-- 3. 蓬鬆灰色絨毛長臂 -->
+                <g id="layer-arms" filter="url(#fluffyFur)">
+                  <path d="M100 172 C71 178, 51 196, 56 212 C60 226, 79 224, 94 208 L108 192 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M160 172 C189 178, 209 196, 204 212 C200 226, 181 224, 166 208 L152 192 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M68 198 Q73 193 76 200 Q80 196 83 202 M64 210 Q69 206 73 212" fill="none" stroke="#807870" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
+                  <path d="M192 198 Q187 193 184 200 Q180 196 177 202 M196 210 Q191 206 187 212" fill="none" stroke="#807870" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
+                </g>
+
+                <!-- 4. 服裝圖層（共 12 套服裝） -->
+                <g id="layer-outfits" filter="url(#crayonSoft)">
+                  <!-- 1 & 2 基底：米白百褶洋裝 -->
+                  <g id="outfit-creamDress">
+                    <path d="M102 164 L158 164 L163 200 L97 200 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" />
+                    <path d="M114 164 Q130 174 146 164" fill="none" stroke="#D2C5AC" stroke-width="1.6" />
+                    <path d="M97 200 Q78 234 74 252 Q100 261 130 258 Q160 261 186 252 Q182 234 163 200 Z" fill="url(#dressCream)" stroke="#DDD3BE" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M108 202 L96 256 M121 202 L116 258 M139 202 L144 258 M152 202 L164 256" stroke="#DDD3BE" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+                    <path d="M102 238 C102 235, 98 234, 97.5 237.5 C97 241, 102 244.5, 102 244.5 C102 244.5, 107 241, 106.5 237.5 C106 234, 102 235, 102 238 Z" fill="#F09AA4" stroke="#DB818C" stroke-width="0.9" />
+                  </g>
+
+                  <!-- 1 疊加：🧸 焦糖小熊針織背心 -->
+                  <g id="outfit-bearVest">
+                    <path d="M98 163 L116 163 L130 189 L144 163 L162 163 L167 218 Q148 222 130 218 Q112 222 93 218 Z" fill="url(#vestCaramel)" stroke="#B67A36" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M116 163 L130 189 L144 163" fill="none" stroke="#B67A36" stroke-width="2.6" stroke-linecap="round" />
+                    <line x1="130" y1="189" x2="130" y2="218" stroke="#B67A36" stroke-width="1.6" />
+                    <path d="M103 169 L101 213 M110 169 L109 214 M150 169 L151 214 M157 169 L159 213" stroke="#B67A36" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.65" />
+                    <circle cx="130" cy="196" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
+                    <circle cx="130" cy="210" r="4.6" fill="#C98D48" stroke="#8D5D2B" stroke-width="1" />
+                    <g transform="translate(107, 201)">
+                      <circle cx="-4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                      <circle cx="4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                      <ellipse cx="0" cy="-1" rx="6" ry="5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                      <ellipse cx="0" cy="7" rx="5.5" ry="5.5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                      <path d="M0 3.5 L-5 1 L-4.5 6 Z M0 3.5 L5 1 L4.5 6 Z" fill="#6E4629" />
+                    </g>
+                    <g transform="translate(153, 201)">
+                      <circle cx="-4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                      <circle cx="4.5" cy="-5.5" r="2.8" fill="#B77B3A" />
+                      <ellipse cx="0" cy="-1" rx="6" ry="5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                      <ellipse cx="0" cy="7" rx="5.5" ry="5.5" fill="#B77B3A" stroke="#966128" stroke-width="0.7" />
+                      <path d="M0 3.5 L-5 1 L-4.5 6 Z M0 3.5 L5 1 L4.5 6 Z" fill="#6E4629" />
+                    </g>
+                  </g>
+
+                  <!-- 3：🎀 粉紅蝴蝶結裝（甜美粉色蓬蓬洋裝＋蕾絲＋粉色蝴蝶結） -->
+                  <g id="outfit-pinkBowDress" class="hidden">
+                    <path d="M100 164 L160 164 L164 202 L96 202 Z" fill="url(#pinkBowDressGrad)" stroke="#E397B2" stroke-width="1.5" />
+                    <path d="M96 202 Q74 234 71 253 Q130 263 189 253 Q186 234 164 202 Z" fill="url(#pinkBowDressGrad)" stroke="#E397B2" stroke-width="1.5" stroke-linejoin="round" />
+                    <!-- 蕾絲滾邊領口與裙襬 -->
+                    <path d="M106 164 Q118 179 130 173 Q142 179 154 164 Z" fill="#FFFDFB" stroke="#F0BFD0" stroke-width="1.3" />
+                    <path d="M74 250 Q88 259 102 252 Q116 260 130 254 Q144 260 158 252 Q172 259 186 250" fill="none" stroke="#FFFDFB" stroke-width="4" stroke-linecap="round" />
+                    <!-- 胸前大粉紅蝴蝶結 -->
+                    <g transform="translate(130, 185)">
+                      <path d="M0 0 L-16 -9 L-14 9 Z M0 0 L16 -9 L14 9 Z" fill="#F48FB1" stroke="#D96B91" stroke-width="1.2" />
+                      <path d="M-3 3 L-9 17 M3 3 L9 17" stroke="#F48FB1" stroke-width="3.2" stroke-linecap="round" />
+                      <circle cx="0" cy="0" r="4.2" fill="#FBB9CF" stroke="#D96B91" stroke-width="1.1" />
+                    </g>
+                    <!-- 裙襬兩側小粉紅蝴蝶結 -->
+                    <g transform="translate(97, 238) scale(0.55)">
+                      <path d="M0 0 L-14 -8 L-12 8 Z M0 0 L14 -8 L12 8 Z" fill="#EE82A7" />
+                      <circle cx="0" cy="0" r="3.5" fill="#FBD0DF" />
+                    </g>
+                    <g transform="translate(163, 238) scale(0.55)">
+                      <path d="M0 0 L-14 -8 L-12 8 Z M0 0 L14 -8 L12 8 Z" fill="#EE82A7" />
+                      <circle cx="0" cy="0" r="3.5" fill="#FBD0DF" />
+                    </g>
+                  </g>
+
+                  <!-- 4：🌙 星空睡衣 -->
+                  <g id="outfit-pajamas" class="hidden">
+                    <path d="M94 222 L166 222 L171 255 L136 255 L130 238 L124 255 L89 255 Z" fill="#A5C1E4" stroke="#7E9EC4" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M95 166 L165 166 L172 232 Q130 238 88 232 Z" fill="url(#pajamaBlue)" stroke="#7E9EC4" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M110 165 Q118 182 130 174 Q142 182 150 165 Z" fill="#FAF6EE" stroke="#D7CEBE" stroke-width="1.3" />
+                    <line x1="130" y1="174" x2="130" y2="233" stroke="#85A4C9" stroke-width="1.5" />
+                    <circle cx="130" cy="188" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
+                    <circle cx="130" cy="204" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
+                    <circle cx="130" cy="220" r="2.6" fill="#FAF6EE" stroke="#85A4C9" stroke-width="1" />
+                    <path d="M107 195 A5 5 0 1 0 113 201 A3.8 3.8 0 1 1 107 195 Z" fill="#F9E38B" />
+                    <circle cx="149" cy="193" r="2.4" fill="#F9E38B" />
+                    <path d="M142 212 Q145 206 150 208 Q154 205 157 210 Q161 212 158 216 L142 216 Z" fill="#FAF6EE" opacity="0.92" />
+                    <circle cx="110" cy="218" r="2" fill="#F9E38B" />
+                  </g>
+
+                  <!-- 5：🍓 草莓格紋 -->
+                  <g id="outfit-strawberry" class="hidden">
+                    <path d="M100 164 L160 164 L165 202 L95 202 Z" fill="url(#ginghamPink)" stroke="#D49BA6" stroke-width="1.5" />
+                    <path d="M95 202 Q76 235 73 253 Q130 262 187 253 Q184 235 165 202 Z" fill="url(#ginghamPink)" stroke="#D49BA6" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M106 164 Q118 179 130 172 Q142 179 154 164 Z" fill="#FFFDF8" stroke="#E5D9C8" stroke-width="1.3" />
+                    <path d="M75 250 Q88 258 102 252 Q116 260 130 254 Q144 260 158 252 Q172 258 185 250" fill="none" stroke="#FFFDF8" stroke-width="3.6" stroke-linecap="round" />
+                    <g transform="translate(130, 188)">
+                      <path d="M0 -4 C5 -4, 6 2, 0 7 C-6 2, -5 -4, 0 -4 Z" fill="#E36E7A" stroke="#BA4F5A" stroke-width="0.9" />
+                      <path d="M-3 -4 L0 -2 L3 -4 L0 -6 Z" fill="#78A86C" />
+                    </g>
+                  </g>
+
+                  <!-- 6：⚓ 水手服 -->
+                  <g id="outfit-sailor" class="hidden">
+                    <path d="M96 206 L164 206 L184 253 Q130 260 76 253 Z" fill="#4E607D" stroke="#394861" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M98 164 L162 164 L165 210 L95 210 Z" fill="#FAF6EE" stroke="#DDD3C0" stroke-width="1.4" />
+                    <path d="M99 164 L130 194 L161 164 L154 164 L130 185 L106 164 Z" fill="#4E607D" stroke="#394861" stroke-width="1.2" />
+                    <path d="M103 166 L130 190 L157 166" fill="none" stroke="#FAF6EE" stroke-width="1.4" />
+                    <path d="M130 190 L118 184 L120 196 Z M130 190 L142 184 L140 196 Z" fill="#C9646E" stroke="#A14750" stroke-width="1" />
+                    <circle cx="130" cy="190" r="3" fill="#B5525C" />
+                  </g>
+
+                  <!-- 7：🐥 小鴨雨衣 -->
+                  <g id="outfit-raincoat" class="hidden">
+                    <path d="M96 165 L164 165 L182 246 Q130 256 78 246 Z" fill="#F4D77B" stroke="#D1B04D" stroke-width="1.6" stroke-linejoin="round" />
+                    <line x1="130" y1="173" x2="130" y2="251" stroke="#D1B04D" stroke-width="1.6" />
+                    <circle cx="130" cy="188" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
+                    <circle cx="130" cy="206" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
+                    <circle cx="130" cy="224" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
+                    <path d="M142 214 L165 214 L164 233 Q153 238 143 233 Z" fill="#FCE59B" stroke="#D1B04D" stroke-width="1.2" />
+                    <circle cx="153.5" cy="222" r="5" fill="#F7C948" />
+                    <ellipse cx="153.5" cy="223.5" rx="2.4" ry="1.3" fill="#E68A3E" />
+                  </g>
+
+                  <!-- 8：🫐 丹寧吊帶 -->
+                  <g id="outfit-denim" class="hidden">
+                    <path d="M96 165 L164 165 L166 206 L94 206 Z" fill="#FAF6EE" stroke="#DDD3C0" stroke-width="1.4" />
+                    <rect x="106" y="165" width="9" height="32" rx="3" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.2" />
+                    <rect x="145" y="165" width="9" height="32" rx="3" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.2" />
+                    <path d="M101 188 L159 188 L164 208 L96 208 Z" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.4" />
+                    <path d="M96 208 L164 208 L180 253 Q130 260 80 253 Z" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.5" stroke-linejoin="round" />
+                    <circle cx="110.5" cy="193" r="2.8" fill="#D9A85B" />
+                    <circle cx="149.5" cy="193" r="2.8" fill="#D9A85B" />
+                  </g>
+
+                  <!-- 9：🍵 抹茶毛衣 -->
+                  <g id="outfit-matcha" class="hidden">
+                    <path d="M96 212 L164 212 L182 254 Q130 261 78 254 Z" fill="url(#plaidMatcha)" stroke="#95A584" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M94 164 L166 164 L170 218 Q130 223 90 218 Z" fill="#A6BC92" stroke="#7E966A" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M110 164 Q130 176 150 164" fill="none" stroke="#FAF6EE" stroke-width="3.2" stroke-linecap="round" />
+                    <path d="M106 175 L105 212 M122 175 L122 214 M138 175 L138 214 M154 175 L155 212" stroke="#89A175" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+                  </g>
+
+                  <!-- 10：🐰 兔兔連身衣 -->
+                  <g id="outfit-bunny" class="hidden">
+                    <path d="M94 165 L166 165 L173 254 L137 254 L130 236 L123 254 L87 254 Z" fill="#FFFDF8" stroke="#E5D9CA" stroke-width="1.6" stroke-linejoin="round" />
+                    <ellipse cx="130" cy="208" rx="22" ry="20" fill="#FADCE5" />
+                    <circle cx="130" cy="182" r="3" fill="#F29CB6" />
+                    <circle cx="130" cy="194" r="3" fill="#F29CB6" />
+                  </g>
+
+                  <!-- 11：🐝 小蜜蜂裝 -->
+                  <g id="outfit-bee" class="hidden">
+                    <path d="M96 165 L164 165 L181 250 Q130 259 79 250 Z" fill="#F6D565" stroke="#CFA93B" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M94 185 L166 185 M91 206 L169 206 M85 228 L175 228" stroke="#4D3D33" stroke-width="7.5" stroke-linecap="round" />
+                    <path d="M108 165 Q130 176 152 165" fill="none" stroke="#4D3D33" stroke-width="2.6" />
+                  </g>
+
+                  <!-- 12：🩰 芭蕾公主裙 -->
+                  <g id="outfit-ballet" class="hidden">
+                    <path d="M102 164 L158 164 L161 200 L99 200 Z" fill="#F4CFE6" stroke="#D9A3C7" stroke-width="1.4" />
+                    <path d="M99 200 Q70 226 67 248 Q98 261 130 255 Q162 261 193 248 Q190 226 161 200 Z" fill="url(#balletGrad)" stroke="#CFA3CE" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M72 244 Q90 256 108 248 Q130 258 152 248 Q170 256 188 244" fill="none" stroke="#FFFDFB" stroke-width="2.5" opacity="0.85" />
+                    <path d="M116 178 L144 190 M144 178 L116 190" stroke="#D98FB9" stroke-width="1.6" />
+                    <circle cx="130" cy="202" r="4" fill="#F29BC0" />
                   </g>
                 </g>
 
-                <!-- Outfit 5：⚓ 學院水手服 -->
-                <g id="outfit-sailor" class="hidden">
-                  <!-- 深藍百褶裙 -->
-                  <path d="M96 206 L164 206 L184 253 Q130 260 76 253 Z" fill="#4E607D" stroke="#394861" stroke-width="1.5" stroke-linejoin="round" />
-                  <path d="M108 208 L96 254 M122 208 L118 256 M138 208 L142 256 M152 208 L164 254" stroke="#394861" stroke-width="1.6" opacity="0.7" />
-                  <!-- 米白水手上衣 -->
-                  <path d="M98 164 L162 164 L165 210 L95 210 Z" fill="#FAF6EE" stroke="#DDD3C0" stroke-width="1.4" />
-                  <!-- 水手領片與白滾邊 -->
-                  <path d="M99 164 L130 194 L161 164 L154 164 L130 185 L106 164 Z" fill="#4E607D" stroke="#394861" stroke-width="1.2" />
-                  <path d="M103 166 L130 190 L157 166" fill="none" stroke="#FAF6EE" stroke-width="1.4" />
-                  <!-- 莫蘭迪紅領結 -->
-                  <path d="M130 190 L118 184 L120 196 Z M130 190 L142 184 L140 196 Z" fill="#C9646E" stroke="#A14750" stroke-width="1" />
-                  <path d="M128 192 L123 207 M132 192 L137 207" stroke="#C9646E" stroke-width="3.2" stroke-linecap="round" />
-                  <circle cx="130" cy="190" r="3" fill="#B5525C" />
+                <!-- 吃太飽圓滾滾小肚子弧線（僅變胖時顯示） -->
+                <g id="layer-chubby-belly" class="hidden" opacity="0.55">
+                  <path d="M105 215 Q130 232 155 215" fill="none" stroke="#8C7B6E" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" />
                 </g>
 
-                <!-- Outfit 6：🐥 小黃鴨雨衣 -->
-                <g id="outfit-raincoat" class="hidden">
-                  <path d="M96 165 L164 165 L182 246 Q130 256 78 246 Z" fill="#F4D77B" stroke="#D1B04D" stroke-width="1.6" stroke-linejoin="round" />
-                  <path d="M108 165 Q130 180 152 165" fill="none" stroke="#D1B04D" stroke-width="2" />
-                  <line x1="130" y1="173" x2="130" y2="251" stroke="#D1B04D" stroke-width="1.6" />
-                  <!-- 米白鈕扣 -->
-                  <circle cx="130" cy="188" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
-                  <circle cx="130" cy="206" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
-                  <circle cx="130" cy="224" r="3.4" fill="#FFFDF7" stroke="#C9A844" stroke-width="1" />
-                  <!-- 小鴨鴨口袋 -->
-                  <path d="M142 214 L165 214 L164 233 Q153 238 143 233 Z" fill="#FCE59B" stroke="#D1B04D" stroke-width="1.2" />
-                  <circle cx="153.5" cy="222" r="5" fill="#F7C948" />
-                  <circle cx="152" cy="221" r="0.9" fill="#3B312B" />
-                  <circle cx="155" cy="221" r="0.9" fill="#3B312B" />
-                  <ellipse cx="153.5" cy="223.5" rx="2.4" ry="1.3" fill="#E68A3E" />
+                <!-- 5. 領飾層（共 6 種狀態） -->
+                <g id="layer-neck-front" filter="url(#crayonSoft)">
+                  <path d="M104 158 Q130 171 156 158 L159 171 Q130 184 101 171 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="2.4" stroke-linejoin="round" />
+                  <path d="M117 170 L143 170 L148 256 L130 270 L112 256 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="2.4" stroke-linejoin="round" />
+                  <text x="130" y="192" text-anchor="middle" fill="#332E2B" font-size="10.2" font-weight="700" letter-spacing="1.2" style="writing-mode: vertical-rl;">FOR LOVE</text>
                 </g>
 
-                <!-- Outfit 7：🫐 丹寧吊帶裙 -->
-                <g id="outfit-denim" class="hidden">
-                  <!-- 米白內搭上衣 -->
-                  <path d="M96 165 L164 165 L166 206 L94 206 Z" fill="#FAF6EE" stroke="#DDD3C0" stroke-width="1.4" />
-                  <!-- 丹寧吊帶與胸前口袋 -->
-                  <rect x="106" y="165" width="9" height="32" rx="3" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.2" />
-                  <rect x="145" y="165" width="9" height="32" rx="3" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.2" />
-                  <path d="M101 188 L159 188 L164 208 L96 208 Z" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.4" />
-                  <!-- 丹寧裙襬 -->
-                  <path d="M96 208 L164 208 L180 253 Q130 260 80 253 Z" fill="url(#denimSoft)" stroke="#5E7996" stroke-width="1.5" stroke-linejoin="round" />
-                  <!-- 古銅小圓扣與縫線 -->
-                  <circle cx="110.5" cy="193" r="2.8" fill="#D9A85B" stroke="#9A7032" stroke-width="0.9" />
-                  <circle cx="149.5" cy="193" r="2.8" fill="#D9A85B" stroke="#9A7032" stroke-width="0.9" />
-                  <rect x="119" y="198" width="22" height="16" rx="4" fill="#7D98B5" stroke="#5E7996" stroke-width="1.1" />
-                </g>
-              </g>
-
-              <!-- 5. 領飾層（前方垂墜 FOR LOVE 絲巾 / 蕾絲小領巾） -->
-              <g id="layer-neck-front" filter="url(#crayonSoft)">
-                <path d="M104 158 Q130 171 156 158 L159 171 Q130 184 101 171 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="2.4" stroke-linejoin="round" />
-                <path d="M117 170 L143 170 L148 256 L130 270 L112 256 Z" fill="#F5F0E3" stroke="#332E2B" stroke-width="2.4" stroke-linejoin="round" />
-                <text x="130" y="192" text-anchor="middle" fill="#332E2B" font-size="10.2" font-weight="700" letter-spacing="1.2" style="writing-mode: vertical-rl;">FOR LOVE</text>
-              </g>
-
-              <g id="layer-neck-lace" class="hidden" filter="url(#crayonSoft)">
-                <path d="M102 162 Q108 176 116 171 Q123 182 130 175 Q137 182 144 171 Q152 176 158 162 Q130 170 102 162 Z" fill="#FFFDF8" stroke="#DFD2BE" stroke-width="1.4" />
-                <path d="M130 174 L122 170 L124 179 Z M130 174 L138 170 L136 179 Z" fill="#F0A5B0" stroke="#D17B87" stroke-width="0.9" />
-                <circle cx="130" cy="174" r="2.6" fill="#FFFDF8" stroke="#D17B87" stroke-width="0.9" />
-              </g>
-
-              <!-- 6. 高位立折雪納瑞毛絨小耳朵 -->
-              <g id="layer-ears" filter="url(#fluffyFur)">
-                <g id="ear-left">
-                  <path d="M107 64 C96 46, 78 43, 70 57 C64 68, 72 86, 86 90 C94 86, 98 76, 107 64 Z" fill="#857E77" opacity="0.72" />
-                  <path d="M104 64 C94 44, 75 42, 66 56 C59 67, 56 83, 63 93 C70 100, 84 93, 91 80 C95 73, 100 69, 104 64 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
-                  <path d="M72 84 C79 86, 87 80, 93 71" fill="none" stroke="#6E6760" stroke-width="2.5" stroke-linecap="round" opacity="0.38" />
-                </g>
-                <g id="ear-right">
-                  <path d="M153 64 C164 46, 182 43, 190 57 C196 68, 188 86, 174 90 C166 86, 162 76, 153 64 Z" fill="#857E77" opacity="0.72" />
-                  <path d="M156 64 C166 44, 185 42, 194 56 C201 67, 204 83, 197 93 C190 100, 176 93, 169 80 C165 73, 160 69, 156 64 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
-                  <path d="M188 84 C181 86, 173 80, 167 71" fill="none" stroke="#6E6760" stroke-width="2.5" stroke-linecap="round" opacity="0.38" />
-                </g>
-              </g>
-
-              <!-- 7. 經典微長梨形毛絨布偶頭型 + 細碎捲毛筆觸 -->
-              <g id="layer-head">
-                <path d="M91 84 C91 53, 169 53, 169 84 C169 103, 171 121, 163 139 C156 154, 144 161, 130 161 C116 161, 104 154, 97 139 C89 121, 91 103, 91 84 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.6" filter="url(#fluffyFur)" />
-                <ellipse cx="124" cy="72" rx="26" ry="12" fill="#D2CCC5" opacity="0.42" filter="url(#blushBlur)" />
-                <g stroke="#7F776F" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.35">
-                  <path d="M108 64 Q112 60 116 64 Q120 61 123 65" />
-                  <path d="M138 63 Q142 60 146 65 Q150 62 153 66" />
-                  <path d="M96 96 Q100 92 102 98 M164 96 Q160 92 158 98" />
-                </g>
-              </g>
-
-              <!-- 8. 統一象牙米白色眉毛與圓潤吻部（顏色完全一致） -->
-              <g id="layer-muzzle-brows">
-                <path d="M102 132 C102 116, 158 116, 158 132 C159 147, 148 159, 130 159 C112 159, 101 147, 102 132 Z" fill="url(#ivoryCream)" filter="url(#softFeather)" />
-                <path d="M98 88 Q108 81 119 85 Q120 91 115 93 Q105 91 98 94 Z" fill="url(#ivoryCream)" filter="url(#fluffyFur)" />
-                <path d="M162 88 Q152 81 141 85 Q140 91 145 93 Q155 91 162 94 Z" fill="url(#ivoryCream)" filter="url(#fluffyFur)" />
-              </g>
-
-              <!-- 9. 五官與常駐柔和粉紅腮紅 -->
-              <g id="layer-face-features">
-                <g id="blush-group" opacity="0.62" style="transition: opacity 0.25s ease;" filter="url(#blushBlur)">
-                  <ellipse cx="100" cy="118" rx="11" ry="6.5" fill="#F2A8B2" />
-                  <ellipse cx="160" cy="118" rx="11" ry="6.5" fill="#F2A8B2" />
-                </g>
-
-                <!-- 一般睜眼 -->
-                <g id="eyes-normal">
-                  <circle cx="106" cy="106" r="5.8" fill="#262220" />
-                  <circle cx="104.2" cy="104" r="1.9" fill="#FFFDF9" opacity="0.92" />
-                  <circle cx="154" cy="106" r="5.8" fill="#262220" />
-                  <circle cx="152.2" cy="104" r="1.9" fill="#FFFDF9" opacity="0.92" />
-                </g>
-                <!-- 開心彎眼 (^ ^) -->
-                <g id="eyes-happy" class="hidden" stroke="#262220" stroke-width="2.6" stroke-linecap="round" fill="none">
-                  <path d="M99 108 Q106 99 113 108" />
-                  <path d="M147 108 Q154 99 161 108" />
-                </g>
-                <!-- 睡覺閉眼 (u u) -->
-                <g id="eyes-sleep" class="hidden" stroke="#262220" stroke-width="2.4" stroke-linecap="round" fill="none">
-                  <path d="M99 106 Q106 113 113 106" />
-                  <path d="M147 106 Q154 113 161 106" />
-                </g>
-
-                <!-- 小黑縫線鼻與淡笑小嘴 -->
-                <path d="M124.5 134 Q130 130 135.5 134 Q134 140 130 140 Q126 140 124.5 134 Z" fill="#262220" />
-                <circle cx="128.4" cy="133.6" r="1.2" fill="#FFFFFF" opacity="0.45" />
-                <path d="M127 145.5 Q130 147.8 133 145.5" stroke="#8C8275" stroke-width="1.4" stroke-linecap="round" fill="none" />
-
-                <!-- 丟接球叼球狀態 -->
-                <g id="mouth-ball" class="hidden" transform="translate(130, 151)">
-                  <circle cx="0" cy="0" r="11" fill="#CEE56D" stroke="#88A338" stroke-width="1.8" />
-                  <path d="M-7 -5 Q0 0 -7 5 M7 -5 Q0 0 7 5" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85" />
-                </g>
-              </g>
-
-              <!-- 10. 頭飾配件層（完整保留頂部空間，絕不裁切！） -->
-              <g id="layer-accessories" filter="url(#crayonSoft)">
-                <!-- 1. 🌙 完整修復版：星空睡帽 -->
-                <g id="acc-sleepcap" class="hidden">
-                  <!-- 彎彎垂向右側的粉藍尖帽本體 -->
-                  <path d="M94 64 C97 26, 134 10, 166 20 C184 26, 194 42, 193 58 C184 48, 174 44, 165 48 C163 54, 164 60, 166 64 Z" fill="url(#pajamaBlue)" stroke="#7A96BB" stroke-width="1.6" stroke-linejoin="round" />
-                  <!-- 帽身淡黃小星星印花 -->
-                  <circle cx="122" cy="36" r="2.6" fill="#FBE89B" />
-                  <circle cx="145" cy="27" r="2.2" fill="#FBE89B" />
-                  <circle cx="164" cy="34" r="2.5" fill="#FBE89B" />
-                  <circle cx="136" cy="46" r="1.8" fill="#FFFDF7" opacity="0.85" />
-                  <!-- 蓬鬆米白針織帽緣 -->
-                  <rect x="89" y="55" width="82" height="16" rx="8" fill="#FAF6EE" stroke="#DDD3C2" stroke-width="1.5" />
-                  <path d="M104 56 L104 70 M118 56 L118 70 M132 56 L132 70 M146 56 L146 70 M158 56 L158 70" stroke="#E5DCCB" stroke-width="1.4" />
-                  <!-- 垂墜毛絨白球 -->
-                  <circle cx="195" cy="60" r="8.5" fill="#FFFDF8" stroke="#DDD3C2" stroke-width="1.5" />
-                </g>
-
-                <!-- 2. 🎀 奶茶蝴蝶結 -->
-                <g id="acc-bow" class="hidden" transform="translate(158, 60) rotate(18)">
-                  <path d="M0 0 L-15 -10 L-12 10 Z" fill="#DFB89A" stroke="#BA8E6E" stroke-width="1.3" />
-                  <path d="M0 0 L15 -10 L12 10 Z" fill="#DFB89A" stroke="#BA8E6E" stroke-width="1.3" />
-                  <circle cx="0" cy="0" r="4.5" fill="#F2D9C4" stroke="#BA8E6E" stroke-width="1.2" />
-                </g>
-
-                <!-- 3. 🕶️ 愛心墨鏡 -->
-                <g id="acc-glasses" class="hidden">
-                  <path d="M92 104 C92 97, 103 97, 106 102 C109 97, 120 97, 120 104 C120 113, 106 120, 106 120 C106 120, 92 113, 92 104 Z" fill="#3D3234" stroke="#F2B3BD" stroke-width="2.2" opacity="0.92" />
-                  <path d="M140 104 C140 97, 151 97, 154 102 C157 97, 168 97, 168 104 C168 113, 154 120, 154 120 C154 120, 140 113, 140 104 Z" fill="#3D3234" stroke="#F2B3BD" stroke-width="2.2" opacity="0.92" />
-                  <line x1="120" y1="105" x2="140" y2="105" stroke="#F2B3BD" stroke-width="2.5" />
-                </g>
-
-                <!-- 4. 🎨 焦糖貝雷帽 -->
-                <g id="acc-beret" class="hidden" transform="translate(130, 56) rotate(-7)">
-                  <path d="M-38 8 C-42 -12, -14 -22, 10 -20 C34 -18, 46 -4, 38 10 C18 14, -18 14, -38 8 Z" fill="#B67D52" stroke="#8C5B38" stroke-width="1.6" />
-                  <path d="M2 -20 Q6 -28 11 -27" stroke="#8C5B38" stroke-width="3" stroke-linecap="round" fill="none" />
-                  <path d="M-34 8 Q0 14 34 9" stroke="#8C5B38" stroke-width="2.2" fill="none" opacity="0.6" />
-                </g>
-
-                <!-- 5. 🌸 雛菊花環 -->
-                <g id="acc-flower" class="hidden">
-                  <path d="M96 63 Q130 53 164 63" fill="none" stroke="#8BB082" stroke-width="3.2" stroke-linecap="round" />
-                  <g transform="translate(106, 61)">
-                    <circle cx="0" cy="-4.5" r="3.2" fill="#FFFDF8" />
-                    <circle cx="4.5" cy="0" r="3.2" fill="#FFFDF8" />
-                    <circle cx="0" cy="4.5" r="3.2" fill="#FFFDF8" />
-                    <circle cx="-4.5" cy="0" r="3.2" fill="#FFFDF8" />
-                    <circle cx="0" cy="0" r="2.8" fill="#F6D068" />
-                  </g>
-                  <g transform="translate(130, 56)">
-                    <circle cx="0" cy="-5" r="3.5" fill="#FBE1E6" />
-                    <circle cx="5" cy="0" r="3.5" fill="#FBE1E6" />
-                    <circle cx="0" cy="5" r="3.5" fill="#FBE1E6" />
-                    <circle cx="-5" cy="0" r="3.5" fill="#FBE1E6" />
-                    <circle cx="0" cy="0" r="3" fill="#F6D068" />
-                  </g>
-                  <g transform="translate(154, 61)">
-                    <circle cx="0" cy="-4.5" r="3.2" fill="#FFFDF8" />
-                    <circle cx="4.5" cy="0" r="3.2" fill="#FFFDF8" />
-                    <circle cx="0" cy="4.5" r="3.2" fill="#FFFDF8" />
-                    <circle cx="-4.5" cy="0" r="3.2" fill="#FFFDF8" />
-                    <circle cx="0" cy="0" r="2.8" fill="#F6D068" />
+                <g id="layer-neck-pinkBow" class="hidden" filter="url(#crayonSoft)">
+                  <path d="M108 164 Q130 174 152 164" fill="none" stroke="#F49AB8" stroke-width="4.5" stroke-linecap="round" />
+                  <g transform="translate(130, 171)">
+                    <path d="M0 0 L-16 -9 L-13 9 Z M0 0 L16 -9 L13 9 Z" fill="#F8A8C2" stroke="#DC759A" stroke-width="1.3" />
+                    <circle cx="0" cy="0" r="4.5" fill="#FCD3E1" stroke="#DC759A" stroke-width="1.1" />
                   </g>
                 </g>
-              </g>
-            </svg>
+
+                <g id="layer-neck-lace" class="hidden" filter="url(#crayonSoft)">
+                  <path d="M102 162 Q108 176 116 171 Q123 182 130 175 Q137 182 144 171 Q152 176 158 162 Q130 170 102 162 Z" fill="#FFFDF8" stroke="#DFD2BE" stroke-width="1.4" />
+                  <path d="M130 174 L122 170 L124 179 Z M130 174 L138 170 L136 179 Z" fill="#F49AB8" stroke="#D17B87" stroke-width="0.9" />
+                  <circle cx="130" cy="174" r="2.6" fill="#FFFDF8" stroke="#D17B87" stroke-width="0.9" />
+                </g>
+
+                <g id="layer-neck-pearl" class="hidden">
+                  <g fill="#FFFDFB" stroke="#D9CFC3" stroke-width="0.9">
+                    <circle cx="107" cy="166" r="3.4" /><circle cx="115" cy="171" r="3.4" /><circle cx="123" cy="174" r="3.4" />
+                    <circle cx="137" cy="174" r="3.4" /><circle cx="145" cy="171" r="3.4" /><circle cx="153" cy="166" r="3.4" />
+                  </g>
+                  <path d="M130 176 C130 173, 125 172, 124.5 176 C124 180, 130 184, 130 184 C130 184, 136 180, 135.5 176 C135 172, 130 173, 130 176 Z" fill="#F59BB6" stroke="#D6708F" stroke-width="1" />
+                </g>
+
+                <!-- 6. 高位立折雪納瑞毛絨小耳朵 -->
+                <g id="layer-ears" filter="url(#fluffyFur)">
+                  <g id="ear-left">
+                    <path d="M107 64 C96 46, 78 43, 70 57 C64 68, 72 86, 86 90 C94 86, 98 76, 107 64 Z" fill="#857E77" opacity="0.72" />
+                    <path d="M104 64 C94 44, 75 42, 66 56 C59 67, 56 83, 63 93 C70 100, 84 93, 91 80 C95 73, 100 69, 104 64 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M72 84 C79 86, 87 80, 93 71" fill="none" stroke="#6E6760" stroke-width="2.5" stroke-linecap="round" opacity="0.38" />
+                  </g>
+                  <g id="ear-right">
+                    <path d="M153 64 C164 46, 182 43, 190 57 C196 68, 188 86, 174 90 C166 86, 162 76, 153 64 Z" fill="#857E77" opacity="0.72" />
+                    <path d="M156 64 C166 44, 185 42, 194 56 C201 67, 204 83, 197 93 C190 100, 176 93, 169 80 C165 73, 160 69, 156 64 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M188 84 C181 86, 173 80, 167 71" fill="none" stroke="#6E6760" stroke-width="2.5" stroke-linecap="round" opacity="0.38" />
+                  </g>
+                </g>
+
+                <!-- 7. 經典微長梨形毛絨布偶頭型 -->
+                <g id="layer-head">
+                  <path d="M91 84 C91 53, 169 53, 169 84 C169 103, 171 121, 163 139 C156 154, 144 161, 130 161 C116 161, 104 154, 97 139 C89 121, 91 103, 91 84 Z" fill="url(#furGray)" stroke="#7E766E" stroke-width="1.6" filter="url(#fluffyFur)" />
+                  <ellipse cx="124" cy="72" rx="26" ry="12" fill="#D2CCC5" opacity="0.42" filter="url(#blushBlur)" />
+                  <g stroke="#7F776F" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.35">
+                    <path d="M108 64 Q112 60 116 64 Q120 61 123 65" />
+                    <path d="M138 63 Q142 60 146 65 Q150 62 153 66" />
+                    <path d="M96 96 Q100 92 102 98 M164 96 Q160 92 158 98" />
+                  </g>
+                </g>
+
+                <!-- 8. 統一象牙米白色眉毛與圓潤吻部（色號完全一致） -->
+                <g id="layer-muzzle-brows">
+                  <path d="M102 132 C102 116, 158 116, 158 132 C159 147, 148 159, 130 159 C112 159, 101 147, 102 132 Z" fill="url(#ivoryCream)" filter="url(#softFeather)" />
+                  <path d="M98 88 Q108 81 119 85 Q120 91 115 93 Q105 91 98 94 Z" fill="url(#ivoryCream)" filter="url(#fluffyFur)" />
+                  <path d="M162 88 Q152 81 141 85 Q140 91 145 93 Q155 91 162 94 Z" fill="url(#ivoryCream)" filter="url(#fluffyFur)" />
+                </g>
+
+                <!-- 9. 五官與常駐柔和粉紅腮紅 -->
+                <g id="layer-face-features">
+                  <g id="blush-group" opacity="0.62" style="transition: opacity 0.25s ease;" filter="url(#blushBlur)">
+                    <ellipse cx="100" cy="118" rx="11" ry="6.5" fill="#F2A8B2" />
+                    <ellipse cx="160" cy="118" rx="11" ry="6.5" fill="#F2A8B2" />
+                  </g>
+
+                  <!-- 一般睜眼 -->
+                  <g id="eyes-normal">
+                    <circle cx="106" cy="106" r="5.8" fill="#262220" />
+                    <circle cx="104.2" cy="104" r="1.9" fill="#FFFDF9" opacity="0.92" />
+                    <circle cx="154" cy="106" r="5.8" fill="#262220" />
+                    <circle cx="152.2" cy="104" r="1.9" fill="#FFFDF9" opacity="0.92" />
+                  </g>
+                  <!-- 開心彎眼 (^ ^) -->
+                  <g id="eyes-happy" class="hidden" stroke="#262220" stroke-width="2.6" stroke-linecap="round" fill="none">
+                    <path d="M99 108 Q106 99 113 108" />
+                    <path d="M147 108 Q154 99 161 108" />
+                  </g>
+                  <!-- 睡覺閉眼 (u u) -->
+                  <g id="eyes-sleep" class="hidden" stroke="#262220" stroke-width="2.4" stroke-linecap="round" fill="none">
+                    <path d="M99 106 Q106 113 113 106" />
+                    <path d="M147 106 Q154 113 161 106" />
+                  </g>
+                  <!-- 餓扁委屈眼 + 流汗 -->
+                  <g id="eyes-hungry" class="hidden">
+                    <path d="M100 109 Q106 103 112 107" stroke="#262220" stroke-width="2.3" stroke-linecap="round" fill="none" />
+                    <path d="M160 109 Q154 103 148 107" stroke="#262220" stroke-width="2.3" stroke-linecap="round" fill="none" />
+                    <path d="M170 86 Q175 94 170 98 Q165 94 170 86 Z" fill="#89C9E8" stroke="#5EA6C9" stroke-width="1" />
+                  </g>
+
+                  <!-- 小黑縫線鼻與淡笑小嘴 -->
+                  <path d="M124.5 134 Q130 130 135.5 134 Q134 140 130 140 Q126 140 124.5 134 Z" fill="#262220" />
+                  <circle cx="128.4" cy="133.6" r="1.2" fill="#FFFFFF" opacity="0.45" />
+                  <path d="M127 145.5 Q130 147.8 133 145.5" stroke="#8C8275" stroke-width="1.4" stroke-linecap="round" fill="none" />
+
+                  <!-- 丟接球叼球狀態 -->
+                  <g id="mouth-ball" class="hidden" transform="translate(130, 151)">
+                    <circle cx="0" cy="0" r="11" fill="#CEE56D" stroke="#88A338" stroke-width="1.8" />
+                    <path d="M-7 -5 Q0 0 -7 5 M7 -5 Q0 0 7 5" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85" />
+                  </g>
+                </g>
+
+                <!-- 10. 髒髒泥漬與嗡嗡飛舞的小蒼蠅（clean <= 35 時顯示） -->
+                <g id="layer-dirty-flies" class="hidden">
+                  <!-- 臉與身上咖啡灰泥漬 -->
+                  <g fill="#7A6552" opacity="0.52" filter="url(#blushBlur)">
+                    <ellipse cx="114" cy="126" rx="7" ry="4.5" />
+                    <ellipse cx="148" cy="96" rx="5.5" ry="4" />
+                    <ellipse cx="116" cy="214" rx="8" ry="5" />
+                    <ellipse cx="148" cy="232" rx="7" ry="4.5" />
+                  </g>
+                  <!-- 淡淡臭味波浪線 -->
+                  <g stroke="#92A178" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.72">
+                    <path d="M70 142 Q66 134 71 126 Q76 118 71 110" />
+                    <path d="M192 138 Q196 130 191 122 Q186 114 191 106" />
+                  </g>
+                  <!-- 3 隻繞圈飛舞的可愛小蒼蠅 -->
+                  <g class="fly-orbit-1" transform="translate(56, 82)">
+                    <ellipse cx="-3" cy="-3" rx="3.5" ry="2" fill="#FFFFFF" opacity="0.85" transform="rotate(-25)" />
+                    <ellipse cx="3" cy="-3" rx="3.5" ry="2" fill="#FFFFFF" opacity="0.85" transform="rotate(25)" />
+                    <ellipse cx="0" cy="1" rx="3.2" ry="2.6" fill="#3B3532" />
+                  </g>
+                  <g class="fly-orbit-2" transform="translate(202, 92)">
+                    <ellipse cx="-3" cy="-3" rx="3.5" ry="2" fill="#FFFFFF" opacity="0.85" transform="rotate(-25)" />
+                    <ellipse cx="3" cy="-3" rx="3.5" ry="2" fill="#FFFFFF" opacity="0.85" transform="rotate(25)" />
+                    <ellipse cx="0" cy="1" rx="3.2" ry="2.6" fill="#3B3532" />
+                  </g>
+                  <g class="fly-orbit-3" transform="translate(184, 152)">
+                    <ellipse cx="-3" cy="-3" rx="3" ry="1.8" fill="#FFFFFF" opacity="0.85" transform="rotate(-25)" />
+                    <ellipse cx="3" cy="-3" rx="3" ry="1.8" fill="#FFFFFF" opacity="0.85" transform="rotate(25)" />
+                    <ellipse cx="0" cy="1" rx="2.8" ry="2.2" fill="#3B3532" />
+                  </g>
+                </g>
+
+                <!-- 11. 頭飾配件層（粉紅蝴蝶結 ＋ 完整星空睡帽 ＋ 更多可愛頭飾） -->
+                <g id="layer-accessories" filter="url(#crayonSoft)">
+                  <!-- 🎀 粉紅蝴蝶結（甜美粉紅色！） -->
+                  <g id="acc-bow" class="hidden" transform="translate(158, 60) rotate(18)">
+                    <path d="M0 0 L-16 -11 L-13 11 Z" fill="#F8A8C2" stroke="#D96B91" stroke-width="1.4" />
+                    <path d="M0 0 L16 -11 L13 11 Z" fill="#F8A8C2" stroke="#D96B91" stroke-width="1.4" />
+                    <circle cx="0" cy="0" r="4.8" fill="#FCD6E3" stroke="#D96B91" stroke-width="1.3" />
+                  </g>
+
+                  <!-- 🌙 完整修復版：星空睡帽 -->
+                  <g id="acc-sleepCap" class="hidden">
+                    <path d="M94 64 C97 26, 134 10, 166 20 C184 26, 194 42, 193 58 C184 48, 174 44, 165 48 C163 54, 164 60, 166 64 Z" fill="url(#pajamaBlue)" stroke="#7A96BB" stroke-width="1.6" stroke-linejoin="round" />
+                    <circle cx="122" cy="36" r="2.6" fill="#FBE89B" />
+                    <circle cx="145" cy="27" r="2.2" fill="#FBE89B" />
+                    <circle cx="164" cy="34" r="2.5" fill="#FBE89B" />
+                    <rect x="89" y="55" width="82" height="16" rx="8" fill="#FAF6EE" stroke="#DDD3C2" stroke-width="1.5" />
+                    <circle cx="195" cy="60" r="8.5" fill="#FFFDF8" stroke="#DDD3C2" stroke-width="1.5" />
+                  </g>
+
+                  <!-- 🕶️ 愛心墨鏡 -->
+                  <g id="acc-glasses" class="hidden">
+                    <path d="M92 104 C92 97, 103 97, 106 102 C109 97, 120 97, 120 104 C120 113, 106 120, 106 120 C106 120, 92 113, 92 104 Z" fill="#3D3234" stroke="#F49AB8" stroke-width="2.2" opacity="0.92" />
+                    <path d="M140 104 C140 97, 151 97, 154 102 C157 97, 168 97, 168 104 C168 113, 154 120, 154 120 C154 120, 140 113, 140 104 Z" fill="#3D3234" stroke="#F49AB8" stroke-width="2.2" opacity="0.92" />
+                    <line x1="120" y1="105" x2="140" y2="105" stroke="#F49AB8" stroke-width="2.5" />
+                  </g>
+
+                  <!-- 🎨 焦糖貝雷帽 -->
+                  <g id="acc-beret" class="hidden" transform="translate(130, 56) rotate(-7)">
+                    <path d="M-38 8 C-42 -12, -14 -22, 10 -20 C34 -18, 46 -4, 38 10 C18 14, -18 14, -38 8 Z" fill="#B67D52" stroke="#8C5B38" stroke-width="1.6" />
+                    <path d="M2 -20 Q6 -28 11 -27" stroke="#8C5B38" stroke-width="3" stroke-linecap="round" fill="none" />
+                  </g>
+
+                  <!-- 🌸 雛菊花環 -->
+                  <g id="acc-flower" class="hidden">
+                    <path d="M96 63 Q130 53 164 63" fill="none" stroke="#8BB082" stroke-width="3.2" stroke-linecap="round" />
+                    <g transform="translate(106, 61)">
+                      <circle cx="0" cy="-4.5" r="3.2" fill="#FFFDF8" /><circle cx="4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                      <circle cx="0" cy="4.5" r="3.2" fill="#FFFDF8" /><circle cx="-4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                      <circle cx="0" cy="0" r="2.8" fill="#F6D068" />
+                    </g>
+                    <g transform="translate(130, 56)">
+                      <circle cx="0" cy="-5" r="3.5" fill="#FBE1E6" /><circle cx="5" cy="0" r="3.5" fill="#FBE1E6" />
+                      <circle cx="0" cy="5" r="3.5" fill="#FBE1E6" /><circle cx="-5" cy="0" r="3.5" fill="#FBE1E6" />
+                      <circle cx="0" cy="0" r="3" fill="#F6D068" />
+                    </g>
+                    <g transform="translate(154, 61)">
+                      <circle cx="0" cy="-4.5" r="3.2" fill="#FFFDF8" /><circle cx="4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                      <circle cx="0" cy="4.5" r="3.2" fill="#FFFDF8" /><circle cx="-4.5" cy="0" r="3.2" fill="#FFFDF8" />
+                      <circle cx="0" cy="0" r="2.8" fill="#F6D068" />
+                    </g>
+                  </g>
+
+                  <!-- 👑 迷你小皇冠 -->
+                  <g id="acc-crown" class="hidden" transform="translate(130, 54)">
+                    <path d="M-18 8 L-21 -8 L-9 0 L0 -13 L9 0 L21 -8 L18 8 Z" fill="#F6D365" stroke="#C89D32" stroke-width="1.5" stroke-linejoin="round" />
+                    <circle cx="0" cy="2" r="2.6" fill="#F28AA8" />
+                    <circle cx="-11" cy="3" r="2" fill="#9BC7E8" />
+                    <circle cx="11" cy="3" r="2" fill="#9BC7E8" />
+                  </g>
+
+                  <!-- 🐰 軟萌兔耳朵 -->
+                  <g id="acc-bunnyEars" class="hidden">
+                    <path d="M108 58 C100 32, 102 10, 112 10 C121 10, 123 32, 119 56 Z" fill="#FFFDF9" stroke="#D9CFC3" stroke-width="1.5" />
+                    <path d="M111 52 C107 34, 108 19, 112 19 C116 19, 117 34, 115 51 Z" fill="#FAD2E0" />
+                    <path d="M152 58 C160 32, 158 10, 148 10 C139 10, 137 32, 141 56 Z" fill="#FFFDF9" stroke="#D9CFC3" stroke-width="1.5" />
+                    <path d="M149 52 C153 34, 152 19, 148 19 C144 19, 143 34, 145 51 Z" fill="#FAD2E0" />
+                  </g>
+
+                  <!-- 🍓 草莓小髮夾 -->
+                  <g id="acc-strawberryClip" class="hidden" transform="translate(154, 62) rotate(16)">
+                    <path d="M0 -8 C9 -8, 10 3, 0 11 C-10 3, -9 -8, 0 -8 Z" fill="#E86B7C" stroke="#B84B5A" stroke-width="1.2" />
+                    <path d="M-5 -8 L0 -4 L5 -8 L0 -12 Z" fill="#77AA6B" />
+                    <circle cx="-2.5" cy="-1" r="1" fill="#FBE5B0" />
+                    <circle cx="2.5" cy="1" r="1" fill="#FBE5B0" />
+                    <circle cx="0" cy="5" r="1" fill="#FBE5B0" />
+                  </g>
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
 
-        <!-- 螢幕內彈出選單（餵食 / 玩耍 / 換裝 / 重置確認） -->
-        <div id="overlayPanel" class="hidden absolute bottom-2 left-2 right-2 z-30 bg-[#FFFDFA]/97 border-2 border-[#D9CBB9] rounded-2xl p-3 shadow-xl">
+        <!-- 100% 不透明實色彈出選單（餵食 / 洗澡與泡澡球 / 玩耍 / 大衣櫃 / 重置確認） -->
+        <div id="overlayPanel" class="hidden solid-panel absolute bottom-2 left-2 right-2 z-40 rounded-2xl p-3">
           <div class="flex items-center justify-between mb-2">
             <span id="panelTitle" class="text-xs font-bold text-[#5E4E42]">選單</span>
-            <button id="panelCloseBtn" class="text-[11px] font-bold text-[#8A7768] bg-[#F1E8DA] px-2.5 py-0.5 rounded-full cursor-pointer">關閉</button>
+            <button id="panelCloseBtn" class="text-[11px] font-bold text-[#5E4E42] bg-[#EFE5D7] hover:bg-[#E5D7C4] px-2.5 py-0.5 rounded-full cursor-pointer">關閉</button>
           </div>
           <div id="panelBody"></div>
+        </div>
+
+        <!-- 泡澡球開箱閃亮驚喜卡（100% 不透明實色） -->
+        <div id="toyRevealModal" class="hidden solid-panel absolute inset-x-4 top-1/2 -translate-y-1/2 z-50 rounded-3xl p-4 text-center">
+          <div class="text-xs font-bold text-[#C66E7A] mb-1">✨ 泡澡球溶化出小玩具了！ ✨</div>
+          <div id="revealToyIcon" class="text-5xl my-2">🐥</div>
+          <div id="revealToyName" class="text-base font-bold text-[#5E4E42]">小黃鴨鴨</div>
+          <div id="revealToySub" class="text-[11px] text-[#8A7768] mt-1 mb-3">已擺放在小灰身後的地板上囉！</div>
+          <button id="revealCloseBtn" class="px-5 py-1.5 rounded-full bg-[#DF939F] text-white text-xs font-bold shadow cursor-pointer">太棒了！</button>
         </div>
       </div>
     </div>
 
     <!-- 5 個主要功能鍵 -->
-    <section class="relative z-10 grid grid-cols-5 gap-1.5 mt-3.5 px-0.5">
+    <section class="relative z-10 grid grid-cols-5 gap-1.5 mt-3 px-0.5">
       <button data-act="feed" class="action-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold">
         <span class="text-base leading-none mb-1">🍇</span><span>餵食</span>
       </button>
@@ -1004,12 +1230,12 @@
         <span id="sleepBtnIcon" class="text-base leading-none mb-1">🌙</span><span id="sleepBtnText">睡覺</span>
       </button>
       <button data-act="dress" class="action-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold">
-        <span class="text-base leading-none mb-1">🧣</span><span>換裝</span>
+        <span class="text-base leading-none mb-1">🎀</span><span>換裝</span>
       </button>
     </section>
 
     <!-- 底部 3 顆實體感圓形按鈕 -->
-    <div class="relative z-10 flex items-center justify-center gap-7 mt-4">
+    <div class="relative z-10 flex items-center justify-center gap-7 mt-3.5">
       <button id="btnLeft" class="shell-round-btn w-12 h-12 text-base flex items-center justify-center" title="向左移動 / 餵食">◀</button>
       <button id="btnCenter" class="shell-round-btn w-14 h-14 text-sm flex items-center justify-center -mt-2 text-[#C96F7B]" title="摸摸小灰 / 丟球">摸</button>
       <button id="btnRight" class="shell-round-btn w-12 h-12 text-base flex items-center justify-center" title="向右移動 / 換裝">▶</button>
@@ -1018,19 +1244,22 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'little_grey_tamagotchi_v7';
+      const STORAGE_KEY = 'little_grey_tamagotchi_v8';
 
       const defaultState = {
-        hunger: 82,
+        hunger: 80,
         mood: 86,
         clean: 90,
         energy: 86,
+        weight: 50,            // 0~100 (<=30 消瘦, >=70 圓滾滾變胖)
+        coins: 120,            // 起始贈送 120 金幣
         bondLevel: 1,
         bondExp: 0,
         isSleeping: false,
-        outfit: 'bearVest',   // 'bearVest' | 'creamDress' | 'pajamas' | 'strawberry' | 'sailor' | 'raincoat' | 'denim'
-        neckwear: 'front',    // 'none' | 'front' | 'cape' | 'lace'
-        accessory: 'none',    // 'none' | 'sleepCap' | 'bow' | 'glasses' | 'beret' | 'flower'
+        outfit: 'bearVest',
+        neckwear: 'front',
+        accessory: 'bow',      // 預設戴上甜美粉紅蝴蝶結
+        collectedToys: [],     // 泡澡球開出的玩具 ID 陣列
         customPhoto: null,
         soundOn: true,
         lastSaved: Date.now()
@@ -1040,9 +1269,7 @@
       let eyeTimeout = null;
       let doodleTimeout = null;
       let activeWardrobeTab = 'outfits';
-
-      // 模式狀態：'idle' | 'hearts' | 'fetch'
-      let gameMode = 'idle';
+      let gameMode = 'idle'; // 'idle' | 'hearts' | 'fetch'
 
       // 接愛心小遊戲變數
       let mgScore = 0;
@@ -1055,37 +1282,54 @@
 
       // 丟接球小遊戲變數
       let fetchCount = 0;
+      let fetchCoinsEarned = 0;
       let fetchLoopId = null;
+      let fetchFallbackTimer = null;
+      let petXpx = 185;
       let ball = {
         phase: 'ready', // 'ready' | 'flying' | 'caught' | 'returning'
         x: 185,
         y: 332,
         vx: 0,
         vy: 0,
-        trailTick: 0,
-        dragging: false,
-        dragStartX: 0,
-        dragStartY: 0
+        trailTick: 0
       };
-      let petXpx = 185;
 
-      // Web Audio Context
+      // 10 款驚喜泡澡球小玩具與地板擺放座標
+      const TOY_CATALOG = [
+        { id: 'duck', icon: '🐥', name: '小黃鴨鴨', x: 14, y: 80, quote: '呱呱！小黃鴨鴨最可愛了汪！' },
+        { id: 'teddy', icon: '🧸', name: '迷你泰迪熊', x: 24, y: 86, quote: '抱著小泰迪熊一起滾來滾去♡' },
+        { id: 'yarn', icon: '🧶', name: '粉色毛線球', x: 86, y: 80, quote: '汪！毛線球滾得好快好好玩！' },
+        { id: 'dino', icon: '🦖', name: '薄荷小恐龍', x: 76, y: 86, quote: '吼嗚～跟小恐龍當好朋友！' },
+        { id: 'unicorn', icon: '🦄', name: '夢幻獨角獸', x: 10, y: 89, quote: '獨角獸亮晶晶的好夢幻喔✨' },
+        { id: 'mushroom', icon: '🍄', name: '紅點小蘑菇', x: 90, y: 89, quote: '軟軟的紅點蘑菇可以當小枕頭～' },
+        { id: 'star', icon: '⭐', name: '星星抱枕', x: 20, y: 76, quote: '抱著星星抱枕心情變超好！' },
+        { id: 'car', icon: '🚗', name: '迷你小紅車', x: 80, y: 76, quote: '叭叭！小紅車載小灰去兜風♪' },
+        { id: 'cupcake', icon: '🧁', name: '甜心杯子蛋糕', x: 31, y: 81, quote: '這個杯子蛋糕玩具不能吃喔汪！' },
+        { id: 'whale', icon: '🐳', name: '噴水小藍鯨', x: 69, y: 81, quote: '小藍鯨噴出涼涼的水花好開心！' }
+      ];
+
       let audioCtx = null;
 
       const el = {
         gameScreen: document.getElementById('gameScreen'),
         nightMoon: document.getElementById('nightMoon'),
+        floorToysLayer: document.getElementById('floorToysLayer'),
         speechBubble: document.getElementById('speechBubble'),
         fxLayer: document.getElementById('fxLayer'),
         petStage: document.getElementById('petStage'),
+        petBodyShape: document.getElementById('petBodyShape'),
         petAnimWrap: document.getElementById('petAnimWrap'),
         petSvg: document.getElementById('pet-svg'),
         petPhoto: document.getElementById('pet-photo'),
         headerLevelBadge: document.getElementById('headerLevelBadge'),
+        coinBadge: document.getElementById('coinBadge'),
         topPhotoBtn: document.getElementById('topPhotoBtn'),
         soundToggleBtn: document.getElementById('soundToggleBtn'),
+        cornerResetBtn: document.getElementById('cornerResetBtn'),
         photoInput: document.getElementById('photoInput'),
         bondLevelText: document.getElementById('bondLevelText'),
+        bodyStatusBadge: document.getElementById('bodyStatusBadge'),
         bondExpText: document.getElementById('bondExpText'),
         hungerVal: document.getElementById('hungerVal'),
         moodVal: document.getElementById('moodVal'),
@@ -1101,36 +1345,31 @@
         panelTitle: document.getElementById('panelTitle'),
         panelBody: document.getElementById('panelBody'),
         panelCloseBtn: document.getElementById('panelCloseBtn'),
+        toyRevealModal: document.getElementById('toyRevealModal'),
+        revealToyIcon: document.getElementById('revealToyIcon'),
+        revealToyName: document.getElementById('revealToyName'),
+        revealToySub: document.getElementById('revealToySub'),
+        revealCloseBtn: document.getElementById('revealCloseBtn'),
         miniGameHud: document.getElementById('miniGameHud'),
         mgScore: document.getElementById('mgScore'),
         mgTime: document.getElementById('mgTime'),
         mgQuitBtn: document.getElementById('mgQuitBtn'),
         fetchHud: document.getElementById('fetchHud'),
         fetchCount: document.getElementById('fetchCount'),
+        fetchCoins: document.getElementById('fetchCoins'),
+        fetchActionWrap: document.getElementById('fetchActionWrap'),
         fetchThrowBtn: document.getElementById('fetchThrowBtn'),
         fetchQuitBtn: document.getElementById('fetchQuitBtn'),
         fetchBall: document.getElementById('fetchBall'),
         mouthBall: document.getElementById('mouth-ball'),
         layerHappyDoodles: document.getElementById('layer-happy-doodles'),
-        layerNeckCape: document.getElementById('layer-neck-cape'),
-        layerNeckFront: document.getElementById('layer-neck-front'),
-        layerNeckLace: document.getElementById('layer-neck-lace'),
-        outfitCreamDress: document.getElementById('outfit-cream-dress'),
-        outfitBearVest: document.getElementById('outfit-bear-vest'),
-        outfitPajamas: document.getElementById('outfit-pajamas'),
-        outfitStrawberry: document.getElementById('outfit-strawberry'),
-        outfitSailor: document.getElementById('outfit-sailor'),
-        outfitRaincoat: document.getElementById('outfit-raincoat'),
-        outfitDenim: document.getElementById('outfit-denim'),
+        layerChubbyBelly: document.getElementById('layer-chubby-belly'),
+        layerDirtyFlies: document.getElementById('layer-dirty-flies'),
         eyesNormal: document.getElementById('eyes-normal'),
         eyesHappy: document.getElementById('eyes-happy'),
         eyesSleep: document.getElementById('eyes-sleep'),
-        blushGroup: document.getElementById('blush-group'),
-        accSleepCap: document.getElementById('acc-sleepcap'),
-        accBow: document.getElementById('acc-bow'),
-        accGlasses: document.getElementById('acc-glasses'),
-        accBeret: document.getElementById('acc-beret'),
-        accFlower: document.getElementById('acc-flower')
+        eyesHungry: document.getElementById('eyes-hungry'),
+        blushGroup: document.getElementById('blush-group')
       };
 
       /* ================= 可愛小狗 Web Audio 合成音效 ================= */
@@ -1149,42 +1388,34 @@
         }
       }
 
-      // 可愛小狗「汪！」叫聲 (excited=true 時會「汪汪！」兩聲)
       function playBark(excited = false) {
         const ctx = ensureAudio();
         if (!ctx) return;
-
         const singleYip = (offset) => {
           const t = ctx.currentTime + offset;
           const osc = ctx.createOscillator();
           const filter = ctx.createBiquadFilter();
           const gain = ctx.createGain();
-
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(480, t);
           osc.frequency.exponentialRampToValueAtTime(880, t + 0.045);
           osc.frequency.exponentialRampToValueAtTime(370, t + 0.145);
-
           filter.type = 'bandpass';
           filter.frequency.setValueAtTime(980, t);
           filter.Q.setValueAtTime(2.6, t);
-
           gain.gain.setValueAtTime(0.001, t);
           gain.gain.linearRampToValueAtTime(0.16, t + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.155);
-
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(ctx.destination);
           osc.start(t);
           osc.stop(t + 0.165);
         };
-
         singleYip(0);
         if (excited) singleYip(0.17);
       }
 
-      // 被摸頭時撒嬌的小狗輕輕嚶嚶聲
       function playHappyWhine() {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1204,26 +1435,44 @@
         osc.stop(t + 0.27);
       }
 
-      // 跑跳聲
-      function playHop() {
+      function playCoin() {
         const ctx = ensureAudio();
         if (!ctx) return;
-        const t = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(320, t);
-        osc.frequency.exponentialRampToValueAtTime(560, t + 0.08);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.06, t + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.1);
+        [987.77, 1318.51].forEach((freq, idx) => {
+          const t = ctx.currentTime + idx * 0.08;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.08, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.22);
+        });
       }
 
-      // 丟球與彈跳聲
+      function playMagicChime() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const t = ctx.currentTime + idx * 0.1;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.38);
+        });
+      }
+
       function playThrow() {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1234,7 +1483,7 @@
         osc.frequency.setValueAtTime(280, t);
         osc.frequency.exponentialRampToValueAtTime(720, t + 0.12);
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.065, t + 0.02);
+        gain.gain.linearRampToValueAtTime(0.07, t + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -1260,7 +1509,6 @@
         osc.stop(t + 0.09);
       }
 
-      // 吃零食聲
       function playEat() {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1282,7 +1530,6 @@
         setTimeout(() => playBark(false), 380);
       }
 
-      // 洗澡泡泡啵啵聲
       function playBubble() {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1303,7 +1550,6 @@
         });
       }
 
-      // 晚安音樂盒
       function playSleep() {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1323,7 +1569,6 @@
         });
       }
 
-      // 輕柔按鈕 / 換裝音效
       function playClick(high = false) {
         const ctx = ensureAudio();
         if (!ctx) return;
@@ -1352,6 +1597,7 @@
           if (!raw) return { ...defaultState };
           const parsed = JSON.parse(raw);
           const merged = { ...defaultState, ...parsed };
+          if (!Array.isArray(merged.collectedToys)) merged.collectedToys = [];
           const elapsedMins = Math.min(180, Math.floor((Date.now() - (merged.lastSaved || Date.now())) / 60000));
           if (elapsedMins > 10) {
             const delta = Math.min(18, Math.floor(elapsedMins / 15));
@@ -1378,10 +1624,21 @@
         }
       }
 
+      function spendCoins(cost) {
+        if (state.coins < cost) {
+          playBounce();
+          say('金幣不夠囉，快去跟小灰玩遊戲賺金幣吧！');
+          return false;
+        }
+        state.coins -= cost;
+        return true;
+      }
+
       function setEyes(mode) {
         el.eyesNormal.classList.toggle('hidden', mode !== 'normal');
         el.eyesHappy.classList.toggle('hidden', mode !== 'happy');
         el.eyesSleep.classList.toggle('hidden', mode !== 'sleep');
+        el.eyesHungry.classList.toggle('hidden', mode !== 'hungry');
       }
 
       function showHappyDoodles(ms = 1200) {
@@ -1402,12 +1659,72 @@
         if (state.bondExp >= need) {
           state.bondExp -= need;
           state.bondLevel += 1;
+          state.coins += 25;
           playBark(true);
-          say(`汪汪！好感度升到 Lv.${state.bondLevel} 囉！`);
+          playCoin();
+          say(`汪汪！好感升到 Lv.${state.bondLevel}！獲得 🪙25`);
           spawnFloat('✨', 40, 115);
-          spawnFloat('💗', 60, 110);
+          spawnFloat('+25🪙', 60, 108);
           showHappyDoodles(1800);
         }
+      }
+
+      /* 渲染背景地板收集的小玩具 */
+      function renderFloorToys() {
+        el.floorToysLayer.innerHTML = '';
+        state.collectedToys.forEach(toyId => {
+          const toy = TOY_CATALOG.find(t => t.id === toyId);
+          if (!toy) return;
+          const btn = document.createElement('button');
+          btn.className = 'floor-toy-item';
+          btn.textContent = toy.icon;
+          btn.title = `點擊跟「${toy.name}」玩！`;
+          btn.style.left = `${toy.x}%`;
+          btn.style.top = `${toy.y}%`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playWithCollectedToy(toy);
+          });
+          el.floorToysLayer.appendChild(btn);
+        });
+      }
+
+      function playWithCollectedToy(toy) {
+        if (gameMode !== 'idle') return;
+        if (state.isSleeping) {
+          say('先讓我睡醒再玩小玩具嘛～');
+          return;
+        }
+        el.overlayPanel.classList.add('hidden');
+        playBark(true);
+        playCoin();
+
+        // 在小灰身旁顯示彈跳玩具
+        const pop = document.createElement('div');
+        pop.className = 'active-play-toy';
+        pop.textContent = toy.icon;
+        el.fxLayer.appendChild(pop);
+        setTimeout(() => pop.remove(), 1950);
+
+        state.mood = clamp(state.mood + 6);
+        state.weight = clamp(state.weight - 2);
+        state.coins += 3;
+        addExp(6);
+        setEyes('happy');
+        showHappyDoodles(1500);
+        triggerAnim('anim-happy', 1000);
+        spawnFloat('+3🪙', 70, 145);
+        spawnFloat('💗', 42, 120);
+        say(toy.quote);
+
+        clearTimeout(eyeTimeout);
+        eyeTimeout = setTimeout(() => {
+          eyeTimeout = null;
+          if (!state.isSleeping && gameMode === 'idle') updateUI();
+        }, 1250);
+
+        updateUI();
+        saveState();
       }
 
       function updateUI() {
@@ -1421,9 +1738,34 @@
         el.energyBar.style.width = `${state.energy}%`;
 
         el.headerLevelBadge.textContent = `Lv.${state.bondLevel}`;
-        el.bondLevelText.textContent = `💕 好感度 Lv.${state.bondLevel}`;
+        el.coinBadge.textContent = `🪙 ${state.coins}`;
+        el.bondLevelText.textContent = `💕 好感 Lv.${state.bondLevel}`;
         el.bondExpText.textContent = `EXP ${state.bondExp} / ${state.bondLevel * 100}`;
         el.soundToggleBtn.textContent = state.soundOn ? '🔊' : '🔇';
+
+        // 體型與清潔狀態判斷
+        const isDirty = state.clean <= 35;
+        const isSkinny = state.hunger <= 25 || state.weight <= 30;
+        const isChubby = !isSkinny && state.weight >= 70;
+
+        el.petBodyShape.classList.toggle('body-chubby', isChubby);
+        el.petBodyShape.classList.toggle('body-skinny', isSkinny);
+        el.layerChubbyBelly.classList.toggle('hidden', !isChubby);
+        el.layerDirtyFlies.classList.toggle('hidden', !isDirty);
+
+        if (isDirty) {
+          el.bodyStatusBadge.textContent = '髒髒有蒼蠅';
+          el.bodyStatusBadge.className = 'px-1.5 py-0 rounded-full text-[9px] bg-[#EFE3D5] text-[#8C6239]';
+        } else if (isSkinny) {
+          el.bodyStatusBadge.textContent = '餓瘦了';
+          el.bodyStatusBadge.className = 'px-1.5 py-0 rounded-full text-[9px] bg-[#FCE5E7] text-[#C05964]';
+        } else if (isChubby) {
+          el.bodyStatusBadge.textContent = '圓滾滾胖胖';
+          el.bodyStatusBadge.className = 'px-1.5 py-0 rounded-full text-[9px] bg-[#FFF0D6] text-[#B87624]';
+        } else {
+          el.bodyStatusBadge.textContent = '健康可愛';
+          el.bodyStatusBadge.className = 'px-1.5 py-0 rounded-full text-[9px] bg-[#E8F3E5] text-[#4E7A45]';
+        }
 
         if (state.isSleeping) {
           el.gameScreen.classList.add('night-mode');
@@ -1438,40 +1780,47 @@
           el.petAnimWrap.classList.remove('anim-sleep');
           el.sleepBtnIcon.textContent = '🌙';
           el.sleepBtnText.textContent = '睡覺';
-          if (!eyeTimeout && gameMode === 'idle') setEyes('normal');
+          if (!eyeTimeout && gameMode === 'idle') {
+            setEyes(isSkinny ? 'hungry' : 'normal');
+          }
         }
 
         if (state.customPhoto) {
           el.petPhoto.src = state.customPhoto;
           el.petPhoto.classList.remove('hidden');
           el.petSvg.classList.add('hidden');
-          el.topPhotoBtn.textContent = '🎨 切回插畫';
+          el.topPhotoBtn.textContent = '🎨';
         } else {
           el.petPhoto.classList.add('hidden');
           el.petSvg.classList.remove('hidden');
-          el.topPhotoBtn.textContent = '📷 照片';
+          el.topPhotoBtn.textContent = '📷';
         }
 
-        // 7 套服裝顯示控制
-        el.outfitCreamDress.classList.toggle('hidden', state.outfit !== 'bearVest' && state.outfit !== 'creamDress');
-        el.outfitBearVest.classList.toggle('hidden', state.outfit !== 'bearVest');
-        el.outfitPajamas.classList.toggle('hidden', state.outfit !== 'pajamas');
-        el.outfitStrawberry.classList.toggle('hidden', state.outfit !== 'strawberry');
-        el.outfitSailor.classList.toggle('hidden', state.outfit !== 'sailor');
-        el.outfitRaincoat.classList.toggle('hidden', state.outfit !== 'raincoat');
-        el.outfitDenim.classList.toggle('hidden', state.outfit !== 'denim');
+        // 12 套服裝顯示控制
+        const outfitIds = ['creamDress', 'bearVest', 'pinkBowDress', 'pajamas', 'strawberry', 'sailor', 'raincoat', 'denim', 'matcha', 'bunny', 'bee', 'ballet'];
+        outfitIds.forEach(id => {
+          const node = document.getElementById(`outfit-${id}`);
+          if (!node) return;
+          if (id === 'creamDress') {
+            node.classList.toggle('hidden', state.outfit !== 'bearVest' && state.outfit !== 'creamDress');
+          } else {
+            node.classList.toggle('hidden', state.outfit !== id);
+          }
+        });
 
-        // 4 種領飾顯示控制
-        el.layerNeckFront.classList.toggle('hidden', state.neckwear !== 'front');
-        el.layerNeckCape.classList.toggle('hidden', state.neckwear !== 'cape');
-        el.layerNeckLace.classList.toggle('hidden', state.neckwear !== 'lace');
+        // 6 種領飾顯示控制
+        ['front', 'cape', 'pinkBow', 'lace', 'pearl'].forEach(id => {
+          const node = document.getElementById(`layer-neck-${id}`);
+          if (node) node.classList.toggle('hidden', state.neckwear !== id);
+        });
 
-        // 6 種頭飾顯示控制
-        el.accSleepCap.classList.toggle('hidden', state.accessory !== 'sleepCap');
-        el.accBow.classList.toggle('hidden', state.accessory !== 'bow');
-        el.accGlasses.classList.toggle('hidden', state.accessory !== 'glasses');
-        el.accBeret.classList.toggle('hidden', state.accessory !== 'beret');
-        el.accFlower.classList.toggle('hidden', state.accessory !== 'flower');
+        // 9 種頭飾顯示控制
+        ['bow', 'sleepCap', 'glasses', 'beret', 'flower', 'crown', 'bunnyEars', 'strawberryClip'].forEach(id => {
+          const node = document.getElementById(`acc-${id}`);
+          if (node) node.classList.toggle('hidden', state.accessory !== id);
+        });
+
+        renderFloorToys();
       }
 
       /* ================= 動畫與粒子特效 ================= */
@@ -1509,19 +1858,26 @@
         setTimeout(() => node.remove(), 700);
       }
 
-      function spawnBubbles() {
-        for (let i = 0; i < 16; i++) {
+      function spawnBubbles(colorful = false) {
+        const colors = [
+          'radial-gradient(circle at 32% 30%, #fff, rgba(255,182,193,0.75))',
+          'radial-gradient(circle at 32% 30%, #fff, rgba(173,216,230,0.75))',
+          'radial-gradient(circle at 32% 30%, #fff, rgba(255,235,156,0.75))',
+          'radial-gradient(circle at 32% 30%, #fff, rgba(216,191,216,0.75))'
+        ];
+        for (let i = 0; i < (colorful ? 24 : 16); i++) {
           setTimeout(() => {
             const b = document.createElement('div');
             b.className = 'fx-bubble';
-            const size = 14 + Math.random() * 20;
+            const size = 14 + Math.random() * 22;
             b.style.width = `${size}px`;
             b.style.height = `${size}px`;
-            b.style.left = `${18 + Math.random() * 64}%`;
-            b.style.bottom = `${24 + Math.random() * 70}px`;
+            b.style.left = `${16 + Math.random() * 68}%`;
+            b.style.bottom = `${24 + Math.random() * 75}px`;
+            if (colorful) b.style.background = colors[i % colors.length];
             el.fxLayer.appendChild(b);
             setTimeout(() => b.remove(), 2150);
-          }, i * 85);
+          }, i * 65);
         }
       }
 
@@ -1568,14 +1924,27 @@
         eyeTimeout = setTimeout(() => {
           eyeTimeout = null;
           el.blushGroup.setAttribute('opacity', '0.62');
-          if (!state.isSleeping && gameMode === 'idle') setEyes('normal');
+          updateUI();
         }, 1050);
 
         updateUI();
         saveState();
       }
 
-      /* ================= 餵食選單 ================= */
+      /* ================= 豐富食物選單（10 種，需花金幣） ================= */
+      const FOOD_LIST = [
+        { icon: '🍇', name: '葡萄QQ糖', cost: 10, sub: '飽食+18 心情+12', hunger: 18, mood: 12, energy: 0, weight: 3, msg: '汪！QQ 甜甜好好吃！' },
+        { icon: '🧋', name: '多多綠茶', cost: 12, sub: '飽食+15 體力+15', hunger: 15, mood: 6, energy: 15, weight: 2, msg: '咕嚕咕嚕，好清爽～' },
+        { icon: '🍪', name: '奶油小餅乾', cost: 12, sub: '飽食+22 心情+8', hunger: 22, mood: 8, energy: 0, weight: 5, msg: '卡滋卡滋，好滿足！' },
+        { icon: '🦴', name: '牛奶小骨頭', cost: 15, sub: '飽食+25 心情+15', hunger: 25, mood: 15, energy: 4, weight: 4, msg: '汪汪！最愛牛奶骨頭了♡' },
+        { icon: '🍙', name: '鮭魚三角飯糰', cost: 16, sub: '飽食+30 體力+12', hunger: 30, mood: 8, energy: 12, weight: 6, msg: '米飯香噴噴，吃得好飽！' },
+        { icon: '🥗', name: '鮮蔬雞肉沙拉', cost: 18, sub: '飽食+20 清爽減重!', hunger: 20, mood: 8, energy: 8, weight: -18, msg: '清爽又健康，肚子變輕盈囉♪' },
+        { icon: '🍮', name: '焦糖布丁', cost: 18, sub: '飽食+24 心情+20 體重+', hunger: 24, mood: 20, energy: 4, weight: 8, msg: '滑嫩焦糖布丁超幸福♡' },
+        { icon: '🍦', name: '霜淇淋聖代', cost: 20, sub: '飽食+20 心情+28 體重+', hunger: 20, mood: 28, energy: 5, weight: 10, msg: '冰冰甜甜的好開心汪！' },
+        { icon: '🍓', name: '草莓鮮奶油蛋糕', cost: 24, sub: '飽食+35 心情+28 體重++', hunger: 35, mood: 28, energy: 6, weight: 14, msg: '奶油好濃郁，肚子圓滾滾了！' },
+        { icon: '🥩', name: '香煎小牛排大餐', cost: 30, sub: '飽食+45 心情+30 體重++', hunger: 45, mood: 30, energy: 20, weight: 16, msg: '汪汪！超豪華牛排大餐！！' }
+      ];
+
       function openFeedPanel() {
         if (gameMode !== 'idle') return;
         if (state.isSleeping) {
@@ -1583,80 +1952,178 @@
           return;
         }
         playClick();
-        el.panelTitle.textContent = '餵小灰吃點心';
+        el.panelTitle.textContent = `餵小灰吃點心（目前 🪙 ${state.coins}）`;
         el.panelBody.innerHTML = '';
-        const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-2 gap-2 text-[11px] font-bold';
 
-        const treats = [
-          { icon: '🍇', name: '葡萄QQ糖', sub: '飽食+25 心情+15', hunger: 25, mood: 15, energy: 0, msg: '汪！QQ 甜甜好好吃！' },
-          { icon: '🍵', name: '多多綠茶', sub: '飽食+20 體力+10', hunger: 20, mood: 6, energy: 10, msg: '咕嚕咕嚕，好清爽～' },
-          { icon: '🍪', name: '奶油小餅乾', sub: '飽食+30 心情+8', hunger: 30, mood: 8, energy: 0, msg: '卡滋卡滋，好滿足！' },
-          { icon: '🦴', name: '牛奶小骨頭', sub: '飽食+28 心情+18', hunger: 28, mood: 18, energy: 5, msg: '汪汪！最愛牛奶骨頭了♡' }
-        ];
+        const scroll = document.createElement('div');
+        scroll.className = 'panel-scroll grid grid-cols-2 gap-1.5 text-[11px] font-bold';
 
-        treats.forEach(t => {
+        FOOD_LIST.forEach(t => {
           const btn = document.createElement('button');
-          btn.className = 'action-btn py-2 px-1.5 flex items-center gap-2 text-left';
-          btn.innerHTML = `<span class="text-2xl">${t.icon}</span><div><div>${t.name}</div><div class="text-[9.5px] text-[#8A7768] font-normal">${t.sub}</div></div>`;
+          btn.className = 'action-btn py-1.5 px-2 flex items-center gap-1.5 text-left';
+          btn.innerHTML = `
+            <span class="text-xl shrink-0">${t.icon}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="truncate">${t.name}</span>
+                <span class="text-[10px] text-[#A16E22] shrink-0">🪙${t.cost}</span>
+              </div>
+              <div class="text-[9px] text-[#8A7768] font-normal truncate">${t.sub}</div>
+            </div>
+          `;
           btn.addEventListener('click', () => {
+            if (!spendCoins(t.cost)) return;
             playEat();
+            // 吃太飽（原本就 >= 85）會額外增加體重！
+            const overeatBonus = (state.hunger >= 85 && t.weight > 0) ? 10 : 0;
             state.hunger = clamp(state.hunger + t.hunger);
             state.mood = clamp(state.mood + t.mood);
             state.energy = clamp(state.energy + t.energy);
-            state.clean = clamp(state.clean - 2);
+            state.weight = clamp(state.weight + t.weight + overeatBonus);
+            state.clean = clamp(state.clean - 3);
             addExp(8);
             setEyes('happy');
             showHappyDoodles(1300);
             spawnFoodFly(t.icon);
             triggerAnim('anim-eat', 1200);
             setTimeout(() => spawnFloat('♪', 62, 112), 450);
-            say(t.msg);
+
+            if (state.weight >= 70 && t.weight > 0) {
+              say('嗝～吃太飽變成圓滾滾小灰啦！');
+            } else {
+              say(t.msg);
+            }
+
             el.overlayPanel.classList.add('hidden');
             clearTimeout(eyeTimeout);
             eyeTimeout = setTimeout(() => {
               eyeTimeout = null;
-              if (!state.isSleeping && gameMode === 'idle') setEyes('normal');
+              updateUI();
             }, 1250);
             updateUI();
             saveState();
           });
-          grid.appendChild(btn);
+          scroll.appendChild(btn);
         });
 
-        el.panelBody.appendChild(grid);
+        el.panelBody.appendChild(scroll);
         el.overlayPanel.classList.remove('hidden');
       }
 
-      /* ================= 洗澡 ================= */
-      function doBath() {
+      /* ================= 浴室與驚喜泡澡球選單 ================= */
+      function openBathPanel() {
         if (gameMode !== 'idle') return;
-        el.overlayPanel.classList.add('hidden');
         if (state.isSleeping) {
-          say('睡醒再洗泡泡澡啦～');
+          say('睡醒再洗香香泡泡澡啦～');
           return;
         }
+        playClick();
+        el.panelTitle.textContent = `浴室與驚喜泡澡球（🪙 ${state.coins}）`;
+        el.panelBody.innerHTML = '';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'panel-scroll space-y-2 text-[11px] font-bold';
+
+        const bathItems = [
+          { id: 'soap1', icon: '🫧', name: '經典泡泡沐浴乳', cost: 12, sub: '清潔+50 心情+10', clean: 50, mood: 10, isBomb: false },
+          { id: 'soap2', icon: '🌸', name: '櫻花香氛沐浴乳', cost: 20, sub: '清潔補滿100 心情+20', clean: 100, mood: 20, isBomb: false },
+          { id: 'bomb1', icon: '🌈', name: '彩虹驚喜泡澡球', cost: 35, sub: '清潔100 + 隨機閃亮開出小玩具！', clean: 100, mood: 25, isBomb: true, preferNew: false },
+          { id: 'bomb2', icon: '💖', name: '夢幻愛心泡澡球', cost: 45, sub: '清潔100 + 優先開出未收集玩具！', clean: 100, mood: 30, isBomb: true, preferNew: true }
+        ];
+
+        bathItems.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = `action-btn w-full py-2 px-2.5 flex items-center justify-between text-left ${item.isBomb ? 'border-[#E6B3C2]' : ''}`;
+          btn.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-2xl shrink-0">${item.icon}</span>
+              <div class="min-w-0">
+                <div class="text-[#5E4E42]">${item.name}</div>
+                <div class="text-[9.5px] text-[#8A7768] font-normal">${item.sub}</div>
+              </div>
+            </div>
+            <span class="text-xs text-[#A16E22] bg-[#FFF7DF] px-2 py-0.5 rounded-full border border-[#E5C98B] shrink-0">🪙 ${item.cost}</span>
+          `;
+          btn.addEventListener('click', () => useBathItem(item));
+          wrap.appendChild(btn);
+        });
+
+        const foot = document.createElement('div');
+        foot.className = 'text-[10px] text-[#8A7768] text-center pt-1';
+        foot.textContent = `目前地板已收集小玩具：${state.collectedToys.length} / ${TOY_CATALOG.length}`;
+        wrap.appendChild(foot);
+
+        el.panelBody.appendChild(wrap);
+        el.overlayPanel.classList.remove('hidden');
+      }
+
+      function useBathItem(item) {
+        if (!spendCoins(item.cost)) return;
+        el.overlayPanel.classList.add('hidden');
         playBubble();
-        state.clean = 100;
-        state.mood = clamp(state.mood + 10);
-        state.energy = clamp(state.energy - 4);
-        addExp(10);
+
+        state.clean = clamp(state.clean + item.clean);
+        state.mood = clamp(state.mood + item.mood);
+        state.energy = clamp(state.energy - 3);
+        addExp(item.isBomb ? 14 : 10);
         setEyes('happy');
-        showHappyDoodles(1400);
-        spawnBubbles();
-        triggerAnim('anim-scrub', 1250);
+        showHappyDoodles(1600);
+        spawnBubbles(item.isBomb);
+        triggerAnim('anim-scrub', 1350);
+
+        if (!item.isBomb) {
+          say('洗完香噴噴，髒污和蒼蠅都不見囉！');
+          setTimeout(() => {
+            spawnFloat('✨', 44, 112);
+            spawnFloat('✨', 58, 122);
+          }, 700);
+          clearTimeout(eyeTimeout);
+          eyeTimeout = setTimeout(() => {
+            eyeTimeout = null;
+            updateUI();
+          }, 1400);
+          updateUI();
+          saveState();
+          return;
+        }
+
+        // 泡澡球閃亮開箱演出
+        say('泡澡球正在咕嚕咕嚕溶化中…✨');
         setTimeout(() => {
-          spawnFloat('✨', 44, 112);
-          spawnFloat('✨', 58, 122);
-        }, 700);
-        say('洗完香噴噴，絨毛更蓬鬆了！');
-        clearTimeout(eyeTimeout);
-        eyeTimeout = setTimeout(() => {
-          eyeTimeout = null;
-          if (!state.isSleeping && gameMode === 'idle') setEyes('normal');
+          spawnFloat('✨', 35, 130);
+          spawnFloat('🌟', 50, 110);
+          spawnFloat('✨', 65, 130);
+        }, 550);
+
+        setTimeout(() => {
+          playMagicChime();
+          playBark(true);
+
+          const uncollected = TOY_CATALOG.filter(t => !state.collectedToys.includes(t.id));
+          let chosen;
+          if (item.preferNew && uncollected.length > 0) {
+            chosen = uncollected[Math.floor(Math.random() * uncollected.length)];
+          } else {
+            chosen = TOY_CATALOG[Math.floor(Math.random() * TOY_CATALOG.length)];
+          }
+
+          const isNew = !state.collectedToys.includes(chosen.id);
+          if (isNew) {
+            state.collectedToys.push(chosen.id);
+            el.revealToySub.textContent = '新收集！已擺放在背景地板上，隨時可以點來給小灰玩喔！';
+          } else {
+            state.coins += 15;
+            playCoin();
+            el.revealToySub.textContent = '已經收集過囉～特別退還 🪙 15 幸運金幣！';
+          }
+
+          el.revealToyIcon.textContent = chosen.icon;
+          el.revealToyName.textContent = chosen.name;
+          el.toyRevealModal.classList.remove('hidden');
+          say(`哇！開出了「${chosen.name}」！`);
+          updateUI();
+          saveState();
         }, 1350);
-        updateUI();
-        saveState();
       }
 
       /* ================= 睡覺切換 ================= */
@@ -1666,22 +2133,18 @@
         state.isSleeping = !state.isSleeping;
         if (state.isSleeping) {
           playSleep();
-          if (state.outfit !== 'pajamas') {
-            say('晚安～（換裝裡有星空睡衣喔♪）');
-          } else {
-            say('穿著星空睡衣，晚安 Zzz…');
-          }
+          say(state.outfit === 'pajamas' ? '穿著星空睡衣，晚安 Zzz…' : '晚安～免費睡覺補滿體力喔♪');
           spawnZzz();
         } else {
           playBark(false);
-          say('早安汪！今天也要軟綿綿開開心心喔～');
+          say('早安汪！體力滿滿，一起去玩賺金幣吧！');
           spawnFloat('☀️', 50, 105);
         }
         updateUI();
         saveState();
       }
 
-      /* ================= 玩耍選單（丟接球 / 接愛心） ================= */
+      /* ================= 玩耍選單（丟接球 / 接愛心 / 玩具箱） ================= */
       function openPlayPanel() {
         if (gameMode !== 'idle') return;
         if (state.isSleeping) {
@@ -1689,22 +2152,27 @@
           return;
         }
         playClick();
-        el.panelTitle.textContent = '選擇要跟小灰玩什麼';
+        el.panelTitle.textContent = '跟小灰玩耍賺金幣';
         el.panelBody.innerHTML = `
-          <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold mb-2">
             <button id="chooseFetchBtn" class="action-btn p-2.5 flex flex-col items-center text-center">
               <span class="text-2xl mb-1">🎾</span>
               <span>丟接球</span>
-              <span class="text-[9.5px] text-[#8A7768] font-normal mt-0.5">點擊或甩球讓小灰去追！</span>
+              <span class="text-[9.5px] text-[#A16E22] font-normal mt-0.5">每次接住賺 +10🪙 & 減重</span>
             </button>
             <button id="chooseHeartsBtn" class="action-btn p-2.5 flex flex-col items-center text-center">
               <span class="text-2xl mb-1">💖</span>
               <span>接愛心大作戰</span>
-              <span class="text-[9.5px] text-[#8A7768] font-normal mt-0.5">限時 20 秒接愛心與軟糖</span>
+              <span class="text-[9.5px] text-[#A16E22] font-normal mt-0.5">限時 20 秒賺大量金幣！</span>
             </button>
           </div>
+          <button id="chooseToyBoxBtn" class="action-btn w-full py-2 px-3 flex items-center justify-between text-xs font-bold">
+            <span>🧸 泡澡球玩具箱（選小玩具給小灰玩）</span>
+            <span class="text-[10.5px] text-[#8A7768]">${state.collectedToys.length}/${TOY_CATALOG.length}</span>
+          </button>
         `;
         el.overlayPanel.classList.remove('hidden');
+
         document.getElementById('chooseFetchBtn').addEventListener('click', () => {
           el.overlayPanel.classList.add('hidden');
           startFetchGame();
@@ -1713,34 +2181,60 @@
           el.overlayPanel.classList.add('hidden');
           startHeartsGame();
         });
+        document.getElementById('chooseToyBoxBtn').addEventListener('click', openToyBoxPanel);
       }
 
-      /* ================= 新遊戲：🎾 丟接球 (Fetch Ball) ================= */
-      function startFetchGame() {
-        if (state.energy < 8) {
-          say('有點累了，先讓我睡一下吧…');
+      function openToyBoxPanel() {
+        playClick();
+        el.panelTitle.textContent = `小灰的玩具箱（${state.collectedToys.length} / ${TOY_CATALOG.length}）`;
+        el.panelBody.innerHTML = '';
+
+        if (state.collectedToys.length === 0) {
+          el.panelBody.innerHTML = `<p class="text-xs text-[#8A7768] text-center py-4">還沒收集到小玩具喔！去「🛁 洗澡」買顆驚喜泡澡球開箱吧✨</p>`;
           return;
         }
+
+        const grid = document.createElement('div');
+        grid.className = 'panel-scroll grid grid-cols-2 gap-1.5 text-[11px] font-bold';
+        state.collectedToys.forEach(id => {
+          const toy = TOY_CATALOG.find(t => t.id === id);
+          if (!toy) return;
+          const btn = document.createElement('button');
+          btn.className = 'action-btn py-1.5 px-2 flex items-center gap-2 text-left';
+          btn.innerHTML = `<span class="text-xl">${toy.icon}</span><span>${toy.name}</span>`;
+          btn.addEventListener('click', () => playWithCollectedToy(toy));
+          grid.appendChild(btn);
+        });
+        el.panelBody.appendChild(grid);
+      }
+
+      /* ================= 徹底修復版：🎾 丟接球 (Fetch Ball) ================= */
+      function startFetchGame() {
         gameMode = 'fetch';
         fetchCount = 0;
+        fetchCoinsEarned = 0;
         el.fetchCount.textContent = '0';
+        el.fetchCoins.textContent = '0';
         el.fetchHud.classList.remove('hidden');
-        el.fetchBall.classList.remove('hidden');
+        el.fetchActionWrap.classList.remove('hidden');
+        el.petStage.classList.add('fetch-passthrough');
         el.mouthBall.classList.add('hidden');
-        say('點螢幕或甩出球，我去幫你撿回來！');
+        say('按下方「🎾 丟出網球！」或點螢幕丟球！');
         playBark(false);
 
         const rect = el.gameScreen.getBoundingClientRect();
         petXpx = rect.width / 2;
         resetBallReady();
+        cancelAnimationFrame(fetchLoopId);
         fetchLoopId = requestAnimationFrame(updateFetchLoop);
       }
 
       function resetBallReady() {
+        clearTimeout(fetchFallbackTimer);
         const rect = el.gameScreen.getBoundingClientRect();
         ball.phase = 'ready';
         ball.x = rect.width / 2;
-        ball.y = rect.height - 34;
+        ball.y = rect.height - 62;
         ball.vx = 0;
         ball.vy = 0;
         el.fetchBall.classList.remove('hidden');
@@ -1748,62 +2242,105 @@
         el.fetchBall.style.top = `${ball.y}px`;
         el.mouthBall.classList.add('hidden');
         el.petAnimWrap.classList.remove('anim-hop');
+        el.fetchThrowBtn.disabled = false;
+        el.fetchThrowBtn.classList.remove('opacity-50');
       }
 
       function throwBallToward(targetX, targetY) {
         if (gameMode !== 'fetch' || ball.phase !== 'ready') return;
         const rect = el.gameScreen.getBoundingClientRect();
-        const tx = targetX ?? (rect.width * (0.18 + Math.random() * 0.64));
-        const ty = targetY ?? (rect.height * (0.24 + Math.random() * 0.25));
+        const tx = (typeof targetX === 'number') ? targetX : (rect.width * (0.18 + Math.random() * 0.64));
+        const ty = (typeof targetY === 'number') ? targetY : (rect.height * (0.22 + Math.random() * 0.24));
 
-        ball.vx = Math.max(-7.5, Math.min(7.5, (tx - ball.x) * 0.048));
-        if (Math.abs(ball.vx) < 1.8) ball.vx = (Math.random() < 0.5 ? -1 : 1) * 2.6;
-        ball.vy = Math.max(-12.5, Math.min(-7.5, (ty - ball.y) * 0.048 - 4.2));
+        ball.vx = Math.max(-7.2, Math.min(7.2, (tx - ball.x) * 0.052));
+        if (Math.abs(ball.vx) < 2.2) ball.vx = (Math.random() < 0.5 ? -1 : 1) * 3.2;
+        ball.vy = Math.max(-13, Math.min(-8.5, (ty - ball.y) * 0.05 - 4.8));
         ball.phase = 'flying';
         ball.trailTick = 0;
 
+        el.fetchThrowBtn.disabled = true;
+        el.fetchThrowBtn.classList.add('opacity-50');
         playThrow();
-        setTimeout(() => playBark(false), 120);
+        setTimeout(() => playBark(false), 110);
         setEyes('happy');
-        say('汪！我來接球囉～');
+        say('汪！我跑去接球囉～');
         el.petAnimWrap.classList.add('anim-hop');
+
+        // 防呆保底機制，確保絕不卡死
+        clearTimeout(fetchFallbackTimer);
+        fetchFallbackTimer = setTimeout(() => {
+          if (gameMode === 'fetch' && ball.phase === 'flying') {
+            handleBallCaught(rect);
+          }
+        }, 4200);
+      }
+
+      function handleBallCaught(rect) {
+        clearTimeout(fetchFallbackTimer);
+        ball.phase = 'caught';
+        fetchCount += 1;
+        fetchCoinsEarned += 10;
+        state.coins += 10;
+        state.mood = clamp(state.mood + 6);
+        state.energy = clamp(state.energy - 2);
+        state.weight = clamp(state.weight - 4);
+        addExp(8);
+
+        el.fetchCount.textContent = fetchCount;
+        el.fetchCoins.textContent = fetchCoinsEarned;
+        el.fetchBall.classList.add('hidden');
+        el.mouthBall.classList.remove('hidden');
+        el.petAnimWrap.classList.remove('anim-hop');
+
+        playBark(true);
+        playCoin();
+        triggerAnim('anim-happy', 800);
+        showHappyDoodles(1300);
+        spawnFloat('+10🪙', (petXpx / rect.width) * 100, 120);
+        say('汪汪！接到了！送回來給你 (+10🪙)');
+        updateUI();
+        saveState();
+
+        setTimeout(() => {
+          if (gameMode === 'fetch') {
+            ball.phase = 'returning';
+            el.petAnimWrap.classList.add('anim-hop');
+          }
+        }, 620);
       }
 
       function updateFetchLoop() {
         if (gameMode !== 'fetch') return;
         const rect = el.gameScreen.getBoundingClientRect();
-        const floorY = rect.height - 30;
+        const floorY = rect.height - 54;
 
         if (ball.phase === 'flying') {
-          ball.vy += 0.36; // 重力
+          ball.vy += 0.38;
           ball.x += ball.vx;
           ball.y += ball.vy;
 
-          // 左右牆反彈
-          if (ball.x < 20) {
-            ball.x = 20;
+          if (ball.x < 22) {
+            ball.x = 22;
             ball.vx = Math.abs(ball.vx) * 0.78;
             playBounce();
-          } else if (ball.x > rect.width - 20) {
-            ball.x = rect.width - 20;
+          } else if (ball.x > rect.width - 22) {
+            ball.x = rect.width - 22;
             ball.vx = -Math.abs(ball.vx) * 0.78;
             playBounce();
           }
 
-          // 地面反彈
           if (ball.y > floorY) {
             ball.y = floorY;
             if (Math.abs(ball.vy) > 2.2) {
               ball.vy = -ball.vy * 0.58;
-              ball.vx *= 0.86;
+              ball.vx *= 0.85;
               playBounce();
             } else {
               ball.vy = 0;
-              ball.vx *= 0.9;
+              ball.vx *= 0.88;
             }
           }
 
-          // 飛行軌跡小點點
           ball.trailTick += 1;
           if (ball.trailTick % 3 === 0) {
             const dot = document.createElement('div');
@@ -1811,54 +2348,27 @@
             dot.style.left = `${ball.x}px`;
             dot.style.top = `${ball.y}px`;
             el.fxLayer.appendChild(dot);
-            setTimeout(() => dot.remove(), 550);
+            setTimeout(() => dot.remove(), 500);
           }
 
           el.fetchBall.style.left = `${ball.x}px`;
           el.fetchBall.style.top = `${ball.y}px`;
 
-          // 小灰追球移動
           const dx = ball.x - petXpx;
-          if (Math.abs(dx) > 6) {
-            petXpx += Math.sign(dx) * Math.min(Math.abs(dx), 4.6);
+          if (Math.abs(dx) > 5) {
+            petXpx += Math.sign(dx) * Math.min(Math.abs(dx), 5.2);
             el.petStage.style.left = `${(petXpx / rect.width) * 100}%`;
             if (ball.trailTick % 10 === 0) spawnDust(petXpx);
           }
 
-          // 判定接住球
-          if (ball.y > rect.height - 135 && Math.abs(ball.x - petXpx) < 42) {
-            ball.phase = 'caught';
-            fetchCount += 1;
-            el.fetchCount.textContent = fetchCount;
-            el.fetchBall.classList.add('hidden');
-            el.mouthBall.classList.remove('hidden');
-            el.petAnimWrap.classList.remove('anim-hop');
-
-            playBark(true);
-            triggerAnim('anim-happy', 850);
-            showHappyDoodles(1400);
-            spawnFloat('🎾', (petXpx / rect.width) * 100, 125);
-            say('汪汪！我接到了！還給你～');
-
-            state.mood = clamp(state.mood + 6);
-            state.energy = clamp(state.energy - 3);
-            addExp(8);
-            updateUI();
-            saveState();
-
-            setTimeout(() => {
-              if (gameMode === 'fetch') {
-                ball.phase = 'returning';
-                el.petAnimWrap.classList.add('anim-hop');
-                playHop();
-              }
-            }, 680);
+          if (ball.y > rect.height - 155 && Math.abs(ball.x - petXpx) < 46) {
+            handleBallCaught(rect);
           }
         } else if (ball.phase === 'returning') {
           const centerX = rect.width / 2;
           const dx = centerX - petXpx;
           if (Math.abs(dx) > 5) {
-            petXpx += Math.sign(dx) * Math.min(Math.abs(dx), 4.2);
+            petXpx += Math.sign(dx) * Math.min(Math.abs(dx), 4.8);
             el.petStage.style.left = `${(petXpx / rect.width) * 100}%`;
           } else {
             petXpx = centerX;
@@ -1873,22 +2383,21 @@
 
       function endFetchGame() {
         gameMode = 'idle';
+        clearTimeout(fetchFallbackTimer);
         cancelAnimationFrame(fetchLoopId);
         el.fetchHud.classList.add('hidden');
+        el.fetchActionWrap.classList.add('hidden');
         el.fetchBall.classList.add('hidden');
         el.mouthBall.classList.add('hidden');
+        el.petStage.classList.remove('fetch-passthrough');
         el.petAnimWrap.classList.remove('anim-hop');
         el.petStage.style.left = '50%';
-        setEyes('normal');
-        say(fetchCount > 0 ? `剛剛接了 ${fetchCount} 顆球，超好玩！` : '下次再一起玩丟接球喔～');
+        updateUI();
+        say(fetchCount > 0 ? `接了 ${fetchCount} 顆球，共賺到 🪙${fetchCoinsEarned}！` : '下次再一起玩丟接球喔～');
       }
 
-      /* ================= 接愛心大作戰 (20 秒) ================= */
+      /* ================= 接愛心大作戰 (20 秒，賺金幣＋減重) ================= */
       function startHeartsGame() {
-        if (state.energy < 10) {
-          say('有點累了，先讓我睡一下吧…');
-          return;
-        }
         playBark(false);
         gameMode = 'hearts';
         mgScore = 0;
@@ -1907,7 +2416,7 @@
           let icon = '❤️';
           let pts = 10;
           if (r < 0.22) { icon = '🌧️'; pts = -10; }
-          else if (r < 0.36) { icon = '⭐'; pts = 20; }
+          else if (r < 0.38) { icon = '⭐'; pts = 20; }
           else if (r < 0.58) { icon = '🍇'; pts = 15; }
 
           const node = document.createElement('div');
@@ -1932,7 +2441,7 @@
             const d = mgDrops[i];
             d.y += d.speed;
             d.node.style.top = `${d.y}px`;
-            if (d.y >= 205 && d.y <= 320 && Math.abs(d.x - mgPetX) < 17) {
+            if (d.y >= 205 && d.y <= 330 && Math.abs(d.x - mgPetX) < 17) {
               mgScore = Math.max(0, mgScore + d.pts);
               el.mgScore.textContent = mgScore;
               if (d.pts > 0) playClick(true);
@@ -1942,7 +2451,7 @@
               mgDrops.splice(i, 1);
               continue;
             }
-            if (d.y > 360) {
+            if (d.y > 375) {
               d.node.remove();
               mgDrops.splice(i, 1);
             }
@@ -1968,22 +2477,26 @@
         el.miniGameHud.classList.add('hidden');
         el.speechBubble.classList.remove('hidden');
         el.petStage.style.left = '50%';
-        setEyes('normal');
 
         if (completed) {
+          const coinsEarned = Math.max(12, Math.floor(mgScore / 2));
           const moodGain = Math.min(35, Math.floor(mgScore / 6) + 8);
           const expGain = Math.min(50, Math.floor(mgScore / 4) + 10);
+          state.coins += coinsEarned;
           state.mood = clamp(state.mood + moodGain);
-          state.energy = clamp(state.energy - 10);
-          state.hunger = clamp(state.hunger - 6);
+          state.energy = clamp(state.energy - 8);
+          state.hunger = clamp(state.hunger - 5);
+          state.weight = clamp(state.weight - 6);
           addExp(expGain);
           playBark(true);
+          playCoin();
           showHappyDoodles(1500);
           triggerAnim('anim-happy', 950);
-          say(`接了 ${mgScore} 分！心情 +${moodGain}`);
+          say(`接了 ${mgScore} 分！賺到 🪙${coinsEarned}！`);
           updateUI();
           saveState();
         } else {
+          updateUI();
           say('下次再一起玩接愛心吧～');
         }
       }
@@ -1992,27 +2505,37 @@
       const OUTFIT_LIST = [
         { id: 'bearVest', icon: '🧸', label: '小熊背心', msg: '穿上焦糖小熊背心暖呼呼！' },
         { id: 'creamDress', icon: '🤍', label: '米白洋裝', msg: '經典小白洋裝清爽又可愛～' },
-        { id: 'pajamas', icon: '🌙', label: '星空睡衣', msg: '換上星空雲朵睡衣，好想睡覺喔～' },
-        { id: 'strawberry', icon: '🍓', label: '草莓格紋', msg: '粉嫩草莓格紋裙轉圈圈♪' },
+        { id: 'pinkBowDress', icon: '🎀', label: '粉紅蝴蝶結裝', msg: '粉嫩蝴蝶結洋裝轉圈圈♡' },
+        { id: 'pajamas', icon: '🌙', label: '星空睡衣', msg: '換上星空雲朵睡衣好舒服～' },
+        { id: 'strawberry', icon: '🍓', label: '草莓格紋', msg: '粉嫩草莓格紋裙超甜美♪' },
         { id: 'sailor', icon: '⚓', label: '水手服', msg: '汪！今天是學院風小灰～' },
         { id: 'raincoat', icon: '🐥', label: '小鴨雨衣', msg: '下雨天也不怕淋濕囉！' },
-        { id: 'denim', icon: '🫐', label: '丹寧吊帶', msg: '牛仔吊帶裙是不是很俏皮？' }
+        { id: 'denim', icon: '🫐', label: '丹寧吊帶', msg: '牛仔吊帶裙是不是很俏皮？' },
+        { id: 'matcha', icon: '🍵', label: '抹茶毛衣', msg: '文青抹茶毛衣配格子裙♪' },
+        { id: 'bunny', icon: '🐰', label: '兔兔連身衣', msg: '軟綿綿兔兔連身裝好想抱！' },
+        { id: 'bee', icon: '🐝', label: '小蜜蜂裝', msg: '嗡嗡嗡～勤勞的小蜜蜂灰！' },
+        { id: 'ballet', icon: '🩰', label: '芭蕾公主裙', msg: '夢幻粉紫紗裙跳芭蕾舞✨' }
       ];
 
       const NECK_LIST = [
-        { id: 'none', icon: '✨', label: '無領飾', msg: '脖子輕鬆一下～' },
-        { id: 'front', icon: '🧣', label: 'FOR LOVE 垂墜', msg: '招牌長絲巾超有氣質！' },
-        { id: 'cape', icon: '🦸', label: 'FOR LOVE 披風', msg: '小灰超人披風展開！' },
-        { id: 'lace', icon: '🎀', label: '蕾絲小領巾', msg: '戴上蕾絲小領巾好溫柔♡' }
+        { id: 'front', icon: '🧣', label: 'FOR LOVE 絲巾', msg: '招牌長絲巾超有氣質！' },
+        { id: 'cape', icon: '🦸', label: '披風絲巾', msg: '小灰超人披風展開！' },
+        { id: 'pinkBow', icon: '🎀', label: '粉色蝴蝶結領結', msg: '戴上甜美粉色小領結♡' },
+        { id: 'lace', icon: '🤍', label: '蕾絲小領巾', msg: '戴上蕾絲小領巾好溫柔～' },
+        { id: 'pearl', icon: '🫧', label: '珍珠愛心項鍊', msg: '優雅的小公主珍珠項鍊✨' },
+        { id: 'none', icon: '🚫', label: '不戴', msg: '脖子輕鬆一下～' }
       ];
 
       const HAT_LIST = [
-        { id: 'none', icon: '✨', label: '無頭飾', msg: '露出小耳朵最可愛！' },
+        { id: 'bow', icon: '🎀', label: '粉紅蝴蝶結', msg: '粉紅蝴蝶結戴起來超甜美♡' },
         { id: 'sleepCap', icon: '🌙', label: '星空睡帽', msg: '戴上完整的星空睡帽囉～' },
-        { id: 'bow', icon: '🎀', label: '奶茶蝴蝶結', msg: '奶茶蝴蝶結跟毛色好搭！' },
-        { id: 'glasses', icon: '🕶️', label: '愛心墨鏡', msg: '戴上墨鏡酷酷的小灰！' },
         { id: 'beret', icon: '🎨', label: '焦糖貝雷帽', msg: '今天是小畫家小灰♪' },
-        { id: 'flower', icon: '🌸', label: '雛菊花環', msg: '花環香香的，好春天喔！' }
+        { id: 'flower', icon: '🌸', label: '雛菊花環', msg: '花環香香的，好春天喔！' },
+        { id: 'glasses', icon: '🕶️', label: '愛心墨鏡', msg: '戴上墨鏡酷酷的小灰！' },
+        { id: 'crown', icon: '👑', label: '迷你小皇冠', msg: '我是最可愛的小灰公主👑' },
+        { id: 'bunnyEars', icon: '🐰', label: '軟萌兔耳朵', msg: '蹦蹦跳跳小兔耳～' },
+        { id: 'strawberryClip', icon: '🍓', label: '草莓小髮夾', msg: '別上可愛的草莓小髮夾♪' },
+        { id: 'none', icon: '🚫', label: '不戴', msg: '露出小耳朵最可愛！' }
       ];
 
       function openDressPanel() {
@@ -2021,7 +2544,6 @@
         el.panelTitle.textContent = '小灰的大衣櫃';
         el.panelBody.innerHTML = '';
 
-        // 分頁列
         const tabs = document.createElement('div');
         tabs.className = 'grid grid-cols-4 gap-1 mb-2 text-[10.5px] font-bold';
         [
@@ -2031,7 +2553,7 @@
           { id: 'photo', label: '📷 照片' }
         ].forEach(t => {
           const btn = document.createElement('button');
-          btn.className = `py-1 rounded-lg cursor-pointer transition ${activeWardrobeTab === t.id ? 'bg-[#8C735B] text-white' : 'bg-[#F1E8DA] text-[#5E4E42]'}`;
+          btn.className = `py-1 rounded-lg cursor-pointer transition ${activeWardrobeTab === t.id ? 'bg-[#8C735B] text-white' : 'bg-[#EFE5D7] text-[#5E4E42]'}`;
           btn.textContent = t.label;
           btn.addEventListener('click', () => {
             activeWardrobeTab = t.id;
@@ -2050,8 +2572,8 @@
           OUTFIT_LIST.forEach(item => {
             const b = document.createElement('button');
             const active = state.outfit === item.id;
-            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#D99A55] text-white border-[#B67A36]' : 'bg-[#FAF6EE] border-[#E0D4C2] text-[#5E4E42]'}`;
-            b.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#D99A55] text-white border-[#B67A36]' : 'bg-[#FAF4EA] border-[#E0D4C2] text-[#5E4E42]'}`;
+            b.innerHTML = `<span>${item.icon}</span><span class="truncate">${item.label}</span>`;
             b.addEventListener('click', () => {
               playClick(true);
               state.outfit = item.id;
@@ -2070,8 +2592,8 @@
           NECK_LIST.forEach(item => {
             const b = document.createElement('button');
             const active = state.neckwear === item.id;
-            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#8C735B] text-white border-[#6E5844]' : 'bg-[#FAF6EE] border-[#E0D4C2] text-[#5E4E42]'}`;
-            b.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#8C735B] text-white border-[#6E5844]' : 'bg-[#FAF4EA] border-[#E0D4C2] text-[#5E4E42]'}`;
+            b.innerHTML = `<span>${item.icon}</span><span class="truncate">${item.label}</span>`;
             b.addEventListener('click', () => {
               playClick(true);
               state.neckwear = item.id;
@@ -2090,8 +2612,8 @@
           HAT_LIST.forEach(item => {
             const b = document.createElement('button');
             const active = state.accessory === item.id;
-            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#DF939F] text-white border-[#C47482]' : 'bg-[#FAF6EE] border-[#E0D4C2] text-[#5E4E42]'}`;
-            b.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+            b.className = `py-1.5 px-2 rounded-xl border text-left flex items-center gap-1.5 cursor-pointer ${active ? 'bg-[#EE82A7] text-white border-[#D16489]' : 'bg-[#FAF4EA] border-[#E0D4C2] text-[#5E4E42]'}`;
+            b.innerHTML = `<span>${item.icon}</span><span class="truncate">${item.label}</span>`;
             b.addEventListener('click', () => {
               playClick(true);
               state.accessory = item.id;
@@ -2128,16 +2650,6 @@
           row.appendChild(upBtn);
           row.appendChild(svgBtn);
           box.appendChild(row);
-
-          const resetRow = document.createElement('div');
-          resetRow.className = 'text-right pt-2 border-t border-[#EAE0D0]';
-          const rBtn = document.createElement('button');
-          rBtn.className = 'text-[10px] text-[#A28E7C] underline cursor-pointer';
-          rBtn.textContent = '重置存檔';
-          rBtn.addEventListener('click', openResetPanel);
-          resetRow.appendChild(rBtn);
-          box.appendChild(resetRow);
-
           content.appendChild(box);
         }
 
@@ -2180,14 +2692,16 @@
         e.target.value = '';
       }
 
-      /* 重置確認面板 */
+      /* 角落重置確認視窗（100% 不透明實色） */
       function openResetPanel() {
-        el.panelTitle.textContent = '重置存檔確認';
+        if (gameMode !== 'idle') return;
+        playClick();
+        el.panelTitle.textContent = '↺ 重置好感度與存檔';
         el.panelBody.innerHTML = `
-          <p class="text-xs text-[#5E4E42] mb-3">確定要將小灰的狀態與好感度重置回 Lv.1 嗎？</p>
+          <p class="text-xs text-[#5E4E42] mb-3 leading-relaxed">確定要重置小灰的好感度、金幣、收集玩具與存檔，重新從 Lv.1 開始嗎？</p>
           <div class="flex gap-2 justify-end">
-            <button id="cancelResetBtn" class="action-btn px-3 py-1.5 text-xs font-bold">取消</button>
-            <button id="confirmResetBtn" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-[#D4838B] text-white cursor-pointer">確定重置</button>
+            <button id="cancelResetBtn" class="action-btn px-3.5 py-1.5 text-xs font-bold">取消</button>
+            <button id="confirmResetBtn" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-[#D47A84] text-white cursor-pointer">確定重置</button>
           </div>
         `;
         el.overlayPanel.classList.remove('hidden');
@@ -2197,7 +2711,8 @@
           saveState();
           updateUI();
           el.overlayPanel.classList.add('hidden');
-          say('重新開始陪伴軟綿綿的小灰囉！');
+          playBark(false);
+          say('重新開始陪伴軟綿綿的小灰囉！贈送 🪙120');
         });
       }
 
@@ -2205,41 +2720,23 @@
       el.petStage.addEventListener('click', petLittleGrey);
       el.photoInput.addEventListener('change', handlePhotoUpload);
       el.panelCloseBtn.addEventListener('click', () => el.overlayPanel.classList.add('hidden'));
+      el.revealCloseBtn.addEventListener('click', () => el.toyRevealModal.classList.add('hidden'));
+      el.cornerResetBtn.addEventListener('click', openResetPanel);
       el.mgQuitBtn.addEventListener('click', () => endHeartsGame(false));
       el.fetchQuitBtn.addEventListener('click', endFetchGame);
+
+      // 丟接球按鈕（保證 100% 可點擊丟出）
       el.fetchThrowBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         throwBallToward();
       });
 
-      // 丟接球：點擊螢幕直接朝該處丟球 / 拖曳甩球
+      // 丟接球：點擊螢幕任何地方即可往該方向丟球
       el.gameScreen.addEventListener('pointerdown', (e) => {
         if (gameMode !== 'fetch' || ball.phase !== 'ready') return;
         if (e.target.closest('button')) return;
         const rect = el.gameScreen.getBoundingClientRect();
-        const px = e.clientX - rect.left;
-        const py = e.clientY - rect.top;
-
-        if (e.target === el.fetchBall) {
-          ball.dragging = true;
-          ball.dragStartX = px;
-          ball.dragStartY = py;
-        } else {
-          throwBallToward(px, py);
-        }
-      });
-
-      el.gameScreen.addEventListener('pointerup', (e) => {
-        if (gameMode !== 'fetch' || !ball.dragging) return;
-        ball.dragging = false;
-        const rect = el.gameScreen.getBoundingClientRect();
-        const px = e.clientX - rect.left;
-        const py = e.clientY - rect.top;
-        if (Math.hypot(px - ball.dragStartX, py - ball.dragStartY) > 12) {
-          throwBallToward(px, py);
-        } else {
-          throwBallToward();
-        }
+        throwBallToward(e.clientX - rect.left, e.clientY - rect.top);
       });
 
       el.soundToggleBtn.addEventListener('click', () => {
@@ -2264,7 +2761,7 @@
         btn.addEventListener('click', () => {
           const act = btn.dataset.act;
           if (act === 'feed') openFeedPanel();
-          if (act === 'bath') doBath();
+          if (act === 'bath') openBathPanel();
           if (act === 'play') openPlayPanel();
           if (act === 'sleep') toggleSleep();
           if (act === 'dress') openDressPanel();
@@ -2304,10 +2801,10 @@
 
       // 自然眨眼
       setInterval(() => {
-        if (!state.isSleeping && gameMode === 'idle' && !eyeTimeout) {
+        if (!state.isSleeping && gameMode === 'idle' && !eyeTimeout && state.hunger > 25 && state.weight > 30) {
           setEyes('sleep');
           setTimeout(() => {
-            if (!state.isSleeping && gameMode === 'idle' && !eyeTimeout) setEyes('normal');
+            if (!state.isSleeping && gameMode === 'idle' && !eyeTimeout) updateUI();
           }, 150);
         }
       }, 4200);
@@ -2315,21 +2812,23 @@
       // 隨機對話與睡覺 Zzz
       const idleQuotes = [
         '今天也要軟綿綿開開心心喔！',
-        '好想吃葡萄QQ糖喔…',
-        '要不要跟我玩丟接球？汪！',
+        '好想買驚喜泡澡球開小玩具喔✨',
+        '要不要跟我玩丟接球賺金幣？汪！',
         '毛茸茸的抱起來最舒服了～',
-        '小灰最喜歡你了～'
+        '小灰最喜歡你了♡'
       ];
       setInterval(() => {
         if (gameMode !== 'idle') return;
         if (state.isSleeping) {
           spawnZzz();
         } else if (Math.random() < 0.45) {
-          const msg = state.hunger < 25
-            ? '肚子咕嚕咕嚕叫了…'
-            : state.clean < 25
-              ? '好像有點想洗泡泡澡了…'
-              : idleQuotes[Math.floor(Math.random() * idleQuotes.length)];
+          const msg = state.clean <= 35
+            ? '身上髒髒的還有蒼蠅…想洗香香！'
+            : state.hunger <= 25
+              ? '肚子餓扁瘦下來了，想吃點心…'
+              : state.weight >= 70
+                ? '肚子圓滾滾的，一起去玩丟接球運動吧！'
+                : idleQuotes[Math.floor(Math.random() * idleQuotes.length)];
           say(msg);
         }
       }, 8500);
@@ -2337,18 +2836,19 @@
       // 溫和數值變化
       setInterval(() => {
         if (state.isSleeping) {
-          state.energy = clamp(state.energy + 3);
+          state.energy = clamp(state.energy + 4);
         } else {
-          state.hunger = clamp(state.hunger - 1);
-          state.clean = clamp(state.clean - 1);
+          state.hunger = clamp(state.hunger - 2);
+          state.clean = clamp(state.clean - 2);
           state.energy = clamp(state.energy - 1);
-          if (state.hunger < 20 || state.clean < 20) {
-            state.mood = clamp(state.mood - 1);
+          if (state.hunger <= 25) state.weight = clamp(state.weight - 2);
+          if (state.hunger < 20 || state.clean <= 35) {
+            state.mood = clamp(state.mood - 2);
           }
         }
         updateUI();
         saveState();
-      }, 24000);
+      }, 22000);
 
       updateUI();
       saveState();
@@ -2356,3 +2856,4 @@
   </script>
 </body>
 </html>
+```
